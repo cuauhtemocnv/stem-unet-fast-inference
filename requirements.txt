@@ -1,0 +1,6 @@
+# CPU path (PyTorch FX INT8) + evaluation
+torch==2.5.1
+numpy
+scipy
+scikit-learn
+h5py

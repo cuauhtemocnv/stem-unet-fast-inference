@@ -1,0 +1,204 @@
+{
+ "flops": {
+  "dconv_down1.net.0": 884297088,
+  "dconv_down1.net.3": 2978684928,
+  "dconv_down2.net.0": 1474560000,
+  "dconv_down2.net.3": 2949120000,
+  "dconv_down3.net.0": 1474560000,
+  "dconv_down3.net.3": 2949120000,
+  "dconv_up2.net.0": 8847360000,
+  "dconv_up2.net.3": 2949120000,
+  "dconv_up1.net.0": 8936054784,
+  "dconv_up1.net.3": 2978684928,
+  "conv_last": 98255232
+ },
+ "total_gflop": 36.51981696,
+ "ops": {
+  "fp32": {
+   "aten::mkldnn_convolution": {
+    "ms": 23.589647400000068,
+    "calls": 11
+   },
+   "aten::upsample_bilinear2d": {
+    "ms": 3.210288999999993,
+    "calls": 2
+   },
+   "aten::cat": {
+    "ms": 1.4379310000000085,
+    "calls": 2
+   },
+   "aten::max_pool2d_with_indices": {
+    "ms": 1.3933591999999873,
+    "calls": 2
+   },
+   "aten::clamp_min": {
+    "ms": 0.9774536000000182,
+    "calls": 10
+   },
+   "aten::_convolution": {
+    "ms": 0.13618639999998122,
+    "calls": 11
+   },
+   "aten::empty": {
+    "ms": 0.07986379999997589,
+    "calls": 38
+   },
+   "forward": {
+    "ms": 0.07114999999999709,
+    "calls": 1
+   },
+   "aten::as_strided_": {
+    "ms": 0.06638199999999488,
+    "calls": 11
+   },
+   "aten::relu": {
+    "ms": 0.027442999999986204,
+    "calls": 10
+   },
+   "aten::narrow": {
+    "ms": 0.015388599999995495,
+    "calls": 4
+   },
+   "aten::max_pool2d": {
+    "ms": 0.012963000000009196,
+    "calls": 2
+   },
+   "aten::as_strided": {
+    "ms": 0.01274740000001184,
+    "calls": 6
+   },
+   "aten::slice": {
+    "ms": 0.009968399999989197,
+    "calls": 4
+   },
+   "aten::resize_": {
+    "ms": 0.009443199999985517,
+    "calls": 11
+   }
+  },
+  "int8_all": {
+   "aten::clone": {
+    "ms": 5.299782399999991,
+    "calls": 1
+   },
+   "quantized::conv2d_relu": {
+    "ms": 4.416991199999963,
+    "calls": 10
+   },
+   "aten::quantize_per_tensor": {
+    "ms": 3.098063000000001,
+    "calls": 1
+   },
+   "aten::upsample_bilinear2d": {
+    "ms": 1.8878209999999978,
+    "calls": 2
+   },
+   "aten::cat": {
+    "ms": 0.13722840000000577,
+    "calls": 2
+   },
+   "quantized::conv2d": {
+    "ms": 0.06930679999999993,
+    "calls": 1
+   },
+   "aten::_empty_affine_quantized": {
+    "ms": 0.041605000000016296,
+    "calls": 18
+   },
+   "aten::quantized_max_pool2d": {
+    "ms": 0.03840400000000518,
+    "calls": 2
+   },
+   "forward": {
+    "ms": 0.029738999999999943,
+    "calls": 1
+   },
+   "aten::dequantize": {
+    "ms": 0.029155000000003203,
+    "calls": 1
+   },
+   "aten::contiguous": {
+    "ms": 0.00725660000000571,
+    "calls": 1
+   },
+   "aten::empty": {
+    "ms": 0.004635399999997753,
+    "calls": 1
+   },
+   "aten::max_pool2d": {
+    "ms": 0.003966799999997602,
+    "calls": 2
+   },
+   "aten::item": {
+    "ms": 0.003487200000001758,
+    "calls": 2
+   },
+   "aten::q_scale": {
+    "ms": 0.0033232000000192785,
+    "calls": 34
+   }
+  },
+  "int8_mixed": {
+   "quantized::conv2d_relu": {
+    "ms": 4.418680600000004,
+    "calls": 9
+   },
+   "aten::upsample_bilinear2d": {
+    "ms": 1.931457800000002,
+    "calls": 2
+   },
+   "aten::mkldnn_convolution": {
+    "ms": 1.3096152000000016,
+    "calls": 2
+   },
+   "aten::clone": {
+    "ms": 0.23324620000000187,
+    "calls": 1
+   },
+   "aten::cat": {
+    "ms": 0.1860823999999956,
+    "calls": 2
+   },
+   "aten::clamp_min": {
+    "ms": 0.11275820000000007,
+    "calls": 1
+   },
+   "aten::dequantize": {
+    "ms": 0.08608440000000082,
+    "calls": 1
+   },
+   "aten::quantize_per_tensor": {
+    "ms": 0.05851480000000047,
+    "calls": 1
+   },
+   "aten::quantized_max_pool2d": {
+    "ms": 0.046948800000000845,
+    "calls": 2
+   },
+   "forward": {
+    "ms": 0.040330599999996775,
+    "calls": 1
+   },
+   "aten::_empty_affine_quantized": {
+    "ms": 0.03773259999999864,
+    "calls": 16
+   },
+   "aten::_convolution": {
+    "ms": 0.022149599999998146,
+    "calls": 2
+   },
+   "aten::empty": {
+    "ms": 0.01297339999999831,
+    "calls": 4
+   },
+   "aten::as_strided_": {
+    "ms": 0.009457600000000094,
+    "calls": 1
+   },
+   "aten::max_pool2d": {
+    "ms": 0.0061082000000012154,
+    "calls": 2
+   }
+  }
+ }
+}

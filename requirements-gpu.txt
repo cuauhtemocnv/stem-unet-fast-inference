@@ -1,0 +1,7 @@
+# GPU path (ONNX, ONNX Runtime CUDA, TensorRT, ModelOpt); install on top of requirements.txt
+-r requirements.txt
+onnx==1.17.0
+onnxscript
+onnxruntime-gpu==1.20.2
+tensorrt-cu12==10.7.0
+nvidia-modelopt[torch]==0.29.0

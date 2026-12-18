@@ -1,0 +1,92 @@
+{
+ "00_01/member_00": {
+  "max_abs_logit_diff": 0.000457763671875,
+  "mean_abs_logit_diff": 1.2537162547232583e-05,
+  "size_MB": 7.582511,
+  "n_windows": 4
+ },
+ "00_01/member_01": {
+  "max_abs_logit_diff": 0.00048828125,
+  "mean_abs_logit_diff": 1.184101256512804e-05,
+  "size_MB": 7.582511,
+  "n_windows": 4
+ },
+ "00_01/member_02": {
+  "max_abs_logit_diff": 0.00048828125,
+  "mean_abs_logit_diff": 1.2377596249280032e-05,
+  "size_MB": 7.582511,
+  "n_windows": 4
+ },
+ "01_02/member_00": {
+  "max_abs_logit_diff": 0.00014495849609375,
+  "mean_abs_logit_diff": 8.102323590719607e-06,
+  "size_MB": 7.582511,
+  "n_windows": 4
+ },
+ "01_02/member_01": {
+  "max_abs_logit_diff": 0.000171661376953125,
+  "mean_abs_logit_diff": 7.867472049838398e-06,
+  "size_MB": 7.582511,
+  "n_windows": 4
+ },
+ "01_02/member_02": {
+  "max_abs_logit_diff": 0.00015163421630859375,
+  "mean_abs_logit_diff": 7.555601314379601e-06,
+  "size_MB": 7.582511,
+  "n_windows": 4
+ },
+ "02_03/member_00": {
+  "max_abs_logit_diff": 0.00030517578125,
+  "mean_abs_logit_diff": 1.3217154446465429e-05,
+  "size_MB": 7.582511,
+  "n_windows": 4
+ },
+ "02_03/member_01": {
+  "max_abs_logit_diff": 0.000194549560546875,
+  "mean_abs_logit_diff": 1.1302893653919455e-05,
+  "size_MB": 7.582511,
+  "n_windows": 4
+ },
+ "02_03/member_02": {
+  "max_abs_logit_diff": 0.00023651123046875,
+  "mean_abs_logit_diff": 1.1454922969278414e-05,
+  "size_MB": 7.582511,
+  "n_windows": 4
+ },
+ "03_04/member_00": {
+  "max_abs_logit_diff": 0.00014591217041015625,
+  "mean_abs_logit_diff": 8.695099495525938e-06,
+  "size_MB": 7.582511,
+  "n_windows": 4
+ },
+ "03_04/member_01": {
+  "max_abs_logit_diff": 0.0002346038818359375,
+  "mean_abs_logit_diff": 8.97860445547849e-06,
+  "size_MB": 7.582511,
+  "n_windows": 4
+ },
+ "03_04/member_02": {
+  "max_abs_logit_diff": 0.00015544891357421875,
+  "mean_abs_logit_diff": 7.825366083125118e-06,
+  "size_MB": 7.582511,
+  "n_windows": 4
+ },
+ "04_05/member_00": {
+  "max_abs_logit_diff": 0.00016498565673828125,
+  "mean_abs_logit_diff": 9.876494004856795e-06,
+  "size_MB": 7.582511,
+  "n_windows": 4
+ },
+ "04_05/member_01": {
+  "max_abs_logit_diff": 0.0001544952392578125,
+  "mean_abs_logit_diff": 9.063573088496923e-06,
+  "size_MB": 7.582511,
+  "n_windows": 4
+ },
+ "04_05/member_02": {
+  "max_abs_logit_diff": 0.0001811981201171875,
+  "mean_abs_logit_diff": 9.796059202926699e-06,
+  "size_MB": 7.582511,
+  "n_windows": 4
+ }
+}

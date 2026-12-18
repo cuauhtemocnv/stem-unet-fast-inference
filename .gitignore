@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+logs/*
+!logs/.gitkeep
+*.h5
+*.npy
+# TensorRT engines are tied to one GPU model + TensorRT version: rebuild them from the ONNX files
+*.engine
+models/trt/
+# baseline INT8 calibration (superseded by int8_pct99.99; rebuild with scripts/trt_int8_modelopt.py)
+models/onnx_int8_qdq/int8_max/
+# cluster-specific paths and modules
+slurm/local_env.sh
