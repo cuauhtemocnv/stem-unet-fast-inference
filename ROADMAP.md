@@ -93,9 +93,10 @@ Hardware matters for INT8 speed:
 6. Done: profiling (`scripts/profile_gpu.py`, `scripts/profile_report.py`, `slurm/profile_gpu.sh` → `results/profile_gpu.md`): TensorRT engine inspector and per-layer times, Nsight Systems, Nsight Compute.
    - INT8 convolutions are 1.6× faster than FP16 (2.32 → 1.45 ms at batch 32). But 5 extra quantize/layout-conversion layers add 0.47 ms: the INT8 NC/32HW32 layout meets the FP16 upsample, and each skip tensor is quantized separately for max-pool and concat. The conversion kernel is instruction-bound (~80 % SM, ~45 % DRAM).
    - Most FP16 convs are compute-bound (76–92 % tensor pipe). The full-resolution 64-channel ones are limited by on-chip memory; the convs use only 14–39 % of HBM bandwidth.
-   - Batch 1 is latency-bound (≈10 µs kernels, 26–28 % SM), not launch-bound (GPU 83–88 % busy; CUDA Graphs save 3–10 %).
+   - Batch 1 is latency-bound (≈10 µs kernels, 26–28 % SM), not launch-bound (GPU 83–88 % busy; CUDA Graphs save 7–10 % at batch 1).
    - PyTorch: no BN/ReLU fusion (48–205 kernels vs 19), and a bilinear upsample kernel at 2–8 % SM (≈4.8 ms of 37 ms).
-7. Next (from the profile): one shared INT8 scale per skip tensor (max-pool and concat consumers), so the conv epilogue writes INT8 and the extra quantize layers disappear (≤ 0.47 ms, INT8 ≈ 1.4× FP16), with an accuracy re-check. Possibly an INT8 Resize. Concurrent streams for the 3 ensemble members at batch 1. A100 numbers.
+   Explained step by step with figures in `docs/PROFILING.md`. Further finding: INT8 convs that write INT8 are 1.5–2.8× faster than FP16, the four forced to write FP16/FP32 (before the skip concat and the upsample) only 1.1–1.2×.
+7. In progress (`scripts/int8_qdq_fix.py`, `stemq/qdq_surgery.py`): one shared INT8 scale per skip tensor (max-pool and concat consumers), so the conv epilogue writes INT8 and the extra quantize layers disappear (≤ 0.47 ms, INT8 ≈ 1.4× FP16), with an accuracy re-check. Possibly an INT8 Resize. Concurrent streams for the 3 ensemble members at batch 1. A100 numbers.
 
 **4. Quantization-aware training**
 - Only if post-training INT8 misses the target, for example to get `int8_all` working.

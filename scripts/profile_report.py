@@ -97,6 +97,7 @@ for p in PRECS:
                           ai=F / B if F else 0.0, compute=cd, tactic=l.get("TacticName", "")))
         rows[(p, b)] = R
 e2e = g["e2e"]
+json.dump({f"{p}_b{b}": R for (p, b), R in rows.items()}, open(f"{ROOT}/results/profile_layers_{a.gpu}.json", "w"), indent=1)
 
 # ---------------- 1. where the time goes, by class ----------------
 L += [f"# GPU profile: {g['gpu'].replace('_', ' ')}, TensorRT {g['tensorrt']}, torch {g['torch']} (blur {g['blur']}, member {g['member']})", "",
