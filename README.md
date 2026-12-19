@@ -64,9 +64,37 @@ Size 7.62 → 1.97 MB. 3-member ensemble: Dice within ±0.002 of the FP32 ensemb
 
 CUDA-event timing, input already on the GPU, 5 warm-up + 20 timed runs.
 
+### Profiling: where the time goes and why
+[`scripts/profile_gpu.py`](scripts/profile_gpu.py) + [`scripts/profile_report.py`](scripts/profile_report.py) → [`results/profile_gpu.md`](results/profile_gpu.md). Four views of the same model:
+1. TensorRT engine inspector: what each fused layer runs as (precision, data layout, kernel).
+2. TensorRT `IProfiler`: per-layer time, plus FLOPs and bytes per layer for a roofline estimate.
+3. Nsight Systems: timeline, GPU busy vs idle, kernels per forward. The trace is [`profiles/h100_pytorch_trt_fp16_int8.nsys-rep`](profiles/), which opens in the Nsight Systems GUI.
+4. Nsight Compute: per-kernel hardware counters (SM, tensor-pipe, memory, DRAM throughput).
+
+TensorRT engines, batch 32 (layer times from `IProfiler`):
+
+| | FP16 engine | INT8 engine |
+|---|---|---|
+| layers / kernels | 19 | 24 |
+| convolutions | 2.32 ms (71 %) | 1.45 ms (51 %): **1.6× faster** |
+| quantize / layout conversions | 0.58 ms (18 %) | 1.04 ms (37 %): **+0.47 ms** |
+| upsample + max-pool | 0.36 ms | 0.34 ms |
+| tensor-pipe utilisation (time-weighted, Nsight Compute) | 48 % | 32 % |
+
+- **INT8 does speed up the math, but the gain is spent on layout changes.** The INT8 convs are 1.6× faster in total, and the large decoder convs 1.9–2.0×. But the INT8 kernels use a channel-interleaved layout (NC/32HW32) while the upsample runs in FP16 NHWC. Each skip tensor is also quantized twice, with different scales, for the max-pool and for the concat. That adds five conversion layers. The conversion kernel (`permutationKernelPLC3`) is the single largest kernel in the INT8 engine (37 % of GPU time). Nsight Compute shows it limited by instruction issue (~80 % SM), not bandwidth (~45 % DRAM).
+- **Most FP16 convolutions are compute-bound and efficient:** 76–92 % tensor-pipe in the 128–256-channel layers. The full-resolution 64-channel layers (first and last blocks) are limited by on-chip memory (L1/shared, L2) at 38–62 % tensor-pipe. DRAM is not what limits the convolutions: they use 14–39 % of HBM bandwidth (only the max-pools come close, at 81–87 %). INT8 gives no gain on the memory-limited `dconv_down1.conv2` (237 vs 240 µs) and about 2× on the compute-limited decoder convs.
+- **Batch 1 is latency-bound, not launch-bound.** The GPU is 83–88 % busy during a TensorRT forward (Nsight Systems), and CUDA Graph replay saves only 3–10 %. But each kernel is ~10 µs and reaches only 26–28 % SM throughput: one 201 × 201 window cannot fill an H100. Batch-1 latency is bounded by kernel duration, and throughput needs batching (or concurrent streams, e.g. the three ensemble members).
+- **Why PyTorch FP32 is 11–12× slower:**
+  - TensorRT folds BatchNorm and ReLU into the convolutions: 19 kernels per forward instead of 48 (batch 1) to 205 (batch 32).
+  - PyTorch's bilinear upsample (`align_corners=True`, NCHW) runs at 2–8 % SM throughput: about 4.8 ms of a 37 ms forward, against 0.24 ms for TensorRT's Resize.
+  - With AMP at batch 1 the GPU is idle 42 % of the time (105 small kernels, CPU-bound).
+  - With AMP at batch 32, casts, BatchNorm and ReLU (31 %) and the upsample (29 %) dominate.
+
+**Next step the profile points to (not done):** give each skip tensor one shared INT8 scale for both consumers, so TensorRT can write INT8 directly from the conv epilogue and drop the extra quantize layers. At best this recovers the 0.47 ms, i.e. INT8 at about 2.3 ms (≈1.4× FP16 instead of 1.16×). It needs an accuracy re-check.
+
 ### Takeaways
 - **CPU: INT8 is a large win.** 3–5× faster and 4× smaller with no measurable accuracy loss, provided the output conv stays in floating point.
-- **GPU: FP16 is the deployment choice.** INT8 adds only 1.18× at batch 32 and nothing at batch 1: this small U-Net is limited by memory traffic (upsample, concat, layout changes), not convolution math. INT8 also agrees less with FP32 (mask IoU 0.93 vs 0.996).
+- **GPU: FP16 is the deployment choice for now.** INT8 adds only 1.18× at batch 32 and nothing at batch 1, and agrees less with FP32 (mask IoU 0.93 vs 0.996). The profile shows why: INT8 makes the convolutions 1.6× faster, but the layout conversions it forces around the FP16 upsample and the skip connections take back more than half of that.
 - On GPU, **how** activations are calibrated matters more than **which** layers are quantized.
 
 ## Repository layout
@@ -85,13 +113,16 @@ scripts/    quantize_blur.py     CPU INT8 for one blur range (3 members, 2 schem
             calib_sweep.py       GPU INT8 activation-calibration sweep
             trt_int8_modelopt.py ModelOpt INT8 -> Q/DQ ONNX -> TensorRT INT8 (accuracy + speed)
             summarize.py         results/*.json -> results/summary.md
+            profile_gpu.py       GPU profiling: TensorRT inspector + per-layer times, CUDA Graphs, torch.profiler, NVTX ranges
+            profile_report.py    profiles (+ Nsight Systems / Compute) -> results/profile_gpu.md
             predict.py           minimal inference from a saved model
 slurm/      job scripts (+ local_env.example.sh for cluster-specific paths and modules)
 models/     fp32/blur_<b>/member_0k.pth                      FP32 state_dict + config
             int8_mixed/, int8_all/  blur_<b>/member_0k.pt     CPU INT8 TorchScript (x86)
             onnx/blur_<b>/member_0k.onnx                     FP32 ONNX (opset 17, dynamic batch)
             onnx_int8_qdq/int8_pct99.99/blur_<b>/member_0k.onnx   INT8 Q/DQ ONNX for TensorRT
-results/    JSON per experiment + summary.md
+results/    JSON per experiment + summary.md, profile_gpu.md
+profiles/   Nsight Systems trace (open in the Nsight Systems GUI)
 ```
 
 Blur keys: `00_01` = σ 0.01–0.10 Å, `01_02` = 0.10–0.20, `02_03` = 0.20–0.30, `03_04` = 0.30–0.40, `04_05` = 0.40–0.50.
@@ -136,6 +167,7 @@ python scripts/export_onnx.py                 # FP32 ONNX + parity
 sbatch slurm/trt_gpu.sh                       # TensorRT TF32/FP16 + baselines
 sbatch slurm/calib_sweep.sh                   # GPU INT8 calibration sweep
 sbatch slurm/trt_int8.sh                      # TensorRT INT8, all 15 models
+sbatch slurm/profile_gpu.sh                   # profiling: TensorRT layers, Nsight Systems, Nsight Compute
 python scripts/summarize.py                   # results/summary.md
 ```
 

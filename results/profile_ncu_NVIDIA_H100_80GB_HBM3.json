@@ -1,0 +1,1952 @@
+{
+ "pytorch_fp32_b1": {
+  "kernels": [
+   {
+    "us": 49.12,
+    "sm": 73.18875078081219,
+    "tensor": 0.012379386675823235,
+    "mem": 48.84361445967209,
+    "dram": 1.9291166318245905,
+    "l2": 13.568239872042781,
+    "dram_MB": 3.1744,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x32x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn"
+   },
+   {
+    "us": 10.624,
+    "sm": 51.25899231713811,
+    "tensor": 1.829298110255045,
+    "mem": 29.624972317572805,
+    "dram": 29.101960079122463,
+    "l2": 56.023280921271166,
+    "dram_MB": 10.357504,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 36.736,
+    "sm": 4.760870157732637,
+    "tensor": 0.0,
+    "mem": 12.472367435411122,
+    "dram": 8.411461854490613,
+    "l2": 18.658615303699218,
+    "dram_MB": 10.351616,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 8.096,
+    "sm": 22.376557846614944,
+    "tensor": 0.0,
+    "mem": 38.452281685870226,
+    "dram": 38.30428883251725,
+    "l2": 66.3192259858073,
+    "dram_MB": 10.388736,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 112.896,
+    "sm": 81.9550480031601,
+    "tensor": 0.005357230650818758,
+    "mem": 68.68705889732597,
+    "dram": 2.829999661556165,
+    "l2": 13.657374016728586,
+    "dram_MB": 10.703104,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn"
+   },
+   {
+    "us": 10.56,
+    "sm": 51.94067085088226,
+    "tensor": 1.8535799818316954,
+    "mem": 29.838419230554468,
+    "dram": 29.277611940298506,
+    "l2": 55.52033893573064,
+    "dram_MB": 10.357248,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 37.056,
+    "sm": 4.720958235499131,
+    "tensor": 0.0,
+    "mem": 12.328074849399972,
+    "dram": 8.351197380970794,
+    "l2": 18.601455404999445,
+    "dram_MB": 10.366976,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 7.936,
+    "sm": 22.839445731837777,
+    "tensor": 0.0,
+    "mem": 39.26132836747362,
+    "dram": 38.97929706307174,
+    "l2": 66.74737293188255,
+    "dram_MB": 10.36288,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 13.216,
+    "sm": 57.99537198384551,
+    "tensor": 0.36608259409054833,
+    "mem": 23.321051167964406,
+    "dram": 23.275776083264066,
+    "l2": 40.12908605737158,
+    "dram_MB": 10.305024,
+    "kernel": "max_pool_forward_nchw"
+   },
+   {
+    "us": 131.776,
+    "sm": 32.22943794042761,
+    "tensor": 0.1686741303057745,
+    "mem": 35.940569155413435,
+    "dram": 0.6755924119084036,
+    "l2": 8.389048642060972,
+    "dram_MB": 2.9824,
+    "kernel": "implicit_convolve_sgemm"
+   },
+   {
+    "us": 7.424,
+    "sm": 36.86811321910142,
+    "tensor": 1.3029265032188797,
+    "mem": 22.169807585715414,
+    "dram": 20.64745239320638,
+    "l2": 41.81882967772587,
+    "dram_MB": 5.135104,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 12.192,
+    "sm": 7.958107410427982,
+    "tensor": 0.0,
+    "mem": 14.416779121885392,
+    "dram": 12.556430446194225,
+    "l2": 26.799665044098514,
+    "dram_MB": 5.128448,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 5.408,
+    "sm": 17.301073849917795,
+    "tensor": 0.0,
+    "mem": 29.580230010952906,
+    "dram": 28.292148723836444,
+    "l2": 54.291894852135826,
+    "dram_MB": 5.125632,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 251.456,
+    "sm": 33.23203414725647,
+    "tensor": 0.17418006588097693,
+    "mem": 37.27191060722179,
+    "dram": 0.7015875066003653,
+    "l2": 6.158768203247163,
+    "dram_MB": 5.910016,
+    "kernel": "implicit_convolve_sgemm"
+   },
+   {
+    "us": 7.264,
+    "sm": 37.582733855942166,
+    "tensor": 1.3279912671294274,
+    "mem": 22.900506246427696,
+    "dram": 21.101190084818196,
+    "l2": 41.75185759777905,
+    "dram_MB": 5.134848,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 12.128,
+    "sm": 8.02585354752914,
+    "tensor": 0.0,
+    "mem": 14.578072646044774,
+    "dram": 12.617020438703582,
+    "l2": 27.141747195649007,
+    "dram_MB": 5.126144,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 5.472,
+    "sm": 17.115278699637063,
+    "tensor": 0.0,
+    "mem": 29.232135111689438,
+    "dram": 27.95984987343982,
+    "l2": 54.1208523096942,
+    "dram_MB": 5.125376,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 8.64,
+    "sm": 44.6563176168671,
+    "tensor": 0.279552938940047,
+    "mem": 17.777264981539336,
+    "dram": 17.715865118850193,
+    "l2": 32.52803340149966,
+    "dram_MB": 5.12768,
+    "kernel": "max_pool_forward_nchw"
+   },
+   {
+    "us": 201.376,
+    "sm": 21.12247660070346,
+    "tensor": 0.11072046651234368,
+    "mem": 23.711809318880963,
+    "dram": 0.3714717371350779,
+    "l2": 3.9577957028351975,
+    "dram_MB": 2.505984,
+    "kernel": "implicit_convolve_sgemm"
+   },
+   {
+    "us": 5.568,
+    "sm": 25.076947241646973,
+    "tensor": 0.8701978133669346,
+    "mem": 16.610338766379034,
+    "dram": 13.806827929318924,
+    "l2": 31.074757643549596,
+    "dram_MB": 2.57536,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 5.984,
+    "sm": 11.840374614607189,
+    "tensor": 0.0,
+    "mem": 19.01819075712881,
+    "dram": 12.811237928007023,
+    "l2": 30.430186823992134,
+    "dram_MB": 2.568192,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 4.416,
+    "sm": 11.326275608581694,
+    "tensor": 0.0,
+    "mem": 19.718958611481977,
+    "dram": 17.34285096257841,
+    "l2": 38.198097463284384,
+    "dram_MB": 2.565632,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 393.12,
+    "sm": 21.46796412237217,
+    "tensor": 0.11261147565301065,
+    "mem": 24.16183691256612,
+    "dram": 0.37699657998165464,
+    "l2": 3.0585582094179653,
+    "dram_MB": 4.964864,
+    "kernel": "implicit_convolve_sgemm"
+   },
+   {
+    "us": 5.504,
+    "sm": 25.26000119087857,
+    "tensor": 0.8756460078422855,
+    "mem": 16.879576782252855,
+    "dram": 13.96876084692815,
+    "l2": 31.642257161318117,
+    "dram_MB": 2.575616,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 5.76,
+    "sm": 12.32629354103217,
+    "tensor": 0.0,
+    "mem": 19.77042642396973,
+    "dram": 13.309452736318407,
+    "l2": 32.00697924123121,
+    "dram_MB": 2.568192,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 4.416,
+    "sm": 11.369554614969257,
+    "tensor": 0.0,
+    "mem": 19.651341251835046,
+    "dram": 17.34631191866753,
+    "l2": 38.28223008140932,
+    "dram_MB": 2.566144,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 109.184,
+    "sm": 2.0990432389022216,
+    "tensor": 0.0,
+    "mem": 2.6964667893215184,
+    "dram": 0.7025598852163567,
+    "l2": 3.782123144755969,
+    "dram_MB": 2.569728,
+    "kernel": "upsample_bilinear2d_out_frame"
+   },
+   {
+    "us": 14.688,
+    "sm": 59.8026317949998,
+    "tensor": 0.4925995133116809,
+    "mem": 33.555045871559635,
+    "dram": 33.49110655870972,
+    "l2": 57.56182720396975,
+    "dram_MB": 16.479232,
+    "kernel": "CatArrayBatchedCopy_aligned16_contig"
+   },
+   {
+    "us": 732.544,
+    "sm": 33.93493900727908,
+    "tensor": 0.17804462202511373,
+    "mem": 38.22503885956225,
+    "dram": 0.7226352946085579,
+    "l2": 4.6017974657420835,
+    "dram_MB": 17.733632,
+    "kernel": "implicit_convolve_sgemm"
+   },
+   {
+    "us": 7.2,
+    "sm": 37.99103030937746,
+    "tensor": 1.3426675581979253,
+    "mem": 23.06527093596059,
+    "dram": 21.2898175787728,
+    "l2": 44.345238095238095,
+    "dram_MB": 5.135104,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 12.288,
+    "sm": 7.901219418279296,
+    "tensor": 0.0,
+    "mem": 14.27590041612857,
+    "dram": 12.453358208955224,
+    "l2": 26.408140814081406,
+    "dram_MB": 5.1264,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 5.664,
+    "sm": 16.468916373724255,
+    "tensor": 0.0,
+    "mem": 28.163601212247887,
+    "dram": 27.01205835230627,
+    "l2": 52.039920576862784,
+    "dram_MB": 5.125376,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 251.488,
+    "sm": 33.23054047745273,
+    "tensor": 0.17417206531429655,
+    "mem": 37.27582717103975,
+    "dram": 0.7869749104078791,
+    "l2": 6.1690397304702795,
+    "dram_MB": 6.630144,
+    "kernel": "implicit_convolve_sgemm"
+   },
+   {
+    "us": 7.168,
+    "sm": 37.87923553290389,
+    "tensor": 1.3383996220359466,
+    "mem": 23.088997695852537,
+    "dram": 21.384861407249467,
+    "l2": 42.72146560236998,
+    "dram_MB": 5.135104,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 12.16,
+    "sm": 8.010485076745463,
+    "tensor": 0.0,
+    "mem": 14.474181967134115,
+    "dram": 12.583189316575021,
+    "l2": 26.765758276709555,
+    "dram_MB": 5.125888,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 5.376,
+    "sm": 17.31192241219237,
+    "tensor": 0.0,
+    "mem": 29.580363018205745,
+    "dram": 28.466240227434255,
+    "l2": 54.37362908532574,
+    "dram_MB": 5.126656,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 56.704,
+    "sm": 8.404494035193016,
+    "tensor": 0.0,
+    "mem": 14.57585433652644,
+    "dram": 3.2004312523162968,
+    "l2": 14.57585433652644,
+    "dram_MB": 6.079488,
+    "kernel": "upsample_bilinear2d_out_frame"
+   },
+   {
+    "us": 26.144,
+    "sm": 66.60550268576246,
+    "tensor": 0.5607088902919513,
+    "mem": 51.45862593632958,
+    "dram": 51.40466577759916,
+    "l2": 65.88633409528933,
+    "dram_MB": 45.02144,
+    "kernel": "CatArrayBatchedCopy_aligned16_contig"
+   },
+   {
+    "us": 317.376,
+    "sm": 84.84924725102458,
+    "tensor": 0.0019023634819416342,
+    "mem": 71.64788504137881,
+    "dram": 3.2514017932117993,
+    "l2": 16.43553263850188,
+    "dram_MB": 34.569216,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn"
+   },
+   {
+    "us": 10.72,
+    "sm": 51.00304978309149,
+    "tensor": 1.8200042345585021,
+    "mem": 29.305913654067695,
+    "dram": 28.85488973045221,
+    "l2": 54.66145976191782,
+    "dram_MB": 10.362368,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 36.704,
+    "sm": 4.765658819696019,
+    "tensor": 0.0,
+    "mem": 12.444129619283263,
+    "dram": 8.426498718265691,
+    "l2": 18.716358049325564,
+    "dram_MB": 10.361088,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 8.192,
+    "sm": 22.130814555867616,
+    "tensor": 0.0,
+    "mem": 37.82015382317802,
+    "dram": 37.79757462686567,
+    "l2": 64.95770642862284,
+    "dram_MB": 10.372864,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 113.28,
+    "sm": 81.8682193710518,
+    "tensor": 0.0053515543598105725,
+    "mem": 68.61238005892298,
+    "dram": 2.8276920482334096,
+    "l2": 13.58723816912335,
+    "dram_MB": 10.730752,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn"
+   },
+   {
+    "us": 10.88,
+    "sm": 50.42592757560911,
+    "tensor": 1.7995189523851947,
+    "mem": 28.964194720008674,
+    "dram": 28.422124670763825,
+    "l2": 53.46804358432266,
+    "dram_MB": 10.359296,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 37.184,
+    "sm": 4.705815944938711,
+    "tensor": 0.0,
+    "mem": 12.293301657841653,
+    "dram": 8.338479718447351,
+    "l2": 18.46218245713565,
+    "dram_MB": 10.386944,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 8.128,
+    "sm": 22.278486404115384,
+    "tensor": 0.0,
+    "mem": 38.166478129713425,
+    "dram": 38.06510753320014,
+    "l2": 65.01007040209028,
+    "dram_MB": 10.364672,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 16.768,
+    "sm": 47.01580137589427,
+    "tensor": 0.018234465216603518,
+    "mem": 30.503779035212137,
+    "dram": 18.520223310926283,
+    "l2": 25.441408026872875,
+    "dram_MB": 10.403328,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x32x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn"
+   },
+   {
+    "us": 6.016,
+    "sm": 27.570293344622606,
+    "tensor": 0.9617126977025374,
+    "mem": 17.647073242474754,
+    "dram": 15.306446490949508,
+    "l2": 34.3161094224924,
+    "dram_MB": 3.0848,
+    "kernel": "elementwise_kernel"
+   }
+  ],
+  "total_us": 3160.0
+ },
+ "trt_fp16_b1": {
+  "kernels": [
+   {
+    "us": 5.856,
+    "sm": 36.37290515243359,
+    "tensor": 0.41731872717788215,
+    "mem": 17.65133171912833,
+    "dram": 15.67898213848789,
+    "l2": 31.399944511702987,
+    "dram_MB": 3.07584,
+    "kernel": "nchwTonhwc"
+   },
+   {
+    "us": 15.936,
+    "sm": 17.768926636403574,
+    "tensor": 17.768926636403574,
+    "mem": 31.69199980475423,
+    "dram": 3.8069891506323805,
+    "l2": 18.31545558338244,
+    "dram_MB": 2.032384,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16_t1r3s3_aACCESS_execute_kernel_trt"
+   },
+   {
+    "us": 17.696,
+    "sm": 21.5417573151341,
+    "tensor": 21.5417573151341,
+    "mem": 29.597255369928398,
+    "dram": 8.914415265444928,
+    "l2": 29.597255369928398,
+    "dram_MB": 5.284608,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 5.376,
+    "sm": 26.56131574958314,
+    "tensor": 0.0,
+    "mem": 28.621054437328453,
+    "dram": 28.4591329068941,
+    "l2": 39.2893128510076,
+    "dram_MB": 5.125376,
+    "kernel": "sm50_xmma_pooling_coalescedC_NHWC_kMAX_2_False_execute_kernel_trt"
+   },
+   {
+    "us": 12.288,
+    "sm": 15.147500382815258,
+    "tensor": 15.147500382815258,
+    "mem": 13.334495649221386,
+    "dram": 3.5572139303482597,
+    "l2": 14.144585667097514,
+    "dram_MB": 1.46432,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x1x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 15.584,
+    "sm": 24.37923794790401,
+    "tensor": 24.37923794790401,
+    "mem": 21.952910022993706,
+    "dram": 5.537650556253641,
+    "l2": 21.37104677899657,
+    "dram_MB": 2.891008,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x1x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 4.768,
+    "sm": 15.383547365413328,
+    "tensor": 0.0,
+    "mem": 16.075782854209443,
+    "dram": 16.06090353601122,
+    "l2": 26.252307692307692,
+    "dram_MB": 2.565376,
+    "kernel": "sm50_xmma_pooling_coalescedC_NHWC_kMAX_2_False_execute_kernel_trt"
+   },
+   {
+    "us": 14.816,
+    "sm": 12.833554397434959,
+    "tensor": 12.833554397434959,
+    "mem": 10.943063061273147,
+    "dram": 2.5592985396989136,
+    "l2": 11.323710561869188,
+    "dram_MB": 1.270272,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x2x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 21.44,
+    "sm": 17.948983869577727,
+    "tensor": 17.948983869577727,
+    "mem": 14.06609923649627,
+    "dram": 3.4812207618623296,
+    "l2": 14.199214473396102,
+    "dram_MB": 2.500352,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x2x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 5.92,
+    "sm": 38.343901758760985,
+    "tensor": 0.41015881349258426,
+    "mem": 28.797715659753532,
+    "dram": 6.481323114158935,
+    "l2": 41.465784991483815,
+    "dram_MB": 1.285376,
+    "kernel": "ResizeVectorizedH2x4BilinearKernel"
+   },
+   {
+    "us": 8.672,
+    "sm": 44.13904098381641,
+    "tensor": 0.5601199493754864,
+    "mem": 25.09010996470269,
+    "dram": 17.672522993886652,
+    "l2": 39.287180966603316,
+    "dram_MB": 5.13408,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 29.248,
+    "sm": 39.82683795606559,
+    "tensor": 39.82683795606559,
+    "mem": 40.68477946543907,
+    "dram": 8.795845716711847,
+    "l2": 36.772166499498496,
+    "dram_MB": 8.61824,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x64_cgasize1x2x1_warpgroupsize1x1x1_g1_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 16.224,
+    "sm": 23.518708614658486,
+    "tensor": 23.518708614658486,
+    "mem": 25.039602968675535,
+    "dram": 5.350760987959612,
+    "l2": 22.889886664011296,
+    "dram_MB": 2.90816,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x64_cgasize1x2x1_warpgroupsize1x1x1_g1_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 8.896,
+    "sm": 51.75401301446713,
+    "tensor": 0.556625276370057,
+    "mem": 35.7326183677535,
+    "dram": 8.609041125308707,
+    "l2": 49.88852181419749,
+    "dram_MB": 2.565632,
+    "kernel": "ResizeVectorizedH2x4BilinearKernel"
+   },
+   {
+    "us": 12.8,
+    "sm": 59.33968571694276,
+    "tensor": 0.7587461676456294,
+    "mem": 31.873597435310288,
+    "dram": 24.339701492537312,
+    "l2": 50.74542019693153,
+    "dram_MB": 10.436864,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 34.848,
+    "sm": 33.64655901017197,
+    "tensor": 33.64655901017197,
+    "mem": 42.4133046523767,
+    "dram": 13.812151364390173,
+    "l2": 42.4133046523767,
+    "dram_MB": 16.124416,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 17.76,
+    "sm": 21.62433582480909,
+    "tensor": 21.62433582480909,
+    "mem": 30.06039066111882,
+    "dram": 8.883151808524945,
+    "l2": 30.06039066111882,
+    "dram_MB": 5.28512,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 8.32,
+    "sm": 15.089278241132794,
+    "tensor": 3.733974043366091,
+    "mem": 18.777736686390533,
+    "dram": 18.654420206659015,
+    "l2": 27.60004967004896,
+    "dram_MB": 5.19936,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_simple_t1r1s1_execute_kernel_trt"
+   },
+   {
+    "us": 5.152,
+    "sm": 24.668328674862344,
+    "tensor": 0.0,
+    "mem": 29.24075025693731,
+    "dram": 11.259479002503014,
+    "l2": 37.98047276464543,
+    "dram_MB": 1.943296,
+    "kernel": "nhwcTonchw"
+   }
+  ],
+  "total_us": 261.6
+ },
+ "trt_int8_b1": {
+  "kernels": [
+   {
+    "us": 7.392,
+    "sm": 33.913127226884406,
+    "tensor": 0.3299667425855261,
+    "mem": 18.080248016092888,
+    "dram": 12.456160754668218,
+    "l2": 21.85862467149797,
+    "dram_MB": 3.084544,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 7.648,
+    "sm": 20.113310935621044,
+    "tensor": 20.113310935621044,
+    "mem": 16.155004290828646,
+    "dram": 5.306688315743459,
+    "l2": 20.620105941962226,
+    "dram_MB": 1.359616,
+    "kernel": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu_execute_kernel_trt"
+   },
+   {
+    "us": 17.28,
+    "sm": 18.499664675242045,
+    "tensor": 16.480955304318538,
+    "mem": 28.60193419908089,
+    "dram": 4.6447761194029855,
+    "l2": 13.765976612958053,
+    "dram_MB": 2.688768,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_t1r3s3_execute_kernel_trt"
+   },
+   {
+    "us": 9.28,
+    "sm": 36.765334274646776,
+    "tensor": 0.0009289277387112056,
+    "mem": 16.883364865269353,
+    "dram": 16.694184251158003,
+    "l2": 27.07856736602629,
+    "dram_MB": 5.189888,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 5.664,
+    "sm": 28.26080375613758,
+    "tensor": 0.0,
+    "mem": 16.948082319925163,
+    "dram": 13.591702504427019,
+    "l2": 23.55654297890032,
+    "dram_MB": 2.578944,
+    "kernel": "sm72_xmma_pooling_IMMA_NCxHW32_generic_kMAX_execute_kernel_trt"
+   },
+   {
+    "us": 10.144,
+    "sm": 9.111277969665114,
+    "tensor": 9.111277969665114,
+    "mem": 11.644740654882643,
+    "dram": 2.2245868449550357,
+    "l2": 11.644740654882643,
+    "dram_MB": 0.755968,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_cgasize1x1x1_warpgroupsize1x1x1_g1_no_relu_up_beta0_packed_tensor_stride_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 14.656,
+    "sm": 19.350339345349806,
+    "tensor": 19.350339345349806,
+    "mem": 24.663099807789347,
+    "dram": 3.0434725933650526,
+    "l2": 10.59190514308585,
+    "dram_MB": 1.494272,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_execute_kernel_trt"
+   },
+   {
+    "us": 7.2,
+    "sm": 23.903067103035536,
+    "tensor": 0.0023976311404332517,
+    "mem": 10.714133764465622,
+    "dram": 10.691077943615259,
+    "l2": 20.23568507157464,
+    "dram_MB": 2.578688,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 4.864,
+    "sm": 16.561216035961397,
+    "tensor": 0.0,
+    "mem": 14.039711959163832,
+    "dram": 7.896307934014142,
+    "l2": 17.817057608167232,
+    "dram_MB": 1.286656,
+    "kernel": "sm72_xmma_pooling_IMMA_NCxHW32_generic_kMAX_execute_kernel_trt"
+   },
+   {
+    "us": 10.944,
+    "sm": 8.445337607319292,
+    "tensor": 8.445337607319292,
+    "mem": 7.852777628539193,
+    "dram": 1.803613511390416,
+    "l2": 8.189034545747594,
+    "dram_MB": 0.661248,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x128_cgasize4x2x1_warpgroupsize1x1x1_g1_no_relu_up_beta0_packed_tensor_stride_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 13.504,
+    "sm": 13.830683677887338,
+    "tensor": 13.830683677887338,
+    "mem": 17.289284316709423,
+    "dram": 2.8509584777534136,
+    "l2": 17.289284316709423,
+    "dram_MB": 1.289728,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize64x128x128_cgasize4x2x1_warpgroupsize1x1x1_g1_alignc4_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 5.632,
+    "sm": 14.627508055285956,
+    "tensor": 0.4366655806884647,
+    "mem": 17.175558571726874,
+    "dram": 13.630936227951151,
+    "l2": 27.561599498851535,
+    "dram_MB": 2.571776,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 5.824,
+    "sm": 39.06398904563982,
+    "tensor": 0.41797772345925044,
+    "mem": 29.467018671564126,
+    "dram": 6.589470231261278,
+    "l2": 41.79981634527089,
+    "dram_MB": 1.285632,
+    "kernel": "ResizeVectorizedH2x4BilinearKernel"
+   },
+   {
+    "us": 7.008,
+    "sm": 24.555033062114088,
+    "tensor": 0.0024627273063099176,
+    "mem": 11.008522727272728,
+    "dram": 10.986165065085535,
+    "l2": 21.409229675476748,
+    "dram_MB": 2.5792,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 9.184,
+    "sm": 37.21851817293539,
+    "tensor": 0.003774233725713854,
+    "mem": 18.875571901249273,
+    "dram": 16.704768838733166,
+    "l2": 29.372040946896995,
+    "dram_MB": 5.139456,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 28.384,
+    "sm": 20.40516594327027,
+    "tensor": 20.40516594327027,
+    "mem": 18.009137200165426,
+    "dram": 4.549967187736627,
+    "l2": 18.003670388751036,
+    "dram_MB": 4.3264,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x128_cgasize2x1x1_warpgroupsize2x1x1_g1_no_relu_up_beta0_packed_tensor_stride_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 14.528,
+    "sm": 19.533078829434693,
+    "tensor": 19.533078829434693,
+    "mem": 24.952423605904336,
+    "dram": 3.070287329870471,
+    "l2": 11.027899033992158,
+    "dram_MB": 1.494272,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_execute_kernel_trt"
+   },
+   {
+    "us": 6.368,
+    "sm": 30.438699700683316,
+    "tensor": 0.37976842578742326,
+    "mem": 16.348082458909833,
+    "dram": 12.06750168754219,
+    "l2": 28.27235583619649,
+    "dram_MB": 2.574336,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 8.704,
+    "sm": 52.5695100704506,
+    "tensor": 0.5654691257944168,
+    "mem": 36.41027383298226,
+    "dram": 8.798068481123794,
+    "l2": 51.02831759190052,
+    "dram_MB": 2.565376,
+    "kernel": "ResizeVectorizedH2x4BilinearKernel"
+   },
+   {
+    "us": 9.344,
+    "sm": 36.69129703518924,
+    "tensor": 0.0009269539674659755,
+    "mem": 16.854186021122192,
+    "dram": 16.57902269474545,
+    "l2": 25.38286449830466,
+    "dram_MB": 5.189632,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 13.664,
+    "sm": 49.56564440234274,
+    "tensor": 0.0012668045137652383,
+    "mem": 25.8448530436386,
+    "dram": 22.63623335314062,
+    "l2": 36.31713678516228,
+    "dram_MB": 10.3616,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 21.76,
+    "sm": 43.21107976404206,
+    "tensor": 43.21107976404206,
+    "mem": 32.35469647049539,
+    "dram": 10.859350307287094,
+    "l2": 16.865271520677656,
+    "dram_MB": 7.916032,
+    "kernel": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu_execute_kernel_trt"
+   },
+   {
+    "us": 10.624,
+    "sm": 29.116316910339552,
+    "tensor": 29.116316910339552,
+    "mem": 22.429470460146923,
+    "dram": 7.505124977522029,
+    "l2": 18.52069861272315,
+    "dram_MB": 2.671104,
+    "kernel": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu_execute_kernel_trt"
+   },
+   {
+    "us": 11.424,
+    "sm": 15.260783819326146,
+    "tensor": 0.9009458505883947,
+    "mem": 19.777094294851956,
+    "dram": 6.887244450018813,
+    "l2": 24.13623233261116,
+    "dram_MB": 2.635776,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize128x32x64_cgasize2x1x1_warpgroupsize1x1x1_g1_alignc4_execute_segment_k_off_kernel_trt"
+   }
+  ],
+  "total_us": 261.024
+ },
+ "pytorch_fp32_b32": {
+  "kernels": [
+   {
+    "us": 1010.784,
+    "sm": 81.62570837321263,
+    "tensor": 0.014349304495281134,
+    "mem": 39.907227811813826,
+    "dram": 12.046739424730275,
+    "l2": 15.588690016529561,
+    "dram_MB": 407.917824,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize256x64x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn"
+   },
+   {
+    "us": 294.784,
+    "sm": 72.92223368871937,
+    "tensor": 4.196071518788721,
+    "mem": 64.73653256228495,
+    "dram": 64.77269751978277,
+    "l2": 60.3873586028974,
+    "dram_MB": 639.647488,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 297.376,
+    "sm": 18.896714775180662,
+    "tensor": 0.0,
+    "mem": 65.75143514028831,
+    "dram": 65.7894900832114,
+    "l2": 71.31676776063257,
+    "dram_MB": 655.401216,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 214.176,
+    "sm": 25.930006625423708,
+    "tensor": 0.0,
+    "mem": 89.44975035663339,
+    "dram": 89.49144015467263,
+    "l2": 81.48991599508264,
+    "dram_MB": 642.091776,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 2888.96,
+    "sm": 86.41101877453995,
+    "tensor": 0.005000599458121539,
+    "mem": 41.87748188120089,
+    "dram": 6.678372426745317,
+    "l2": 9.839096804707912,
+    "dram_MB": 646.333952,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize256x64x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn"
+   },
+   {
+    "us": 295.296,
+    "sm": 72.75311880629624,
+    "tensor": 4.186338213042555,
+    "mem": 64.6463901889947,
+    "dram": 64.68197374635278,
+    "l2": 60.25357004195505,
+    "dram_MB": 639.860992,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 295.104,
+    "sm": 19.049552902917732,
+    "tensor": 0.0,
+    "mem": 66.12111102370031,
+    "dram": 66.16466140345767,
+    "l2": 71.75688480782803,
+    "dram_MB": 654.102784,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 214.144,
+    "sm": 25.923009315410688,
+    "tensor": 0.0,
+    "mem": 89.50799116720684,
+    "dram": 89.56615606962201,
+    "l2": 81.35707659813983,
+    "dram_MB": 642.53184,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 296.416,
+    "sm": 80.85710330863049,
+    "tensor": 0.5148707877053232,
+    "mem": 56.552877282657974,
+    "dram": 56.59018305858166,
+    "l2": 59.48616224325632,
+    "dram_MB": 561.936896,
+    "kernel": "max_pool_forward_nchw"
+   },
+   {
+    "us": 1450.784,
+    "sm": 85.20446615604834,
+    "tensor": 0.004930690175724078,
+    "mem": 41.35013755935294,
+    "dram": 4.649755611294389,
+    "l2": 8.517718746478605,
+    "dram_MB": 225.984,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize256x64x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn"
+   },
+   {
+    "us": 147.232,
+    "sm": 72.65945861021207,
+    "tensor": 4.1800411655679035,
+    "mem": 61.883375261532336,
+    "dram": 61.897355214797564,
+    "l2": 59.70630261452976,
+    "dram_MB": 305.294592,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 135.936,
+    "sm": 21.997052578545954,
+    "tensor": 0.0,
+    "mem": 68.55209925379843,
+    "dram": 68.58408522359952,
+    "l2": 70.48610871886734,
+    "dram_MB": 312.322048,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 106.048,
+    "sm": 26.014569602311642,
+    "tensor": 0.0,
+    "mem": 86.81178982183604,
+    "dram": 86.85223250074313,
+    "l2": 80.47209130993835,
+    "dram_MB": 308.551936,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 2810.4,
+    "sm": 86.46341268620913,
+    "tensor": 0.002545105997352927,
+    "mem": 41.604638191667846,
+    "dram": 3.3380683261744233,
+    "l2": 7.735473918488895,
+    "dram_MB": 314.273792,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize256x64x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn"
+   },
+   {
+    "us": 147.168,
+    "sm": 72.61801854898917,
+    "tensor": 4.177670858415405,
+    "mem": 61.91555462366306,
+    "dram": 61.94618557570919,
+    "l2": 59.10571537602309,
+    "dram_MB": 305.402624,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 135.744,
+    "sm": 21.951716433256603,
+    "tensor": 0.0,
+    "mem": 68.63155632179769,
+    "dram": 68.6654985327957,
+    "l2": 70.63442368138524,
+    "dram_MB": 312.251136,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 104.192,
+    "sm": 26.46416529415302,
+    "tensor": 0.0,
+    "mem": 88.36953015016424,
+    "dram": 88.39480729032968,
+    "l2": 81.89695229805992,
+    "dram_MB": 308.536064,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 149.792,
+    "sm": 80.01341655662618,
+    "tensor": 0.5093484541911101,
+    "mem": 54.46368835873503,
+    "dram": 54.48745165435375,
+    "l2": 58.40970255649083,
+    "dram_MB": 273.419776,
+    "kernel": "max_pool_forward_nchw"
+   },
+   {
+    "us": 2.592,
+    "sm": 0.42420314617333404,
+    "tensor": 0.011783420727037058,
+    "mem": 12.292043911272069,
+    "dram": 0.038326884098028376,
+    "l2": 13.837992304210047,
+    "dram_MB": 0.003328,
+    "kernel": "kern_precompute_indices"
+   },
+   {
+    "us": 1580.096,
+    "sm": 67.64686964357864,
+    "tensor": 0.002780673726226801,
+    "mem": 87.27706538267287,
+    "dram": 3.2618841069471385,
+    "l2": 25.630140485289232,
+    "dram_MB": 172.662016,
+    "kernel": "precomputed_convolve_sgemm"
+   },
+   {
+    "us": 204.48,
+    "sm": 12.987780693723632,
+    "tensor": 0.06807776644495386,
+    "mem": 14.686262680766287,
+    "dram": 0.5125172260761919,
+    "l2": 2.8950731547970405,
+    "dram_MB": 3.510784,
+    "kernel": "implicit_convolve_sgemm"
+   },
+   {
+    "us": 204.0,
+    "sm": 13.020099252671852,
+    "tensor": 0.0682444503122207,
+    "mem": 14.719063540304262,
+    "dram": 0.514734562481709,
+    "l2": 2.9585934986903175,
+    "dram_MB": 3.517696,
+    "kernel": "implicit_convolve_sgemm"
+   },
+   {
+    "us": 232.128,
+    "sm": 10.980329102937516,
+    "tensor": 0.05755580975308163,
+    "mem": 13.592868450809165,
+    "dram": 5.337777613174822,
+    "l2": 7.660359465659836,
+    "dram_MB": 41.508096,
+    "kernel": "implicit_convolve_sgemm"
+   },
+   {
+    "us": 231.488,
+    "sm": 11.011741413328126,
+    "tensor": 0.0577183273149678,
+    "mem": 13.63221359668528,
+    "dram": 5.3783831739835515,
+    "l2": 7.445930709307093,
+    "dram_MB": 41.708544,
+    "kernel": "implicit_convolve_sgemm"
+   },
+   {
+    "us": 73.536,
+    "sm": 72.28252115894846,
+    "tensor": 4.156581544206413,
+    "mem": 57.41581064459294,
+    "dram": 57.4339789304132,
+    "l2": 59.12482495504528,
+    "dram_MB": 141.48608,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 69.024,
+    "sm": 29.825013344946942,
+    "tensor": 0.0,
+    "mem": 64.30614341119593,
+    "dram": 64.32239359530581,
+    "l2": 71.8957995947126,
+    "dram_MB": 148.732928,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 52.256,
+    "sm": 26.450566064084775,
+    "tensor": 0.0,
+    "mem": 82.39440946540587,
+    "dram": 82.36612406430798,
+    "l2": 80.5330715542062,
+    "dram_MB": 144.18816,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 2.72,
+    "sm": 0.8167953544764214,
+    "tensor": 0.02268875984656726,
+    "mem": 12.06680470793374,
+    "dram": 0.03652326602282704,
+    "l2": 13.515693112467305,
+    "dram_MB": 0.003328,
+    "kernel": "kern_precompute_indices"
+   },
+   {
+    "us": 3084.0,
+    "sm": 68.69351117334244,
+    "tensor": 0.001424245367162095,
+    "mem": 88.88592940372395,
+    "dram": 2.508098263546083,
+    "l2": 23.586929894125635,
+    "dram_MB": 259.121664,
+    "kernel": "precomputed_convolve_sgemm"
+   },
+   {
+    "us": 403.488,
+    "sm": 13.057770309432668,
+    "tensor": 0.06849429603121375,
+    "mem": 14.798294218051641,
+    "dram": 0.4885209924680666,
+    "l2": 2.25725900116144,
+    "dram_MB": 6.603264,
+    "kernel": "implicit_convolve_sgemm"
+   },
+   {
+    "us": 402.496,
+    "sm": 13.093779198654632,
+    "tensor": 0.06868181967602455,
+    "mem": 14.838938054019529,
+    "dram": 0.4908261997375185,
+    "l2": 2.2551665279418867,
+    "dram_MB": 6.618112,
+    "kernel": "implicit_convolve_sgemm"
+   },
+   {
+    "us": 442.144,
+    "sm": 11.441336560261787,
+    "tensor": 0.060015557481150505,
+    "mem": 14.046483860083386,
+    "dram": 4.120850477294356,
+    "l2": 6.652907606967179,
+    "dram_MB": 61.037312,
+    "kernel": "implicit_convolve_sgemm"
+   },
+   {
+    "us": 442.752,
+    "sm": 11.4256178527762,
+    "tensor": 0.05993199268795246,
+    "mem": 14.031837191986368,
+    "dram": 4.11907504972967,
+    "l2": 6.011809921697278,
+    "dram_MB": 61.094912,
+    "kernel": "implicit_convolve_sgemm"
+   },
+   {
+    "us": 73.92,
+    "sm": 72.02699594579325,
+    "tensor": 4.141832390656595,
+    "mem": 57.103099173553716,
+    "dram": 57.14368417652,
+    "l2": 58.72873792939687,
+    "dram_MB": 141.506048,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 69.888,
+    "sm": 29.41189659034463,
+    "tensor": 0.0,
+    "mem": 63.490155277330906,
+    "dram": 63.521950686129784,
+    "l2": 70.76447284666153,
+    "dram_MB": 148.72064,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 51.328,
+    "sm": 27.02201643020524,
+    "tensor": 0.0,
+    "mem": 83.54580593672574,
+    "dram": 83.53846726467414,
+    "l2": 81.34399375085528,
+    "dram_MB": 143.643392,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 3313.152,
+    "sm": 2.1639584551490945,
+    "tensor": 0.0,
+    "mem": 3.5050346442382656,
+    "dram": 3.5074027175204185,
+    "l2": 3.775040159475472,
+    "dram_MB": 389.288704,
+    "kernel": "upsample_bilinear2d_out_frame"
+   },
+   {
+    "us": 341.664,
+    "sm": 78.15251314001745,
+    "tensor": 0.6727079012878516,
+    "mem": 84.35475924793367,
+    "dram": 84.40483729148582,
+    "l2": 78.62086458440358,
+    "dram_MB": 966.07616,
+    "kernel": "CatArrayBatchedCopy_aligned16_contig"
+   },
+   {
+    "us": 7869.888,
+    "sm": 91.4946217642933,
+    "tensor": 0.0009082216814944817,
+    "mem": 43.779327651215134,
+    "dram": 2.5414035970577715,
+    "l2": 8.762489253266722,
+    "dram_MB": 670.018816,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize256x64x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn"
+   },
+   {
+    "us": 146.624,
+    "sm": 73.0180797067918,
+    "tensor": 4.20069061979221,
+    "mem": 62.14001417020923,
+    "dram": 62.16616611399572,
+    "l2": 59.77758958460514,
+    "dram_MB": 305.35424,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 136.0,
+    "sm": 21.91957500987839,
+    "tensor": 0.0,
+    "mem": 68.5100690138567,
+    "dram": 68.54180860403864,
+    "l2": 70.55154162273813,
+    "dram_MB": 312.27648,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 106.304,
+    "sm": 26.067266298204444,
+    "tensor": 0.0,
+    "mem": 86.52454238145609,
+    "dram": 86.55343391411397,
+    "l2": 80.21912671327132,
+    "dram_MB": 308.232704,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 2809.6,
+    "sm": 86.44760414453748,
+    "tensor": 0.002544640958658942,
+    "mem": 41.60102301623675,
+    "dram": 3.335730459320709,
+    "l2": 7.912856064582854,
+    "dram_MB": 313.964288,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize256x64x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn"
+   },
+   {
+    "us": 146.72,
+    "sm": 72.8940252334508,
+    "tensor": 4.193540545345048,
+    "mem": 62.09640807350454,
+    "dram": 62.12174026269959,
+    "l2": 59.46172339416073,
+    "dram_MB": 305.335808,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 136.256,
+    "sm": 21.977041404294834,
+    "tensor": 0.0,
+    "mem": 68.38072104951667,
+    "dram": 68.42867858920522,
+    "l2": 70.34865581585106,
+    "dram_MB": 312.347904,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 105.44,
+    "sm": 26.17181083202939,
+    "tensor": 0.0,
+    "mem": 87.10967388532079,
+    "dram": 87.1315652390551,
+    "l2": 80.69687324834754,
+    "dram_MB": 307.7696,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 1776.448,
+    "sm": 8.220315264389642,
+    "tensor": 0.0,
+    "mem": 14.643395997392512,
+    "dram": 13.520003828535387,
+    "l2": 16.219529749452462,
+    "dram_MB": 804.589056,
+    "kernel": "upsample_bilinear2d_out_frame"
+   },
+   {
+    "us": 690.784,
+    "sm": 78.16137416751417,
+    "tensor": 0.6732992407183526,
+    "mem": 85.05225450795457,
+    "dram": 85.1067108520952,
+    "l2": 78.56257076656117,
+    "dram_MB": 1969.476864,
+    "kernel": "CatArrayBatchedCopy_aligned16_contig"
+   },
+   {
+    "us": 8137.6,
+    "sm": 89.90604074791891,
+    "tensor": 0.0017745505033595124,
+    "mem": 43.07557564313883,
+    "dram": 4.8596949190344,
+    "l2": 9.888662986494436,
+    "dram_MB": 1324.799488,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize256x64x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn"
+   },
+   {
+    "us": 295.104,
+    "sm": 72.6684712036527,
+    "tensor": 4.18147461123728,
+    "mem": 64.6626194597191,
+    "dram": 64.70199425772893,
+    "l2": 60.34292824776109,
+    "dram_MB": 639.64288,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 294.432,
+    "sm": 18.998968808354547,
+    "tensor": 0.0,
+    "mem": 66.36503465305445,
+    "dram": 66.40708423970788,
+    "l2": 72.15090721059565,
+    "dram_MB": 655.004416,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 214.528,
+    "sm": 26.01480756970288,
+    "tensor": 0.0,
+    "mem": 89.26821765483297,
+    "dram": 89.31286289317138,
+    "l2": 81.4472044438748,
+    "dram_MB": 641.86368,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 2890.208,
+    "sm": 86.37248329984595,
+    "tensor": 0.004998369171966858,
+    "mem": 41.86621087925909,
+    "dram": 6.676363859904191,
+    "l2": 9.97399635360135,
+    "dram_MB": 646.418688,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize256x64x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn"
+   },
+   {
+    "us": 295.264,
+    "sm": 72.79841615630026,
+    "tensor": 4.188944047065872,
+    "mem": 64.61814077069201,
+    "dram": 64.65536412443042,
+    "l2": 60.61784310501269,
+    "dram_MB": 639.528448,
+    "kernel": "elementwise_kernel"
+   },
+   {
+    "us": 296.416,
+    "sm": 18.890798514706226,
+    "tensor": 0.0,
+    "mem": 66.0146120961525,
+    "dram": 66.05353025437425,
+    "l2": 71.51342238168826,
+    "dram_MB": 655.907328,
+    "kernel": "bn_fw_inf_1C11_kernel_NCHW"
+   },
+   {
+    "us": 214.336,
+    "sm": 25.985868988839577,
+    "tensor": 0.0,
+    "mem": 89.32805408579834,
+    "dram": 89.37329476832022,
+    "l2": 81.733445209088,
+    "dram_MB": 641.723136,
+    "kernel": "vectorized_elementwise_kernel"
+   },
+   {
+    "us": 310.08,
+    "sm": 79.79879986185674,
+    "tensor": 0.03116925339686541,
+    "mem": 52.873036192005316,
+    "dram": 40.67013539115568,
+    "l2": 48.533784880943614,
+    "dram_MB": 422.468352,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x32x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn"
+   },
+   {
+    "us": 87.744,
+    "sm": 72.64098142935795,
+    "tensor": 4.177806664427238,
+    "mem": 59.19245152933311,
+    "dram": 59.21943891048043,
+    "l2": 59.88107306012205,
+    "dram_MB": 174.07104,
+    "kernel": "elementwise_kernel"
+   }
+  ],
+  "total_us": 49231.264
+ },
+ "trt_fp16_b32": {
+  "kernels": [
+   {
+    "us": 86.336,
+    "sm": 77.05667234044155,
+    "tensor": 0.8958148979944159,
+    "mem": 51.73082096737653,
+    "dram": 51.739818328668,
+    "l2": 60.96389973693489,
+    "dram_MB": 149.6448,
+    "kernel": "nchwTonhwc"
+   },
+   {
+    "us": 242.56,
+    "sm": 38.46627582189389,
+    "tensor": 38.46627582189389,
+    "mem": 72.36329181169536,
+    "dram": 25.325310124837557,
+    "l2": 38.6229479767389,
+    "dram_MB": 205.787392,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16_t1r3s3_aACCESS_execute_kernel_trt"
+   },
+   {
+    "us": 240.064,
+    "sm": 53.17040143127579,
+    "tensor": 53.17040143127579,
+    "mem": 79.63144588092487,
+    "dram": 39.19384681497869,
+    "l2": 79.63144588092487,
+    "dram_MB": 315.20256,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 68.288,
+    "sm": 64.34948014240304,
+    "tensor": 0.0,
+    "mem": 87.01490098832629,
+    "dram": 87.01679978737988,
+    "l2": 83.76254736066107,
+    "dram_MB": 199.063808,
+    "kernel": "sm50_xmma_pooling_coalescedC_NHWC_kMAX_2_False_execute_kernel_trt"
+   },
+   {
+    "us": 80.672,
+    "sm": 77.93655396220103,
+    "tensor": 77.93655396220103,
+    "mem": 69.1392151166606,
+    "dram": 37.80920861776008,
+    "l2": 60.241071234090136,
+    "dram_MB": 102.17984,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x1x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 144.48,
+    "sm": 90.0452195837097,
+    "tensor": 90.0452195837097,
+    "mem": 73.78242370465418,
+    "dram": 30.676438405976768,
+    "l2": 74.32726137782318,
+    "dram_MB": 148.476416,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x1x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 35.648,
+    "sm": 61.775027979650964,
+    "tensor": 0.0,
+    "mem": 80.64677939360682,
+    "dram": 80.64824888126691,
+    "l2": 79.38237008934436,
+    "dram_MB": 96.310784,
+    "kernel": "sm50_xmma_pooling_coalescedC_NHWC_kMAX_2_False_execute_kernel_trt"
+   },
+   {
+    "us": 75.2,
+    "sm": 82.52247125574704,
+    "tensor": 82.52247125574704,
+    "mem": 67.26110066924863,
+    "dram": 16.44356938710702,
+    "l2": 68.47027461006617,
+    "dram_MB": 41.42464,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x2x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 145.376,
+    "sm": 87.77084677610138,
+    "tensor": 87.77084677610138,
+    "mem": 68.70309888231597,
+    "dram": 13.954142998413174,
+    "l2": 57.68071220684151,
+    "dram_MB": 67.958016,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x2x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 92.224,
+    "sm": 76.90470342906251,
+    "tensor": 0.8311266919661631,
+    "mem": 59.09456190349947,
+    "dram": 59.1044776119403,
+    "l2": 73.06240709920853,
+    "dram_MB": 182.60352,
+    "kernel": "ResizeVectorizedH2x4BilinearKernel"
+   },
+   {
+    "us": 151.776,
+    "sm": 78.20186392673696,
+    "tensor": 1.008389866715439,
+    "mem": 61.597803768419354,
+    "dram": 61.62598770851624,
+    "l2": 70.61263858093126,
+    "dram_MB": 313.337088,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 406.784,
+    "sm": 92.10796514022678,
+    "tensor": 92.10796514022678,
+    "mem": 93.28151016552383,
+    "dram": 23.52210627166246,
+    "l2": 84.46780168914835,
+    "dram_MB": 320.541952,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x64_cgasize1x2x1_warpgroupsize1x1x1_g1_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 169.568,
+    "sm": 76.20882780039824,
+    "tensor": 76.20882780039824,
+    "mem": 80.6979610632428,
+    "dram": 26.01606047888506,
+    "l2": 69.45505868293256,
+    "dram_MB": 147.78496,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x64_cgasize1x2x1_warpgroupsize1x1x1_g1_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 185.376,
+    "sm": 78.49959921993451,
+    "tensor": 0.8484871267878382,
+    "mem": 62.80266922448119,
+    "dram": 62.83511494830353,
+    "l2": 73.46066668562095,
+    "dram_MB": 390.212096,
+    "kernel": "ResizeVectorizedH2x4BilinearKernel"
+   },
+   {
+    "us": 303.296,
+    "sm": 79.16732582600999,
+    "tensor": 1.0211890858568118,
+    "mem": 63.72828832857903,
+    "dram": 63.76399076573242,
+    "l2": 71.25866893401289,
+    "dram_MB": 647.868672,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 610.88,
+    "sm": 62.47341146252508,
+    "tensor": 62.47341146252508,
+    "mem": 73.43121444169876,
+    "dram": 31.992331688857963,
+    "l2": 73.43121444169876,
+    "dram_MB": 654.706432,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 239.552,
+    "sm": 53.06318922595258,
+    "tensor": 53.06318922595258,
+    "mem": 78.95854860892274,
+    "dram": 39.25117134073156,
+    "l2": 78.95854860892274,
+    "dram_MB": 314.990336,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 87.072,
+    "sm": 45.635796192300496,
+    "tensor": 11.765096985710754,
+    "mem": 74.73934206462842,
+    "dram": 74.76487463454502,
+    "l2": 74.30812558392762,
+    "dram_MB": 218.08256,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_simple_t1r1s1_execute_kernel_trt"
+   },
+   {
+    "us": 67.84,
+    "sm": 56.43574951927097,
+    "tensor": 0.0,
+    "mem": 63.28337677694439,
+    "dram": 62.262799211489714,
+    "l2": 79.3915233171355,
+    "dram_MB": 141.500928,
+    "kernel": "nhwcTonchw"
+   }
+  ],
+  "total_us": 3432.992
+ },
+ "trt_int8_b32": {
+  "kernels": [
+   {
+    "us": 100.672,
+    "sm": 84.86778129178843,
+    "tensor": 0.9538340044612018,
+    "mem": 43.346966354395086,
+    "dram": 38.97547228890513,
+    "l2": 46.34590060522904,
+    "dram_MB": 131.445248,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 84.224,
+    "sm": 58.63427477964676,
+    "tensor": 58.63427477964676,
+    "mem": 47.5202690857682,
+    "dram": 37.027718550106606,
+    "l2": 48.250113078876865,
+    "dram_MB": 104.473856,
+    "kernel": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu_execute_kernel_trt"
+   },
+   {
+    "us": 236.928,
+    "sm": 42.9616845089784,
+    "tensor": 38.71408321223532,
+    "mem": 70.32965436655012,
+    "dram": 28.684938355225494,
+    "l2": 34.541653676568835,
+    "dram_MB": 227.67488,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_t1r3s3_execute_kernel_trt"
+   },
+   {
+    "us": 154.528,
+    "sm": 78.9808212174013,
+    "tensor": 0.001763304422691989,
+    "mem": 45.98693055994938,
+    "dram": 46.00731278377217,
+    "l2": 48.975508778174984,
+    "dram_MB": 238.165504,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 65.088,
+    "sm": 76.38253127040007,
+    "tensor": 0.0,
+    "mem": 45.085116777212,
+    "dram": 45.07445075507419,
+    "l2": 51.92606514037013,
+    "dram_MB": 98.282496,
+    "kernel": "sm72_xmma_pooling_IMMA_NCxHW32_generic_kMAX_execute_kernel_trt"
+   },
+   {
+    "us": 51.968,
+    "sm": 58.60563757744644,
+    "tensor": 58.60563757744644,
+    "mem": 60.48961550835404,
+    "dram": 23.603999705903977,
+    "l2": 61.14049386336973,
+    "dram_MB": 41.092864,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_cgasize1x1x1_warpgroupsize1x1x1_g1_no_relu_up_beta0_packed_tensor_stride_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 160.512,
+    "sm": 56.59522720134309,
+    "tensor": 56.59522720134309,
+    "mem": 72.28424625343199,
+    "dram": 18.91961246399581,
+    "l2": 25.58299758185883,
+    "dram_MB": 101.733632,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_execute_kernel_trt"
+   },
+   {
+    "us": 79.488,
+    "sm": 77.00117194074944,
+    "tensor": 0.006900463804611449,
+    "mem": 42.388909820687104,
+    "dram": 42.398730982767326,
+    "l2": 46.19733440855464,
+    "dram_MB": 112.901376,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 35.008,
+    "sm": 71.39276387390917,
+    "tensor": 0.0,
+    "mem": 40.12598830781601,
+    "dram": 39.94586482577968,
+    "l2": 47.7898757077289,
+    "dram_MB": 46.847232,
+    "kernel": "sm72_xmma_pooling_IMMA_NCxHW32_generic_kMAX_execute_kernel_trt"
+   },
+   {
+    "us": 49.504,
+    "sm": 62.923689839967544,
+    "tensor": 62.923689839967544,
+    "mem": 55.588883269238885,
+    "dram": 7.4216634989242545,
+    "l2": 36.70549680872479,
+    "dram_MB": 12.307968,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x128_cgasize4x2x1_warpgroupsize1x1x1_g1_no_relu_up_beta0_packed_tensor_stride_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 113.6,
+    "sm": 54.57941930580302,
+    "tensor": 54.57941930580302,
+    "mem": 60.96619400023706,
+    "dram": 21.62182888375026,
+    "l2": 60.96619400023706,
+    "dram_MB": 82.284032,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize64x128x128_cgasize4x2x1_warpgroupsize1x1x1_g1_alignc4_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 47.488,
+    "sm": 69.6700437426707,
+    "tensor": 1.6566037560335503,
+    "mem": 71.31144902531352,
+    "dram": 71.3003178179185,
+    "l2": 82.77858111857927,
+    "dram_MB": 113.427968,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 93.056,
+    "sm": 76.79107089265139,
+    "tensor": 0.8299072858701749,
+    "mem": 58.5162408039937,
+    "dram": 58.52561128333573,
+    "l2": 72.20751142385981,
+    "dram_MB": 182.446336,
+    "kernel": "ResizeVectorizedH2x4BilinearKernel"
+   },
+   {
+    "us": 79.936,
+    "sm": 76.96017876599974,
+    "tensor": 0.006896799454003376,
+    "mem": 42.16418195718654,
+    "dram": 42.178793781293685,
+    "l2": 45.4878218459826,
+    "dram_MB": 112.948736,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 155.68,
+    "sm": 79.03240318869473,
+    "tensor": 0.007086207030181705,
+    "mem": 45.43833398744113,
+    "dram": 45.46468070745962,
+    "l2": 53.65267806803233,
+    "dram_MB": 237.11104,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 227.552,
+    "sm": 81.94837963440496,
+    "tensor": 81.94837963440496,
+    "mem": 69.35178493746251,
+    "dram": 20.56518700268871,
+    "l2": 69.35742380053902,
+    "dram_MB": 156.768256,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x128_cgasize2x1x1_warpgroupsize2x1x1_g1_no_relu_up_beta0_packed_tensor_stride_execute_segment_k_off_kernel_trt"
+   },
+   {
+    "us": 162.24,
+    "sm": 56.57202224092387,
+    "tensor": 56.57202224092387,
+    "mem": 72.25599337688287,
+    "dram": 18.82780181930584,
+    "l2": 25.058069376149376,
+    "dram_MB": 102.329856,
+    "kernel": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_execute_kernel_trt"
+   },
+   {
+    "us": 92.672,
+    "sm": 82.49436179136592,
+    "tensor": 0.8296887430594773,
+    "mem": 47.90789907651715,
+    "dram": 47.91184959181991,
+    "l2": 54.56578706422424,
+    "dram_MB": 148.742912,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 184.832,
+    "sm": 78.2944232747445,
+    "tensor": 0.8462713225204482,
+    "mem": 63.004442798963346,
+    "dram": 63.04080704510688,
+    "l2": 73.38464822377321,
+    "dram_MB": 390.340608,
+    "kernel": "ResizeVectorizedH2x4BilinearKernel"
+   },
+   {
+    "us": 155.68,
+    "sm": 79.15408655355083,
+    "tensor": 0.0017671728860209688,
+    "mem": 45.64928080148237,
+    "dram": 45.662843030479664,
+    "l2": 48.852337834688,
+    "dram_MB": 238.144512,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 307.072,
+    "sm": 80.16248887877234,
+    "tensor": 0.0017901497569048112,
+    "mem": 47.40570260956762,
+    "dram": 47.43603367074589,
+    "l2": 55.32919343462264,
+    "dram_MB": 487.970304,
+    "kernel": "permutationKernelPLC3"
+   },
+   {
+    "us": 367.008,
+    "sm": 81.28996565156199,
+    "tensor": 81.28996565156199,
+    "mem": 61.01592044013322,
+    "dram": 26.35950251358953,
+    "l2": 36.802952348397234,
+    "dram_MB": 324.083968,
+    "kernel": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu_execute_kernel_trt"
+   },
+   {
+    "us": 143.424,
+    "sm": 69.68129000652073,
+    "tensor": 69.68129000652073,
+    "mem": 53.917972395244384,
+    "dram": 31.290561915989002,
+    "l2": 40.457219945690404,
+    "dram_MB": 150.341888,
+    "kernel": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu_execute_kernel_trt"
+   },
+   {
+    "us": 97.632,
+    "sm": 41.59832268862716,
+    "tensor": 3.582188523220441,
+    "mem": 67.50259988971074,
+    "dram": 49.625774764329776,
+    "l2": 79.52014427514776,
+    "dram_MB": 162.309632,
+    "kernel": "sm90_xmma_fprop_implicit_gemm_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize128x32x64_cgasize2x1x1_warpgroupsize1x1x1_g1_alignc4_execute_segment_k_off_kernel_trt"
+   }
+  ],
+  "total_us": 3245.792
+ }
+}

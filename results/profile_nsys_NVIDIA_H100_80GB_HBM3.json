@@ -1,0 +1,162 @@
+{
+ "pytorch_fp32_b1": {
+  "wall_ms": 2.45919415,
+  "busy_ms": 2.3846708999999997,
+  "kernels": 48.0,
+  "mean_kernel_us": 49.68064375,
+  "top_kernels": {
+   "implicit_convolve_sgemm": 1.5639305,
+   "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn": 0.43362490000000004,
+   "bn_fw_inf_1C11_kernel_NCHW": 0.10846435,
+   "upsample_bilinear2d_out_frame": 0.08231105,
+   "elementwise_kernel": 0.060498449999999995,
+   "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x32x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn": 0.038426800000000004,
+   "vectorized_elementwise_kernel": 0.0380347,
+   "CatArrayBatchedCopy_aligned16_contig": 0.033084300000000004
+  }
+ },
+ "pytorch_amp_b1": {
+  "wall_ms": 1.1665708000000001,
+  "busy_ms": 0.6792954499999999,
+  "kernels": 105.0,
+  "mean_kernel_us": 6.469480476190476,
+  "top_kernels": {
+   "unrolled_elementwise_kernel": 0.12174594999999999,
+   "bn_fw_inf_1C11_kernel_NCHW": 0.10891825,
+   "upsample_bilinear2d_out_frame": 0.08228545,
+   "nchwToNhwcKernel": 0.07118265,
+   "elementwise_kernel": 0.0567751,
+   "sm90_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_warpgroupsize1x1x1_g1_execute_segment_k_off_kernel__5x_cudnn": 0.054548349999999995,
+   "sm90_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize64x128x64_warpgroupsize1x1x1_g1_execute_segment_k_off_kernel__5x_cudnn": 0.05364105,
+   "nhwcToNchwKernel": 0.0401228
+  }
+ },
+ "trt_tf32_b1": {
+  "wall_ms": 0.3849094,
+  "busy_ms": 0.34045495000000003,
+  "kernels": 21.0,
+  "mean_kernel_us": 16.212140476190477,
+  "top_kernels": {
+   "sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x64x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt": 0.09417475,
+   "sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize256x64x32_cgasize1x2x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt": 0.04074015,
+   "ResizeBilinearKernel": 0.0391613,
+   "sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt": 0.02861405,
+   "sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x32_cgasize2x2x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt": 0.02607485,
+   "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x64_stage1_warpsize4x1x1_g1_tensor16x8x8_execute_kernel_trt": 0.0226253,
+   "sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x32_cgasize4x1x1_warpgroupsize1x1x1_g1_execute_segment_k_off_kernel_trt": 0.017743650000000003,
+   "permutationKernelPLC3": 0.01642365
+  }
+ },
+ "trt_fp16_b1": {
+  "wall_ms": 0.22094525,
+  "busy_ms": 0.19197915,
+  "kernels": 19.0,
+  "mean_kernel_us": 10.104165789473683,
+  "top_kernels": {
+   "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt": 0.0579978,
+   "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x64_cgasize1x2x1_warpgroupsize1x1x1_g1_execute_segment_k_off_kernel_trt": 0.03464615,
+   "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x2x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt": 0.025275,
+   "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x1x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt": 0.02014535,
+   "permutationKernelPLC3": 0.01485735,
+   "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16_t1r3s3_aACCESS_execute_kernel_trt": 0.01142715,
+   "ResizeVectorizedH2x4BilinearKernel": 0.0095728,
+   "sm50_xmma_pooling_coalescedC_NHWC_kMAX_2_False_execute_kernel_trt": 0.00536175
+  }
+ },
+ "trt_int8_b1": {
+  "wall_ms": 0.21600255,
+  "busy_ms": 0.1785669,
+  "kernels": 24.0,
+  "mean_kernel_us": 7.4402875,
+  "top_kernels": {
+   "permutationKernelPLC3": 0.047672599999999996,
+   "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu_execute_kernel_trt": 0.027852400000000003,
+   "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x128_cgasize2x1x1_warpgroupsize2x1x1_g1_no_relu_up_beta0_packed_tensor_stride_execute_segment_k_off_kernel_trt": 0.02146525,
+   "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_execute_kernel_trt": 0.020613950000000002,
+   "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_t1r3s3_execute_kernel_trt": 0.01262395,
+   "sm90_xmma_fprop_implicit_gemm_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize64x128x128_cgasize4x2x1_warpgroupsize1x1x1_g1_alignc4_execute_segment_k_off_kernel_trt": 0.009785450000000001,
+   "ResizeVectorizedH2x4BilinearKernel": 0.0096655,
+   "sm90_xmma_fprop_implicit_gemm_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize128x32x64_cgasize2x1x1_warpgroupsize1x1x1_g1_alignc4_execute_segment_k_off_kernel_trt": 0.00818235
+  }
+ },
+ "pytorch_fp32_b32": {
+  "wall_ms": 37.0882381,
+  "busy_ms": 36.85319225,
+  "kernels": 205.0,
+  "mean_kernel_us": 206.31237341463415,
+  "top_kernels": {
+   "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize256x64x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn": 17.31168825,
+   "upsample_bilinear2d_out_frame": 4.79847055,
+   "precomputed_convolve_sgemm": 4.07347175,
+   "implicit_convolve_sgemm": 3.32208465,
+   "sm80_xmma_gemm_cf32cf32_f32f32_cf32_nt_n_tilesize32x32x8_stage3_warpsize2x2x1_ffma_aligna8_alignc8_execute_kernel__51_cublas": 3.21466225,
+   "elementwise_kernel": 1.925126,
+   "bn_fw_inf_1C11_kernel_NCHW": 1.9198652,
+   "fft2d_r2c_32x32": 1.7605117
+  }
+ },
+ "pytorch_amp_b32": {
+  "wall_ms": 16.48459665,
+  "busy_ms": 16.2502264,
+  "kernels": 110.0,
+  "mean_kernel_us": 147.7293309090909,
+  "top_kernels": {
+   "upsample_bilinear2d_out_frame": 4.7978424,
+   "elementwise_kernel": 2.8968536499999997,
+   "unrolled_elementwise_kernel": 1.4006965500000002,
+   "nchwToNhwcKernel": 1.3588166499999998,
+   "bn_fw_inf_1C11_kernel_NCHW": 1.25535905,
+   "sm90_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x64x32_warpgroupsize1x1x1_g1_execute_segment_k_off_kernel__5x_cudnn": 1.04139175,
+   "nhwcToNchwKernel": 1.02678375,
+   "vectorized_elementwise_kernel": 0.74678915
+  }
+ },
+ "trt_tf32_b32": {
+  "wall_ms": 7.1992973,
+  "busy_ms": 7.1357549,
+  "kernels": 21.0,
+  "mean_kernel_us": 339.7978523809524,
+  "top_kernels": {
+   "sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x64x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt": 2.14584995,
+   "ResizeBilinearKernel": 1.1701051999999998,
+   "sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize256x64x32_cgasize1x2x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt": 0.8318217,
+   "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x64_stage1_warpsize4x1x1_g1_tensor16x8x8_execute_kernel_trt": 0.46539265,
+   "permutationKernelPLC3": 0.46139425,
+   "sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt": 0.3948027,
+   "sm50_xmma_pooling_max_nhwc_FP32FP32_WINDOWSIZE_0_NOT_PROPAGATE_NAN_2D_execute_kernel_trt": 0.33105005,
+   "nchwToNhwcKernel": 0.31428875
+  }
+ },
+ "trt_fp16_b32": {
+  "wall_ms": 3.2385227000000003,
+  "busy_ms": 3.17987825,
+  "kernels": 19.0,
+  "mean_kernel_us": 167.36201315789475,
+  "top_kernels": {
+   "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt": 1.0247259499999999,
+   "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x64_cgasize1x2x1_warpgroupsize1x1x1_g1_execute_segment_k_off_kernel_trt": 0.549817,
+   "permutationKernelPLC3": 0.4177933,
+   "ResizeVectorizedH2x4BilinearKernel": 0.23793145000000002,
+   "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x1x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt": 0.22256345000000002,
+   "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16_t1r3s3_aACCESS_execute_kernel_trt": 0.20359105,
+   "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x2x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt": 0.17931604999999998,
+   "sm50_xmma_pooling_coalescedC_NHWC_kMAX_2_False_execute_kernel_trt": 0.11189310000000001
+  }
+ },
+ "trt_int8_b32": {
+  "wall_ms": 2.8401837999999997,
+  "busy_ms": 2.7805207999999997,
+  "kernels": 24.0,
+  "mean_kernel_us": 115.85503333333334,
+  "top_kernels": {
+   "permutationKernelPLC3": 1.02683215,
+   "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu_execute_kernel_trt": 0.48429295,
+   "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_execute_kernel_trt": 0.26324625,
+   "ResizeVectorizedH2x4BilinearKernel": 0.2364965,
+   "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x128_cgasize2x1x1_warpgroupsize2x1x1_g1_no_relu_up_beta0_packed_tensor_stride_execute_segment_k_off_kernel_trt": 0.2101189,
+   "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_t1r3s3_execute_kernel_trt": 0.19605175,
+   "sm90_xmma_fprop_implicit_gemm_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize64x128x128_cgasize4x2x1_warpgroupsize1x1x1_g1_alignc4_execute_segment_k_off_kernel_trt": 0.09945960000000001,
+   "sm72_xmma_pooling_IMMA_NCxHW32_generic_kMAX_execute_kernel_trt": 0.09241505
+  }
+ }
+}

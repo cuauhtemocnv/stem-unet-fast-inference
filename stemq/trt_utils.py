@@ -8,12 +8,15 @@ LOG = trt.Logger(trt.Logger.WARNING)
 IN, OUT = "focal_series", "logits"
 
 
-def build_engine(onnx_path, out_path, flags=("fp16",), bmin=1, bopt=8, bmax=32, workspace_gb=4):
-    """flags: any of 'fp16', 'int8' (explicit Q/DQ in the ONNX file decides what runs in INT8)."""
+def build_engine(onnx_path, out_path, flags=("fp16",), bmin=1, bopt=8, bmax=32, workspace_gb=4, detailed=False):
+    """flags: any of 'fp16', 'int8' (explicit Q/DQ in the ONNX file decides what runs in INT8).
+    detailed: keep per-layer details (precision, tactic, shapes) in the engine for the engine inspector / profiling."""
     builder = trt.Builder(LOG); net = builder.create_network(0); parser = trt.OnnxParser(net, LOG)
     if not parser.parse(open(onnx_path, "rb").read()):
         raise RuntimeError([str(parser.get_error(i)) for i in range(parser.num_errors)])
     cfg = builder.create_builder_config(); cfg.set_memory_pool_limit(trt.MemoryPoolType.WORKSPACE, workspace_gb << 30)
+    if detailed:
+        cfg.profiling_verbosity = trt.ProfilingVerbosity.DETAILED
     for f in flags:
         cfg.set_flag({"fp16": trt.BuilderFlag.FP16, "int8": trt.BuilderFlag.INT8}[f])
     prof = builder.create_optimization_profile()

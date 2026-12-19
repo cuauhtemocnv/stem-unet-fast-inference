@@ -1,0 +1,4346 @@
+{
+ "gpu": "NVIDIA_H100_80GB_HBM3",
+ "tensorrt": "10.7.0",
+ "torch": "2.5.1",
+ "blur": "00_01",
+ "member": 0,
+ "iters": 50,
+ "engines": {
+  "tf32": {
+   "Layers": [
+    {
+     "Name": "Reformatting CopyNode for Input Tensor 0 to /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu",
+     "LayerType": "Reformat",
+     "Inputs": [
+      {
+       "Name": "focal_series",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        19,
+        201,
+        201
+       ],
+       "Format/Datatype": "Row major linear FP32"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "Reformatted Input Tensor 0 to /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        19,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "ParameterType": "Reformat",
+     "Origin": "REFORMAT",
+     "TacticValue": "0x0000000000000000",
+     "StreamId": 0,
+     "Metadata": ""
+    },
+    {
+     "Name": "/dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "Reformatted Input Tensor 0 to /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        19,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_down1/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 64,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Float",
+      "Count": 10944
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 64
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x64_stage1_warpsize4x1x1_g1_tensor16x8x8",
+     "TacticValue": "0xb33296dda7141c64",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_down1/net/net.0/Conv]\u001e[ONNX Layer: /dconv_down1/net/net.2/Relu]"
+    },
+    {
+     "Name": "/dconv_down1/net/net.3/Conv + /dconv_down1/net/net.5/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_down1/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/Concat_5_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 64,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Float",
+      "Count": 36864
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 64
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x64x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0",
+     "TacticValue": "0x60a2470ee0b99ca7",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_down1/net/net.3/Conv]\u001e[ONNX Layer: /dconv_down1/net/net.5/Relu]"
+    },
+    {
+     "Name": "/maxpool/MaxPool",
+     "LayerType": "CaskPooling",
+     "Inputs": [
+      {
+       "Name": "/Concat_5_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/maxpool/MaxPool_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "ParameterType": "Pooling",
+     "PoolingType": "MAX",
+     "WindowSize": [
+      2,
+      2
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      0,
+      0
+     ],
+     "PostPadding": [
+      0,
+      0
+     ],
+     "Stride": [
+      2,
+      2
+     ],
+     "BlendFactor": 0,
+     "AverageCountExcludesPadding": 1,
+     "TacticName": "sm50_xmma_pooling_max_nhwc_FP32FP32_WINDOWSIZE_0_NOT_PROPAGATE_NAN_2D",
+     "TacticValue": "0xaec8628e8180bced",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /maxpool/MaxPool]"
+    },
+    {
+     "Name": "/dconv_down2/net/net.0/Conv + /dconv_down2/net/net.2/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/maxpool/MaxPool_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_down2/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 128,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Float",
+      "Count": 73728
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 128
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0",
+     "TacticValue": "0x23f222b6129136f7",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_down2/net/net.0/Conv]\u001e[ONNX Layer: /dconv_down2/net/net.2/Relu]"
+    },
+    {
+     "Name": "/dconv_down2/net/net.3/Conv + /dconv_down2/net/net.5/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_down2/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/Concat_2_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 128,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Float",
+      "Count": 147456
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 128
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0",
+     "TacticValue": "0x23f222b6129136f7",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_down2/net/net.3/Conv]\u001e[ONNX Layer: /dconv_down2/net/net.5/Relu]"
+    },
+    {
+     "Name": "/maxpool_1/MaxPool",
+     "LayerType": "CaskPooling",
+     "Inputs": [
+      {
+       "Name": "/Concat_2_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/maxpool_1/MaxPool_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        50,
+        50
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "ParameterType": "Pooling",
+     "PoolingType": "MAX",
+     "WindowSize": [
+      2,
+      2
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      0,
+      0
+     ],
+     "PostPadding": [
+      0,
+      0
+     ],
+     "Stride": [
+      2,
+      2
+     ],
+     "BlendFactor": 0,
+     "AverageCountExcludesPadding": 1,
+     "TacticName": "sm50_xmma_pooling_max_nhwc_FP32FP32_WINDOWSIZE_0_NOT_PROPAGATE_NAN_2D",
+     "TacticValue": "0xaec8628e8180bced",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /maxpool_1/MaxPool]"
+    },
+    {
+     "Name": "/dconv_down3/net/net.0/Conv + /dconv_down3/net/net.2/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/maxpool_1/MaxPool_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        50,
+        50
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_down3/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        50,
+        50
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 256,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Float",
+      "Count": 294912
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 256
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x32_cgasize1x2x1_warpgroupsize1x1x1_g1_beta0",
+     "TacticValue": "0x8563cf2265b6a952",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_down3/net/net.0/Conv]\u001e[ONNX Layer: /dconv_down3/net/net.2/Relu]"
+    },
+    {
+     "Name": "/dconv_down3/net/net.3/Conv + /dconv_down3/net/net.5/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_down3/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        50,
+        50
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_down3/net/net.5/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        50,
+        50
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 256,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Float",
+      "Count": 589824
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 256
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x32_cgasize2x2x1_warpgroupsize1x1x1_g1_beta0",
+     "TacticValue": "0xa468ec1d58fc60ea",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_down3/net/net.3/Conv]\u001e[ONNX Layer: /dconv_down3/net/net.5/Relu]"
+    },
+    {
+     "Name": "Reformatting CopyNode for Input Tensor 0 to /Resize",
+     "LayerType": "Reformat",
+     "Inputs": [
+      {
+       "Name": "/dconv_down3/net/net.5/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        50,
+        50
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "Reformatted Input Tensor 0 to /Resize",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        50,
+        50
+       ],
+       "Format/Datatype": "Row major linear FP32"
+      }
+     ],
+     "ParameterType": "Reformat",
+     "Origin": "REFORMAT",
+     "TacticValue": "0x0000000000000000",
+     "StreamId": 0,
+     "Metadata": ""
+    },
+    {
+     "Name": "/Resize",
+     "LayerType": "Resize",
+     "Inputs": [
+      {
+       "Name": "Reformatted Input Tensor 0 to /Resize",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        50,
+        50
+       ],
+       "Format/Datatype": "Row major linear FP32"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/Resize_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        100,
+        100
+       ],
+       "Format/Datatype": "Row major linear FP32"
+      }
+     ],
+     "ParameterType": "Resize",
+     "InterpolationMode": "LINEAR",
+     "ResizeScales": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ExcludeOutside": 0,
+     "CubicCoeff": -0.75,
+     "CoordTransform": "kALIGN_CORNERS",
+     "ResizeSelector": "kFORMULA",
+     "NNRounding": "kFLOOR",
+     "TacticValue": "0x0000000000000001",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /Resize]"
+    },
+    {
+     "Name": "/Resize_output_0 copy",
+     "LayerType": "Reformat",
+     "Inputs": [
+      {
+       "Name": "/Resize_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        100,
+        100
+       ],
+       "Format/Datatype": "Row major linear FP32"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/Concat_2_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "ParameterType": "Reformat",
+     "Origin": "CONCAT",
+     "TacticValue": "0x0000000000000000",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /Concat_2]"
+    },
+    {
+     "Name": "/dconv_up2/net/net.0/Conv + /dconv_up2/net/net.2/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/Concat_2_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        384,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_up2/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 128,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Float",
+      "Count": 442368
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 128
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize256x64x32_cgasize1x2x1_warpgroupsize1x1x1_g1_beta0",
+     "TacticValue": "0x90ab5638bd5100d1",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_up2/net/net.0/Conv]\u001e[ONNX Layer: /dconv_up2/net/net.2/Relu]"
+    },
+    {
+     "Name": "/dconv_up2/net/net.3/Conv + /dconv_up2/net/net.5/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_up2/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_up2/net/net.5/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 128,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Float",
+      "Count": 147456
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 128
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x32_cgasize4x1x1_warpgroupsize1x1x1_g1",
+     "TacticValue": "0x3565d76a33d1456a",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_up2/net/net.3/Conv]\u001e[ONNX Layer: /dconv_up2/net/net.5/Relu]"
+    },
+    {
+     "Name": "Reformatting CopyNode for Input Tensor 0 to /Resize_1",
+     "LayerType": "Reformat",
+     "Inputs": [
+      {
+       "Name": "/dconv_up2/net/net.5/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "Reformatted Input Tensor 0 to /Resize_1",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Row major linear FP32"
+      }
+     ],
+     "ParameterType": "Reformat",
+     "Origin": "REFORMAT",
+     "TacticValue": "0x0000000000000000",
+     "StreamId": 0,
+     "Metadata": ""
+    },
+    {
+     "Name": "/Resize_1",
+     "LayerType": "Resize",
+     "Inputs": [
+      {
+       "Name": "Reformatted Input Tensor 0 to /Resize_1",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Row major linear FP32"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/Resize_1_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        201,
+        201
+       ],
+       "Format/Datatype": "Row major linear FP32"
+      }
+     ],
+     "ParameterType": "Resize",
+     "InterpolationMode": "LINEAR",
+     "ResizeScales": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ExcludeOutside": 0,
+     "CubicCoeff": -0.75,
+     "CoordTransform": "kALIGN_CORNERS",
+     "ResizeSelector": "kFORMULA",
+     "NNRounding": "kFLOOR",
+     "TacticValue": "0x0000000000000001",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /Resize_1]"
+    },
+    {
+     "Name": "/Resize_1_output_0 copy",
+     "LayerType": "Reformat",
+     "Inputs": [
+      {
+       "Name": "/Resize_1_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        201,
+        201
+       ],
+       "Format/Datatype": "Row major linear FP32"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/Concat_5_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "ParameterType": "Reformat",
+     "Origin": "CONCAT",
+     "TacticValue": "0x00000000000003ea",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /Concat_5]"
+    },
+    {
+     "Name": "/dconv_up1/net/net.0/Conv + /dconv_up1/net/net.2/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/Concat_5_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        192,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_up1/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 64,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Float",
+      "Count": 110592
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 64
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x64x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0",
+     "TacticValue": "0x60a2470ee0b99ca7",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_up1/net/net.0/Conv]\u001e[ONNX Layer: /dconv_up1/net/net.2/Relu]"
+    },
+    {
+     "Name": "/dconv_up1/net/net.3/Conv + /dconv_up1/net/net.5/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_up1/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_up1/net/net.5/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 64,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Float",
+      "Count": 36864
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 64
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x64x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0",
+     "TacticValue": "0x60a2470ee0b99ca7",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_up1/net/net.3/Conv]\u001e[ONNX Layer: /dconv_up1/net/net.5/Relu]"
+    },
+    {
+     "Name": "/conv_last/Conv",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_up1/net/net.5/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "Reformatted Output Tensor 0 to /conv_last/Conv",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        19,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      1,
+      1
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      0,
+      0
+     ],
+     "PostPadding": [
+      0,
+      0
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 19,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Float",
+      "Count": 1216
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 19
+     },
+     "HasBias": 1,
+     "HasReLU": 0,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "NONE",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize64x32x32_cgasize1x1x1_warpgroupsize1x1x1_g1_beta0",
+     "TacticValue": "0xee5f2503f9e3e566",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /conv_last/Conv]"
+    },
+    {
+     "Name": "Reformatting CopyNode for Output Tensor 0 to /conv_last/Conv",
+     "LayerType": "Reformat",
+     "Inputs": [
+      {
+       "Name": "Reformatted Output Tensor 0 to /conv_last/Conv",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        19,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP32 format where channel % 4 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "logits",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        19,
+        201,
+        201
+       ],
+       "Format/Datatype": "Row major linear FP32"
+      }
+     ],
+     "ParameterType": "Reformat",
+     "Origin": "REFORMAT",
+     "TacticValue": "0x0000000000000000",
+     "StreamId": 0,
+     "Metadata": ""
+    }
+   ],
+   "Bindings": [
+    "focal_series",
+    "logits"
+   ]
+  },
+  "fp16": {
+   "Layers": [
+    {
+     "Name": "Reformatting CopyNode for Input Tensor 0 to /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu",
+     "LayerType": "Reformat",
+     "Inputs": [
+      {
+       "Name": "focal_series",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        19,
+        201,
+        201
+       ],
+       "Format/Datatype": "Row major linear FP32"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "Reformatted Input Tensor 0 to /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        19,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Reformat",
+     "Origin": "REFORMAT",
+     "TacticValue": "0x0000000000000000",
+     "StreamId": 0,
+     "Metadata": ""
+    },
+    {
+     "Name": "/dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "Reformatted Input Tensor 0 to /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        19,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_down1/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 64,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Half",
+      "Count": 10944
+     },
+     "Bias": {
+      "Type": "Half",
+      "Count": 64
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+     "TacticValue": "0x0866ddee325d07a6",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_down1/net/net.0/Conv]\u001e[ONNX Layer: /dconv_down1/net/net.2/Relu]"
+    },
+    {
+     "Name": "/dconv_down1/net/net.3/Conv + /dconv_down1/net/net.5/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_down1/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/Concat_5_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 64,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Half",
+      "Count": 36864
+     },
+     "Bias": {
+      "Type": "Half",
+      "Count": 64
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0",
+     "TacticValue": "0xd9bf82d97316d250",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_down1/net/net.3/Conv]\u001e[ONNX Layer: /dconv_down1/net/net.5/Relu]"
+    },
+    {
+     "Name": "/maxpool/MaxPool",
+     "LayerType": "CaskPooling",
+     "Inputs": [
+      {
+       "Name": "/Concat_5_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/maxpool/MaxPool_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Pooling",
+     "PoolingType": "MAX",
+     "WindowSize": [
+      2,
+      2
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      0,
+      0
+     ],
+     "PostPadding": [
+      0,
+      0
+     ],
+     "Stride": [
+      2,
+      2
+     ],
+     "BlendFactor": 0,
+     "AverageCountExcludesPadding": 1,
+     "TacticName": "sm50_xmma_pooling_coalescedC_NHWC_kMAX_2_False",
+     "TacticValue": "0xf9ae51e35ff7f5db",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /maxpool/MaxPool]"
+    },
+    {
+     "Name": "/dconv_down2/net/net.0/Conv + /dconv_down2/net/net.2/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/maxpool/MaxPool_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_down2/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 128,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Half",
+      "Count": 73728
+     },
+     "Bias": {
+      "Type": "Half",
+      "Count": 128
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x1x1_warpgroupsize1x1x1_g1_beta0",
+     "TacticValue": "0x0b90a8f6a99f6551",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_down2/net/net.0/Conv]\u001e[ONNX Layer: /dconv_down2/net/net.2/Relu]"
+    },
+    {
+     "Name": "/dconv_down2/net/net.3/Conv + /dconv_down2/net/net.5/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_down2/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/Concat_2_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 128,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Half",
+      "Count": 147456
+     },
+     "Bias": {
+      "Type": "Half",
+      "Count": 128
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x1x1_warpgroupsize1x1x1_g1_beta0",
+     "TacticValue": "0x0b90a8f6a99f6551",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_down2/net/net.3/Conv]\u001e[ONNX Layer: /dconv_down2/net/net.5/Relu]"
+    },
+    {
+     "Name": "/maxpool_1/MaxPool",
+     "LayerType": "CaskPooling",
+     "Inputs": [
+      {
+       "Name": "/Concat_2_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/maxpool_1/MaxPool_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        50,
+        50
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Pooling",
+     "PoolingType": "MAX",
+     "WindowSize": [
+      2,
+      2
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      0,
+      0
+     ],
+     "PostPadding": [
+      0,
+      0
+     ],
+     "Stride": [
+      2,
+      2
+     ],
+     "BlendFactor": 0,
+     "AverageCountExcludesPadding": 1,
+     "TacticName": "sm50_xmma_pooling_coalescedC_NHWC_kMAX_2_False",
+     "TacticValue": "0xf9ae51e35ff7f5db",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /maxpool_1/MaxPool]"
+    },
+    {
+     "Name": "/dconv_down3/net/net.0/Conv + /dconv_down3/net/net.2/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/maxpool_1/MaxPool_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        50,
+        50
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_down3/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        50,
+        50
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 256,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Half",
+      "Count": 294912
+     },
+     "Bias": {
+      "Type": "Half",
+      "Count": 256
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x2x1_warpgroupsize1x1x1_g1_beta0",
+     "TacticValue": "0xce1c20239967a03c",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_down3/net/net.0/Conv]\u001e[ONNX Layer: /dconv_down3/net/net.2/Relu]"
+    },
+    {
+     "Name": "/dconv_down3/net/net.3/Conv + /dconv_down3/net/net.5/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_down3/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        50,
+        50
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_down3/net/net.5/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        50,
+        50
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 256,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Half",
+      "Count": 589824
+     },
+     "Bias": {
+      "Type": "Half",
+      "Count": 256
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x2x1_warpgroupsize1x1x1_g1_beta0",
+     "TacticValue": "0xce1c20239967a03c",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_down3/net/net.3/Conv]\u001e[ONNX Layer: /dconv_down3/net/net.5/Relu]"
+    },
+    {
+     "Name": "/Resize",
+     "LayerType": "Resize",
+     "Inputs": [
+      {
+       "Name": "/dconv_down3/net/net.5/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        50,
+        50
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/Resize_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Resize",
+     "InterpolationMode": "LINEAR",
+     "ResizeScales": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ExcludeOutside": 0,
+     "CubicCoeff": -0.75,
+     "CoordTransform": "kALIGN_CORNERS",
+     "ResizeSelector": "kFORMULA",
+     "NNRounding": "kFLOOR",
+     "TacticValue": "0x0000000000000007",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /Resize]"
+    },
+    {
+     "Name": "/Resize_output_0 copy",
+     "LayerType": "Reformat",
+     "Inputs": [
+      {
+       "Name": "/Resize_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/Concat_2_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Reformat",
+     "Origin": "CONCAT",
+     "TacticValue": "0x00000000000003ea",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /Concat_2]"
+    },
+    {
+     "Name": "/dconv_up2/net/net.0/Conv + /dconv_up2/net/net.2/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/Concat_2_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        384,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_up2/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 128,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Half",
+      "Count": 442368
+     },
+     "Bias": {
+      "Type": "Half",
+      "Count": 128
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x64_cgasize1x2x1_warpgroupsize1x1x1_g1",
+     "TacticValue": "0x22bb0d03b28dda3e",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_up2/net/net.0/Conv]\u001e[ONNX Layer: /dconv_up2/net/net.2/Relu]"
+    },
+    {
+     "Name": "/dconv_up2/net/net.3/Conv + /dconv_up2/net/net.5/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_up2/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_up2/net/net.5/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 128,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Half",
+      "Count": 147456
+     },
+     "Bias": {
+      "Type": "Half",
+      "Count": 128
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x64_cgasize1x2x1_warpgroupsize1x1x1_g1",
+     "TacticValue": "0x22bb0d03b28dda3e",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_up2/net/net.3/Conv]\u001e[ONNX Layer: /dconv_up2/net/net.5/Relu]"
+    },
+    {
+     "Name": "/Resize_1",
+     "LayerType": "Resize",
+     "Inputs": [
+      {
+       "Name": "/dconv_up2/net/net.5/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/Resize_1_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Resize",
+     "InterpolationMode": "LINEAR",
+     "ResizeScales": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ExcludeOutside": 0,
+     "CubicCoeff": -0.75,
+     "CoordTransform": "kALIGN_CORNERS",
+     "ResizeSelector": "kFORMULA",
+     "NNRounding": "kFLOOR",
+     "TacticValue": "0x0000000000000007",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /Resize_1]"
+    },
+    {
+     "Name": "/Resize_1_output_0 copy",
+     "LayerType": "Reformat",
+     "Inputs": [
+      {
+       "Name": "/Resize_1_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/Concat_5_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Reformat",
+     "Origin": "CONCAT",
+     "TacticValue": "0x00000000000003ea",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /Concat_5]"
+    },
+    {
+     "Name": "/dconv_up1/net/net.0/Conv + /dconv_up1/net/net.2/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/Concat_5_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        192,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_up1/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 64,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Half",
+      "Count": 110592
+     },
+     "Bias": {
+      "Type": "Half",
+      "Count": 64
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0",
+     "TacticValue": "0xd9bf82d97316d250",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_up1/net/net.0/Conv]\u001e[ONNX Layer: /dconv_up1/net/net.2/Relu]"
+    },
+    {
+     "Name": "/dconv_up1/net/net.3/Conv + /dconv_up1/net/net.5/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_up1/net/net.2/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_up1/net/net.5/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 64,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Half",
+      "Count": 36864
+     },
+     "Bias": {
+      "Type": "Half",
+      "Count": 64
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0",
+     "TacticValue": "0xd9bf82d97316d250",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_up1/net/net.3/Conv]\u001e[ONNX Layer: /dconv_up1/net/net.5/Relu]"
+    },
+    {
+     "Name": "/conv_last/Conv",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_up1/net/net.5/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "Reformatted Output Tensor 0 to /conv_last/Conv",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        19,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      1,
+      1
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      0,
+      0
+     ],
+     "PostPadding": [
+      0,
+      0
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 19,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Half",
+      "Count": 1216
+     },
+     "Bias": {
+      "Type": "Half",
+      "Count": 19
+     },
+     "HasBias": 1,
+     "HasReLU": 0,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "NONE",
+     "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_simple_t1r1s1",
+     "TacticValue": "0x8047bcfcebface4a",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /conv_last/Conv]"
+    },
+    {
+     "Name": "Reformatting CopyNode for Output Tensor 0 to /conv_last/Conv",
+     "LayerType": "Reformat",
+     "Inputs": [
+      {
+       "Name": "Reformatted Output Tensor 0 to /conv_last/Conv",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        19,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "logits",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        19,
+        201,
+        201
+       ],
+       "Format/Datatype": "Row major linear FP32"
+      }
+     ],
+     "ParameterType": "Reformat",
+     "Origin": "REFORMAT",
+     "TacticValue": "0x0000000000000000",
+     "StreamId": 0,
+     "Metadata": ""
+    }
+   ],
+   "Bindings": [
+    "focal_series",
+    "logits"
+   ]
+  },
+  "int8": {
+   "Layers": [
+    {
+     "Name": "/dconv_down1/net/net.0/input_quantizer/QuantizeLinear",
+     "LayerType": "Reformat",
+     "Inputs": [
+      {
+       "Name": "focal_series",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        19,
+        201,
+        201
+       ],
+       "Format/Datatype": "Row major linear FP32"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_down1/net/net.0/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        19,
+        201,
+        201
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "ParameterType": "Reformat",
+     "Origin": "QDQ",
+     "TacticValue": "0x00000000000003ea",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_down1/net/net.0/input_quantizer/QuantizeLinear]"
+    },
+    {
+     "Name": "dconv_down1.net.0.weight + /dconv_down1/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.1/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_down1/net/net.0/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        19,
+        201,
+        201
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_down1/net/net.2/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 64,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Int8",
+      "Count": 10944
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 64
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+     "TacticValue": "0x9dafb2758560cc1d",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_down1/net/net.0/weight_quantizer/QuantizeLinear]\u001e[ONNX Layer: /dconv_down1/net/net.0/Conv]\u001e[ONNX Layer: /dconv_down1/net/net.1/Relu]\u001e[ONNX Layer: /dconv_down1/net/net.2/input_quantizer/QuantizeLinear]\u001e[ONNX Layer: /dconv_down1/net/net.0/input_quantizer/DequantizeLinear]\u001e[ONNX Layer: /dconv_down1/net/net.0/weight_quantizer/DequantizeLinear]"
+    },
+    {
+     "Name": "dconv_down1.net.2.weight + /dconv_down1/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down1/net/net.2/Conv + /dconv_down1/net/net.3/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_down1/net/net.2/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_down1/net/net.3/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 64,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Int8",
+      "Count": 36864
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 64
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_t1r3s3",
+     "TacticValue": "0xe2bc5a4963d23ad0",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_down1/net/net.2/weight_quantizer/QuantizeLinear]\u001e[ONNX Layer: /dconv_down1/net/net.2/Conv]\u001e[ONNX Layer: /dconv_down1/net/net.3/Relu]\u001e[ONNX Layer: /dconv_down1/net/net.2/input_quantizer/DequantizeLinear]\u001e[ONNX Layer: /dconv_down1/net/net.2/weight_quantizer/DequantizeLinear]"
+    },
+    {
+     "Name": "/maxpool/input_quantizer/QuantizeLinear",
+     "LayerType": "Reformat",
+     "Inputs": [
+      {
+       "Name": "/dconv_down1/net/net.3/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/maxpool/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "ParameterType": "Reformat",
+     "Origin": "QDQ",
+     "TacticValue": "0x00000000000003ea",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /maxpool/input_quantizer/QuantizeLinear]"
+    },
+    {
+     "Name": "/maxpool/MaxPool",
+     "LayerType": "CaskPooling",
+     "Inputs": [
+      {
+       "Name": "/maxpool/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_down2/net/net.0/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        100,
+        100
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "ParameterType": "Pooling",
+     "PoolingType": "MAX",
+     "WindowSize": [
+      2,
+      2
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      0,
+      0
+     ],
+     "PostPadding": [
+      0,
+      0
+     ],
+     "Stride": [
+      2,
+      2
+     ],
+     "BlendFactor": 0,
+     "AverageCountExcludesPadding": 1,
+     "TacticName": "sm72_xmma_pooling_IMMA_NCxHW32_generic_kMAX",
+     "TacticValue": "0x94215b398b8eb3ba",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /maxpool/MaxPool]\u001e[ONNX Layer: /maxpool/input_quantizer/DequantizeLinear]\u001e[ONNX Layer: /dconv_down2/net/net.0/input_quantizer/QuantizeLinear]"
+    },
+    {
+     "Name": "dconv_down2.net.0.weight + /dconv_down2/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down2/net/net.0/Conv + /dconv_down2/net/net.1/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_down2/net/net.0/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        100,
+        100
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_down2/net/net.2/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 128,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Int8",
+      "Count": 73728
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 128
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_cgasize1x1x1_warpgroupsize1x1x1_g1_no_relu_up_beta0_packed_tensor_stride",
+     "TacticValue": "0x451c514541bc2df6",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_down2/net/net.0/weight_quantizer/QuantizeLinear]\u001e[ONNX Layer: /dconv_down2/net/net.0/Conv]\u001e[ONNX Layer: /dconv_down2/net/net.1/Relu]\u001e[ONNX Layer: /dconv_down2/net/net.2/input_quantizer/QuantizeLinear]\u001e[ONNX Layer: /dconv_down2/net/net.0/input_quantizer/DequantizeLinear]\u001e[ONNX Layer: /dconv_down2/net/net.0/weight_quantizer/DequantizeLinear]"
+    },
+    {
+     "Name": "dconv_down2.net.2.weight + /dconv_down2/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down2/net/net.2/Conv + /dconv_down2/net/net.3/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_down2/net/net.2/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_down2/net/net.3/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 128,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Int8",
+      "Count": 147456
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 128
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3",
+     "TacticValue": "0xfa6c413ca4875a2e",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_down2/net/net.2/weight_quantizer/QuantizeLinear]\u001e[ONNX Layer: /dconv_down2/net/net.2/Conv]\u001e[ONNX Layer: /dconv_down2/net/net.3/Relu]\u001e[ONNX Layer: /dconv_down2/net/net.2/input_quantizer/DequantizeLinear]\u001e[ONNX Layer: /dconv_down2/net/net.2/weight_quantizer/DequantizeLinear]"
+    },
+    {
+     "Name": "/maxpool/input_quantizer_1/QuantizeLinear",
+     "LayerType": "Reformat",
+     "Inputs": [
+      {
+       "Name": "/dconv_down2/net/net.3/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/maxpool/input_quantizer_1/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "ParameterType": "Reformat",
+     "Origin": "QDQ",
+     "TacticValue": "0x00000000000003ea",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /maxpool/input_quantizer_1/QuantizeLinear]"
+    },
+    {
+     "Name": "/maxpool_1/MaxPool",
+     "LayerType": "CaskPooling",
+     "Inputs": [
+      {
+       "Name": "/maxpool/input_quantizer_1/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_down3/net/net.0/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        50,
+        50
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "ParameterType": "Pooling",
+     "PoolingType": "MAX",
+     "WindowSize": [
+      2,
+      2
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      0,
+      0
+     ],
+     "PostPadding": [
+      0,
+      0
+     ],
+     "Stride": [
+      2,
+      2
+     ],
+     "BlendFactor": 0,
+     "AverageCountExcludesPadding": 1,
+     "TacticName": "sm72_xmma_pooling_IMMA_NCxHW32_generic_kMAX",
+     "TacticValue": "0x94215b398b8eb3ba",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /maxpool_1/MaxPool]\u001e[ONNX Layer: /maxpool/input_quantizer_1/DequantizeLinear]\u001e[ONNX Layer: /dconv_down3/net/net.0/input_quantizer/QuantizeLinear]"
+    },
+    {
+     "Name": "dconv_down3.net.0.weight + /dconv_down3/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down3/net/net.0/Conv + /dconv_down3/net/net.1/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_down3/net/net.0/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        50,
+        50
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_down3/net/net.2/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        50,
+        50
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 256,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Int8",
+      "Count": 294912
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 256
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x128_cgasize4x2x1_warpgroupsize1x1x1_g1_no_relu_up_beta0_packed_tensor_stride",
+     "TacticValue": "0x5d63ba6b5cfeb06f",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_down3/net/net.0/weight_quantizer/QuantizeLinear]\u001e[ONNX Layer: /dconv_down3/net/net.0/Conv]\u001e[ONNX Layer: /dconv_down3/net/net.1/Relu]\u001e[ONNX Layer: /dconv_down3/net/net.2/input_quantizer/QuantizeLinear]\u001e[ONNX Layer: /dconv_down3/net/net.0/input_quantizer/DequantizeLinear]\u001e[ONNX Layer: /dconv_down3/net/net.0/weight_quantizer/DequantizeLinear]"
+    },
+    {
+     "Name": "dconv_down3.net.2.weight + /dconv_down3/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down3/net/net.2/Conv + /dconv_down3/net/net.3/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_down3/net/net.2/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        50,
+        50
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_down3/net/net.3/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        50,
+        50
+       ],
+       "Format/Datatype": "Row major linear FP32"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 256,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Int8",
+      "Count": 589824
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 256
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize64x128x128_cgasize4x2x1_warpgroupsize1x1x1_g1_alignc4",
+     "TacticValue": "0x4ce968916c7f46ae",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_down3/net/net.2/weight_quantizer/QuantizeLinear]\u001e[ONNX Layer: /dconv_down3/net/net.2/Conv]\u001e[ONNX Layer: /dconv_down3/net/net.3/Relu]\u001e[ONNX Layer: /dconv_down3/net/net.2/input_quantizer/DequantizeLinear]\u001e[ONNX Layer: /dconv_down3/net/net.2/weight_quantizer/DequantizeLinear]"
+    },
+    {
+     "Name": "Reformatting CopyNode for Input Tensor 0 to /Resize",
+     "LayerType": "Reformat",
+     "Inputs": [
+      {
+       "Name": "/dconv_down3/net/net.3/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        50,
+        50
+       ],
+       "Format/Datatype": "Row major linear FP32"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "Reformatted Input Tensor 0 to /Resize",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        50,
+        50
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Reformat",
+     "Origin": "REFORMAT",
+     "TacticValue": "0x00000000000003ea",
+     "StreamId": 0,
+     "Metadata": ""
+    },
+    {
+     "Name": "/Resize",
+     "LayerType": "Resize",
+     "Inputs": [
+      {
+       "Name": "Reformatted Input Tensor 0 to /Resize",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        50,
+        50
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/Resize_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Resize",
+     "InterpolationMode": "LINEAR",
+     "ResizeScales": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ExcludeOutside": 0,
+     "CubicCoeff": -0.75,
+     "CoordTransform": "kALIGN_CORNERS",
+     "ResizeSelector": "kFORMULA",
+     "NNRounding": "kFLOOR",
+     "TacticValue": "0x0000000000000007",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /Resize]"
+    },
+    {
+     "Name": "/dconv_up2/net/net.0/input_quantizer/QuantizeLinear_clone_1",
+     "LayerType": "Reformat",
+     "Inputs": [
+      {
+       "Name": "/dconv_down2/net/net.3/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_up2/net/net.0/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "ParameterType": "Reformat",
+     "Origin": "QDQ",
+     "TacticValue": "0x00000000000003ea",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_up2/net/net.0/input_quantizer/QuantizeLinear]"
+    },
+    {
+     "Name": "/dconv_up2/net/net.0/input_quantizer/QuantizeLinear_clone_0",
+     "LayerType": "Reformat",
+     "Inputs": [
+      {
+       "Name": "/Resize_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_up2/net/net.0/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        256,
+        100,
+        100
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "ParameterType": "Reformat",
+     "Origin": "QDQ",
+     "TacticValue": "0x00000000000003ea",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_up2/net/net.0/input_quantizer/QuantizeLinear]"
+    },
+    {
+     "Name": "dconv_up2.net.0.weight + /dconv_up2/net/net.0/weight_quantizer/QuantizeLinear + /dconv_up2/net/net.0/Conv + /dconv_up2/net/net.1/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_up2/net/net.0/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        384,
+        100,
+        100
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_up2/net/net.2/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 128,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Int8",
+      "Count": 442368
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 128
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x128_cgasize2x1x1_warpgroupsize2x1x1_g1_no_relu_up_beta0_packed_tensor_stride",
+     "TacticValue": "0x7b6ce4f355d80159",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_up2/net/net.0/weight_quantizer/QuantizeLinear]\u001e[ONNX Layer: /dconv_up2/net/net.0/Conv]\u001e[ONNX Layer: /dconv_up2/net/net.1/Relu]\u001e[ONNX Layer: /dconv_up2/net/net.2/input_quantizer/QuantizeLinear]\u001e[ONNX Layer: /dconv_up2/net/net.0/input_quantizer/DequantizeLinear]\u001e[ONNX Layer: /dconv_up2/net/net.0/weight_quantizer/DequantizeLinear]"
+    },
+    {
+     "Name": "dconv_up2.net.2.weight + /dconv_up2/net/net.2/weight_quantizer/QuantizeLinear + /dconv_up2/net/net.2/Conv + /dconv_up2/net/net.3/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_up2/net/net.2/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_up2/net/net.3/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 128,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Int8",
+      "Count": 147456
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 128
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3",
+     "TacticValue": "0xfa6c413ca4875a2e",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_up2/net/net.2/weight_quantizer/QuantizeLinear]\u001e[ONNX Layer: /dconv_up2/net/net.2/Conv]\u001e[ONNX Layer: /dconv_up2/net/net.3/Relu]\u001e[ONNX Layer: /dconv_up2/net/net.2/input_quantizer/DequantizeLinear]\u001e[ONNX Layer: /dconv_up2/net/net.2/weight_quantizer/DequantizeLinear]"
+    },
+    {
+     "Name": "Reformatting CopyNode for Input Tensor 0 to /Resize_1",
+     "LayerType": "Reformat",
+     "Inputs": [
+      {
+       "Name": "/dconv_up2/net/net.3/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "Reformatted Input Tensor 0 to /Resize_1",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Reformat",
+     "Origin": "REFORMAT",
+     "TacticValue": "0x00000000000003ea",
+     "StreamId": 0,
+     "Metadata": ""
+    },
+    {
+     "Name": "/Resize_1",
+     "LayerType": "Resize",
+     "Inputs": [
+      {
+       "Name": "Reformatted Input Tensor 0 to /Resize_1",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        100,
+        100
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/Resize_1_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "ParameterType": "Resize",
+     "InterpolationMode": "LINEAR",
+     "ResizeScales": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ExcludeOutside": 0,
+     "CubicCoeff": -0.75,
+     "CoordTransform": "kALIGN_CORNERS",
+     "ResizeSelector": "kFORMULA",
+     "NNRounding": "kFLOOR",
+     "TacticValue": "0x0000000000000007",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /Resize_1]"
+    },
+    {
+     "Name": "/dconv_up1/net/net.0/input_quantizer/QuantizeLinear_clone_1",
+     "LayerType": "Reformat",
+     "Inputs": [
+      {
+       "Name": "/dconv_down1/net/net.3/Relu_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_up1/net/net.0/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "ParameterType": "Reformat",
+     "Origin": "QDQ",
+     "TacticValue": "0x00000000000003ea",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_up1/net/net.0/input_quantizer/QuantizeLinear]"
+    },
+    {
+     "Name": "/dconv_up1/net/net.0/input_quantizer/QuantizeLinear_clone_0",
+     "LayerType": "Reformat",
+     "Inputs": [
+      {
+       "Name": "/Resize_1_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        201,
+        201
+       ],
+       "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_up1/net/net.0/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        128,
+        201,
+        201
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "ParameterType": "Reformat",
+     "Origin": "QDQ",
+     "TacticValue": "0x00000000000003ea",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_up1/net/net.0/input_quantizer/QuantizeLinear]"
+    },
+    {
+     "Name": "dconv_up1.net.0.weight + /dconv_up1/net/net.0/weight_quantizer/QuantizeLinear + /dconv_up1/net/net.0/Conv + /dconv_up1/net/net.1/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_up1/net/net.0/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        192,
+        201,
+        201
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/dconv_up1/net/net.2/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 64,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Int8",
+      "Count": 110592
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 64
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+     "TacticValue": "0x9dafb2758560cc1d",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_up1/net/net.0/weight_quantizer/QuantizeLinear]\u001e[ONNX Layer: /dconv_up1/net/net.0/Conv]\u001e[ONNX Layer: /dconv_up1/net/net.1/Relu]\u001e[ONNX Layer: /dconv_up1/net/net.2/input_quantizer/QuantizeLinear]\u001e[ONNX Layer: /dconv_up1/net/net.0/input_quantizer/DequantizeLinear]\u001e[ONNX Layer: /dconv_up1/net/net.0/weight_quantizer/DequantizeLinear]"
+    },
+    {
+     "Name": "dconv_up1.net.2.weight + /dconv_up1/net/net.2/weight_quantizer/QuantizeLinear + /dconv_up1/net/net.2/Conv + /dconv_up1/net/net.3/Relu",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/dconv_up1/net/net.2/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "/conv_last/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      3,
+      3
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      1,
+      1
+     ],
+     "PostPadding": [
+      1,
+      1
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 64,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Int8",
+      "Count": 36864
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 64
+     },
+     "HasBias": 1,
+     "HasReLU": 1,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "RELU",
+     "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+     "TacticValue": "0x9dafb2758560cc1d",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /dconv_up1/net/net.2/weight_quantizer/QuantizeLinear]\u001e[ONNX Layer: /dconv_up1/net/net.2/Conv]\u001e[ONNX Layer: /dconv_up1/net/net.3/Relu]\u001e[ONNX Layer: /conv_last/input_quantizer/QuantizeLinear]\u001e[ONNX Layer: /dconv_up1/net/net.2/input_quantizer/DequantizeLinear]\u001e[ONNX Layer: /dconv_up1/net/net.2/weight_quantizer/DequantizeLinear]"
+    },
+    {
+     "Name": "conv_last.weight + /conv_last/weight_quantizer/QuantizeLinear + /conv_last/Conv",
+     "LayerType": "CaskConvolution",
+     "Inputs": [
+      {
+       "Name": "/conv_last/input_quantizer/QuantizeLinear_output_0",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        64,
+        201,
+        201
+       ],
+       "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+      }
+     ],
+     "Outputs": [
+      {
+       "Name": "logits",
+       "Location": "Device",
+       "Dimensions": [
+        1,
+        19,
+        201,
+        201
+       ],
+       "Format/Datatype": "Row major linear FP32"
+      }
+     ],
+     "ParameterType": "Convolution",
+     "Kernel": [
+      1,
+      1
+     ],
+     "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+     "PrePadding": [
+      0,
+      0
+     ],
+     "PostPadding": [
+      0,
+      0
+     ],
+     "Stride": [
+      1,
+      1
+     ],
+     "Dilation": [
+      1,
+      1
+     ],
+     "OutMaps": 19,
+     "Groups": 1,
+     "Weights": {
+      "Type": "Int8",
+      "Count": 1216
+     },
+     "Bias": {
+      "Type": "Float",
+      "Count": 19
+     },
+     "HasBias": 1,
+     "HasReLU": 0,
+     "HasSparseWeights": 0,
+     "HasDynamicFilter": 0,
+     "HasDynamicBias": 0,
+     "HasResidual": 0,
+     "ConvXAsActInputIdx": -1,
+     "BiasAsActInputIdx": -1,
+     "ResAsActInputIdx": -1,
+     "Activation": "NONE",
+     "TacticName": "sm90_xmma_fprop_implicit_gemm_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize128x32x64_cgasize2x1x1_warpgroupsize1x1x1_g1_alignc4",
+     "TacticValue": "0x45957cda672d76bb",
+     "StreamId": 0,
+     "Metadata": "[ONNX Layer: /conv_last/weight_quantizer/QuantizeLinear]\u001e[ONNX Layer: /conv_last/Conv]\u001e[ONNX Layer: /conv_last/input_quantizer/DequantizeLinear]\u001e[ONNX Layer: /conv_last/weight_quantizer/DequantizeLinear]"
+    }
+   ],
+   "Bindings": [
+    "focal_series",
+    "logits"
+   ]
+  }
+ },
+ "layer_times": {
+  "tf32_b1": {
+   "Reformatting CopyNode for Input Tensor 0 to /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu": 0.009056000038981438,
+   "/dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu": 0.026048000901937485,
+   "/dconv_down1/net/net.3/Conv + /dconv_down1/net/net.5/Relu": 0.027712000533938408,
+   "/maxpool/MaxPool": 0.009759999811649323,
+   "/dconv_down2/net/net.0/Conv + /dconv_down2/net/net.2/Relu": 0.01568000018596649,
+   "/dconv_down2/net/net.3/Conv + /dconv_down2/net/net.5/Relu": 0.020096000283956528,
+   "/maxpool_1/MaxPool": 0.007679999805986881,
+   "/dconv_down3/net/net.0/Conv + /dconv_down3/net/net.2/Relu": 0.019711999222636223,
+   "/dconv_down3/net/net.3/Conv + /dconv_down3/net/net.5/Relu": 0.029600000008940697,
+   "Reformatting CopyNode for Input Tensor 0 to /Resize": 0.006016000173985958,
+   "/Resize": 0.01696000061929226,
+   "/Resize_output_0 copy": 0.009151999838650227,
+   "/dconv_up2/net/net.0/Conv + /dconv_up2/net/net.2/Relu": 0.045024000108242035,
+   "/dconv_up2/net/net.3/Conv + /dconv_up2/net/net.5/Relu": 0.021407999098300934,
+   "Reformatting CopyNode for Input Tensor 0 to /Resize_1": 0.006943999789655209,
+   "/Resize_1": 0.029184000566601753,
+   "/Resize_1_output_0 copy": 0.019840000197291374,
+   "/dconv_up1/net/net.0/Conv + /dconv_up1/net/net.2/Relu": 0.055904000997543335,
+   "/dconv_up1/net/net.3/Conv + /dconv_up1/net/net.5/Relu": 0.024800000712275505,
+   "/conv_last/Conv": 0.013535999692976475,
+   "Reformatting CopyNode for Output Tensor 0 to /conv_last/Conv": 0.007007999811321497
+  },
+  "fp16_b1": {
+   "Reformatting CopyNode for Input Tensor 0 to /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu": 0.008704000152647495,
+   "/dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu": 0.015456000342965126,
+   "/dconv_down1/net/net.3/Conv + /dconv_down1/net/net.5/Relu": 0.01756799966096878,
+   "/maxpool/MaxPool": 0.0066559999249875546,
+   "/dconv_down2/net/net.0/Conv + /dconv_down2/net/net.2/Relu": 0.013151999562978745,
+   "/dconv_down2/net/net.3/Conv + /dconv_down2/net/net.5/Relu": 0.014271999709308147,
+   "/maxpool_1/MaxPool": 0.005888000130653381,
+   "/dconv_down3/net/net.0/Conv + /dconv_down3/net/net.2/Relu": 0.014015999622642994,
+   "/dconv_down3/net/net.3/Conv + /dconv_down3/net/net.5/Relu": 0.018719999119639397,
+   "/Resize": 0.007296000141650438,
+   "/Resize_output_0 copy": 0.009119999594986439,
+   "/dconv_up2/net/net.0/Conv + /dconv_up2/net/net.2/Relu": 0.026847999542951584,
+   "/dconv_up2/net/net.3/Conv + /dconv_up2/net/net.5/Relu": 0.015263999812304974,
+   "/Resize_1": 0.009696000255644321,
+   "/Resize_1_output_0 copy": 0.012512000277638435,
+   "/dconv_up1/net/net.0/Conv + /dconv_up1/net/net.2/Relu": 0.03440000116825104,
+   "/dconv_up1/net/net.3/Conv + /dconv_up1/net/net.5/Relu": 0.01724799908697605,
+   "/conv_last/Conv": 0.009184000082314014,
+   "Reformatting CopyNode for Output Tensor 0 to /conv_last/Conv": 0.007104000076651573
+  },
+  "int8_b1": {
+   "/dconv_down1/net/net.0/input_quantizer/QuantizeLinear": 0.015200000256299973,
+   "dconv_down1.net.0.weight + /dconv_down1/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.1/Relu": 0.008352000266313553,
+   "dconv_down1.net.2.weight + /dconv_down1/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down1/net/net.2/Conv + /dconv_down1/net/net.3/Relu": 0.01635199971497059,
+   "/maxpool/input_quantizer/QuantizeLinear": 0.009759999811649323,
+   "/maxpool/MaxPool": 0.006976000033318996,
+   "dconv_down2.net.0.weight + /dconv_down2/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down2/net/net.0/Conv + /dconv_down2/net/net.1/Relu": 0.011103999800980091,
+   "dconv_down2.net.2.weight + /dconv_down2/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down2/net/net.2/Conv + /dconv_down2/net/net.3/Relu": 0.013887999579310417,
+   "/maxpool/input_quantizer_1/QuantizeLinear": 0.00800000037997961,
+   "/maxpool_1/MaxPool": 0.0060800001956522465,
+   "dconv_down3.net.0.weight + /dconv_down3/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down3/net/net.0/Conv + /dconv_down3/net/net.1/Relu": 0.011136000044643879,
+   "dconv_down3.net.2.weight + /dconv_down3/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down3/net/net.2/Conv + /dconv_down3/net/net.3/Relu": 0.013535999692976475,
+   "Reformatting CopyNode for Input Tensor 0 to /Resize": 0.006719999946653843,
+   "/Resize": 0.007391999941319227,
+   "/dconv_up2/net/net.0/input_quantizer/QuantizeLinear_clone_1": 0.00774399982765317,
+   "/dconv_up2/net/net.0/input_quantizer/QuantizeLinear_clone_0": 0.009344000369310379,
+   "dconv_up2.net.0.weight + /dconv_up2/net/net.0/weight_quantizer/QuantizeLinear + /dconv_up2/net/net.0/Conv + /dconv_up2/net/net.1/Relu": 0.02502400055527687,
+   "dconv_up2.net.2.weight + /dconv_up2/net/net.2/weight_quantizer/QuantizeLinear + /dconv_up2/net/net.2/Conv + /dconv_up2/net/net.3/Relu": 0.013952000066637993,
+   "Reformatting CopyNode for Input Tensor 0 to /Resize_1": 0.007552000228315592,
+   "/Resize_1": 0.0098879998549819,
+   "/dconv_up1/net/net.0/input_quantizer/QuantizeLinear_clone_1": 0.009568000212311745,
+   "/dconv_up1/net/net.0/input_quantizer/QuantizeLinear_clone_0": 0.01321600005030632,
+   "dconv_up1.net.0.weight + /dconv_up1/net/net.0/weight_quantizer/QuantizeLinear + /dconv_up1/net/net.0/Conv + /dconv_up1/net/net.1/Relu": 0.019999999552965164,
+   "dconv_up1.net.2.weight + /dconv_up1/net/net.2/weight_quantizer/QuantizeLinear + /dconv_up1/net/net.2/Conv + /dconv_up1/net/net.3/Relu": 0.01071999967098236,
+   "conv_last.weight + /conv_last/weight_quantizer/QuantizeLinear + /conv_last/Conv": 0.013567999936640263
+  },
+  "tf32_b32": {
+   "Reformatting CopyNode for Input Tensor 0 to /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu": 0.0846719965338707,
+   "/dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu": 0.4681279957294464,
+   "/dconv_down1/net/net.3/Conv + /dconv_down1/net/net.5/Relu": 0.4407680034637451,
+   "/maxpool/MaxPool": 0.21651199460029602,
+   "/dconv_down2/net/net.0/Conv + /dconv_down2/net/net.2/Relu": 0.14483200013637543,
+   "/dconv_down2/net/net.3/Conv + /dconv_down2/net/net.5/Relu": 0.2595840096473694,
+   "/maxpool_1/MaxPool": 0.11276800185441971,
+   "/dconv_down3/net/net.0/Conv + /dconv_down3/net/net.2/Relu": 0.12297599762678146,
+   "/dconv_down3/net/net.3/Conv + /dconv_down3/net/net.5/Relu": 0.24076800048351288,
+   "Reformatting CopyNode for Input Tensor 0 to /Resize": 0.06384000182151794,
+   "/Resize": 0.3908480107784271,
+   "/Resize_output_0 copy": 0.23449599742889404,
+   "/dconv_up2/net/net.0/Conv + /dconv_up2/net/net.2/Relu": 0.8330559730529785,
+   "/dconv_up2/net/net.3/Conv + /dconv_up2/net/net.5/Relu": 0.26080000400543213,
+   "Reformatting CopyNode for Input Tensor 0 to /Resize_1": 0.11910399794578552,
+   "/Resize_1": 0.7843520045280457,
+   "/Resize_1_output_0 copy": 0.4676800072193146,
+   "/dconv_up1/net/net.0/Conv + /dconv_up1/net/net.2/Relu": 1.28220796585083,
+   "/dconv_up1/net/net.3/Conv + /dconv_up1/net/net.5/Relu": 0.44150400161743164,
+   "/conv_last/Conv": 0.15158399939537048,
+   "Reformatting CopyNode for Output Tensor 0 to /conv_last/Conv": 0.08748800307512283
+  },
+  "fp16_b32": {
+   "Reformatting CopyNode for Input Tensor 0 to /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu": 0.08137600123882294,
+   "/dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu": 0.206496000289917,
+   "/dconv_down1/net/net.3/Conv + /dconv_down1/net/net.5/Relu": 0.22022399306297302,
+   "/maxpool/MaxPool": 0.0761599987745285,
+   "/dconv_down2/net/net.0/Conv + /dconv_down2/net/net.2/Relu": 0.08160000294446945,
+   "/dconv_down2/net/net.3/Conv + /dconv_down2/net/net.5/Relu": 0.15216000378131866,
+   "/maxpool_1/MaxPool": 0.0424639992415905,
+   "/dconv_down3/net/net.0/Conv + /dconv_down3/net/net.2/Relu": 0.06803199648857117,
+   "/dconv_down3/net/net.3/Conv + /dconv_down3/net/net.5/Relu": 0.12336000055074692,
+   "/Resize": 0.08211199939250946,
+   "/Resize_output_0 copy": 0.142752006649971,
+   "/dconv_up2/net/net.0/Conv + /dconv_up2/net/net.2/Relu": 0.41286399960517883,
+   "/dconv_up2/net/net.3/Conv + /dconv_up2/net/net.5/Relu": 0.14636799693107605,
+   "/Resize_1": 0.1600320041179657,
+   "/Resize_1_output_0 copy": 0.28169599175453186,
+   "/dconv_up1/net/net.0/Conv + /dconv_up1/net/net.2/Relu": 0.6022400259971619,
+   "/dconv_up1/net/net.3/Conv + /dconv_up1/net/net.5/Relu": 0.22064000368118286,
+   "/conv_last/Conv": 0.08937600255012512,
+   "Reformatting CopyNode for Output Tensor 0 to /conv_last/Conv": 0.06924799829721451
+  },
+  "int8_b32": {
+   "/dconv_down1/net/net.0/input_quantizer/QuantizeLinear": 0.09187199920415878,
+   "dconv_down1.net.0.weight + /dconv_down1/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.1/Relu": 0.07292799651622772,
+   "dconv_down1.net.2.weight + /dconv_down1/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down1/net/net.2/Conv + /dconv_down1/net/net.3/Relu": 0.19414399564266205,
+   "/maxpool/input_quantizer/QuantizeLinear": 0.1335040032863617,
+   "/maxpool/MaxPool": 0.06137600168585777,
+   "dconv_down2.net.0.weight + /dconv_down2/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down2/net/net.0/Conv + /dconv_down2/net/net.1/Relu": 0.050624001771211624,
+   "dconv_down2.net.2.weight + /dconv_down2/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down2/net/net.2/Conv + /dconv_down2/net/net.3/Relu": 0.13212800025939941,
+   "/maxpool/input_quantizer_1/QuantizeLinear": 0.07075200229883194,
+   "/maxpool_1/MaxPool": 0.03481600061058998,
+   "dconv_down3.net.0.weight + /dconv_down3/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down3/net/net.0/Conv + /dconv_down3/net/net.1/Relu": 0.04399999976158142,
+   "dconv_down3.net.2.weight + /dconv_down3/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down3/net/net.2/Conv + /dconv_down3/net/net.3/Relu": 0.10422399640083313,
+   "Reformatting CopyNode for Input Tensor 0 to /Resize": 0.05119999870657921,
+   "/Resize": 0.08150400221347809,
+   "/dconv_up2/net/net.0/input_quantizer/QuantizeLinear_clone_1": 0.07161600142717361,
+   "/dconv_up2/net/net.0/input_quantizer/QuantizeLinear_clone_0": 0.1385599970817566,
+   "dconv_up2.net.0.weight + /dconv_up2/net/net.0/weight_quantizer/QuantizeLinear + /dconv_up2/net/net.0/Conv + /dconv_up2/net/net.1/Relu": 0.2136320024728775,
+   "dconv_up2.net.2.weight + /dconv_up2/net/net.2/weight_quantizer/QuantizeLinear + /dconv_up2/net/net.2/Conv + /dconv_up2/net/net.3/Relu": 0.13228799402713776,
+   "Reformatting CopyNode for Input Tensor 0 to /Resize_1": 0.07971200346946716,
+   "/Resize_1": 0.15753600001335144,
+   "/dconv_up1/net/net.0/input_quantizer/QuantizeLinear_clone_1": 0.1340160071849823,
+   "/dconv_up1/net/net.0/input_quantizer/QuantizeLinear_clone_0": 0.26950401067733765,
+   "dconv_up1.net.0.weight + /dconv_up1/net/net.0/weight_quantizer/QuantizeLinear + /dconv_up1/net/net.0/Conv + /dconv_up1/net/net.1/Relu": 0.29446399211883545,
+   "dconv_up1.net.2.weight + /dconv_up1/net/net.2/weight_quantizer/QuantizeLinear + /dconv_up1/net/net.2/Conv + /dconv_up1/net/net.3/Relu": 0.1175680011510849,
+   "conv_last.weight + /conv_last/weight_quantizer/QuantizeLinear + /conv_last/Conv": 0.09139200299978256
+  }
+ },
+ "e2e": {
+  "pytorch_fp32_b1": {
+   "ms": 2.4361415100097656,
+   "ms_cuda_graph": 2.391232604980469
+  },
+  "pytorch_amp_b1": {
+   "ms": 0.8321068572998047,
+   "ms_cuda_graph": 0.7274982452392578
+  },
+  "trt_tf32_b1": {
+   "ms": 0.37305728912353514,
+   "ms_cuda_graph": 0.3609791946411133
+  },
+  "trt_fp16_b1": {
+   "ms": 0.2154867172241211,
+   "ms_cuda_graph": 0.2007814407348633
+  },
+  "trt_int8_b1": {
+   "ms": 0.21083839416503905,
+   "ms_cuda_graph": 0.18905471801757812
+  },
+  "pytorch_fp32_b32": {
+   "ms": 37.1726171875,
+   "ms_cuda_graph": 36.8891845703125
+  },
+  "pytorch_amp_b32": {
+   "ms": 16.3353759765625,
+   "ms_cuda_graph": 16.196771240234376
+  },
+  "trt_tf32_b32": {
+   "ms": 7.172817993164062,
+   "ms_cuda_graph": 7.1596612548828125
+  },
+  "trt_fp16_b32": {
+   "ms": 3.2840011596679686,
+   "ms_cuda_graph": 3.1883514404296873
+  },
+  "trt_int8_b32": {
+   "ms": 2.7647500610351563,
+   "ms_cuda_graph": 2.7395281982421875
+  }
+ },
+ "pytorch_kernels": {
+  "pytorch_fp32_b1": [
+   {
+    "kernel": "void implicit_convolve_sgemm<float, float, 128, 6, 7, 3, 3, 5, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool, int, int)",
+    "ms_per_forward": 1.5374221000000001,
+    "calls_per_forward": 6.0
+   },
+   {
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn",
+    "ms_per_forward": 0.4260673999999983,
+    "calls_per_forward": 3.0
+   },
+   {
+    "kernel": "void cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>(float, float, cudnnTensorStruct, float const*, cudnnTensorStruct, float*, cudnnTensorStruct, float const*, float const*, float const*, float const*, float)",
+    "ms_per_forward": 0.10765570000000006,
+    "calls_per_forward": 10.0
+   },
+   {
+    "kernel": "void at::native::(anonymous namespace)::upsample_bilinear2d_out_frame<float, float>(int, float, float, bool, at::GenericPackedTensorAccessor<float const, 4ul, at::DefaultPtrTraits, long>, at::GenericPackedTensorAccessor<float, 4ul, at::DefaultPtrTraits, long>)",
+    "ms_per_forward": 0.08146779999999976,
+    "calls_per_forward": 2.0
+   },
+   {
+    "kernel": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1})",
+    "ms_per_forward": 0.06069059999999917,
+    "calls_per_forward": 11.0
+   },
+   {
+    "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, at::detail::Array<char*, 2> >(int, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, at::detail::Array<char*, 2>)",
+    "ms_per_forward": 0.037891100000000275,
+    "calls_per_forward": 10.0
+   },
+   {
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x32x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn",
+    "ms_per_forward": 0.037848899999999436,
+    "calls_per_forward": 1.0
+   },
+   {
+    "kernel": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_aligned16_contig<at::native::(anonymous namespace)::OpaqueType<4u>, unsigned int, 4, 128, 1>(at::native::(anonymous namespace)::OpaqueType<4u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<4u>, unsigned int, 128, 1>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+    "ms_per_forward": 0.032895699999999625,
+    "calls_per_forward": 2.0
+   },
+   {
+    "kernel": "void at::native::(anonymous namespace)::max_pool_forward_nchw<float>(int, float const*, long, long, long, int, int, int, int, int, int, int, int, int, int, float*, long*)",
+    "ms_per_forward": 0.014831800000000204,
+    "calls_per_forward": 2.0
+   },
+   {
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize32x32x8_stage3_warpsize1x2x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn",
+    "ms_per_forward": 0.011042999999999801,
+    "calls_per_forward": 1.0
+   }
+  ],
+  "pytorch_amp_b1": [
+   {
+    "kernel": "void cudnn::bn_fw_inf_1C11_kernel_NCHW<__half, float, true, 1>(float, float, cudnnTensorStruct, __half const*, cudnnTensorStruct, __half*, cudnnTensorStruct, float const*, float const*, float const*, float const*, float)",
+    "ms_per_forward": 0.10811729999999938,
+    "calls_per_forward": 10.0
+   },
+   {
+    "kernel": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c10::Half)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c10::Half)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+    "ms_per_forward": 0.09712830000000029,
+    "calls_per_forward": 25.0
+   },
+   {
+    "kernel": "void at::native::(anonymous namespace)::upsample_bilinear2d_out_frame<float, float>(int, float, float, bool, at::GenericPackedTensorAccessor<float const, 4ul, at::DefaultPtrTraits, long>, at::GenericPackedTensorAccessor<float, 4ul, at::DefaultPtrTraits, long>)",
+    "ms_per_forward": 0.08172379999999993,
+    "calls_per_forward": 2.0
+   },
+   {
+    "kernel": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)",
+    "ms_per_forward": 0.07067809999999872,
+    "calls_per_forward": 20.0
+   },
+   {
+    "kernel": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::Half> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<c10::Half> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::Half> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<c10::Half> const&)::{lambda(int)#1})",
+    "ms_per_forward": 0.056328699999999475,
+    "calls_per_forward": 11.0
+   },
+   {
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_warpgroupsize1x1x1_g1_execute_segment_k_off_kernel__5x_cudnn",
+    "ms_per_forward": 0.053627599999999755,
+    "calls_per_forward": 3.0
+   },
+   {
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize64x128x64_warpgroupsize1x1x1_g1_execute_segment_k_off_kernel__5x_cudnn",
+    "ms_per_forward": 0.05317060000000075,
+    "calls_per_forward": 4.0
+   },
+   {
+    "kernel": "void cudnn::engines_precompiled::nhwcToNchwKernel<__half, __half, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, __half const*, __half*)",
+    "ms_per_forward": 0.03990679999999991,
+    "calls_per_forward": 10.0
+   },
+   {
+    "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(c10::Half)#1}, at::detail::Array<char*, 2> >(int, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(c10::Half)#1}, at::detail::Array<char*, 2>)",
+    "ms_per_forward": 0.03246039999999948,
+    "calls_per_forward": 10.0
+   },
+   {
+    "kernel": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+    "ms_per_forward": 0.024892299999999843,
+    "calls_per_forward": 4.0
+   },
+   {
+    "kernel": "Memcpy DtoD (Device -> Device)",
+    "ms_per_forward": 0.01854699999999989,
+    "calls_per_forward": 2.0
+   },
+   {
+    "kernel": "void at::native::(anonymous namespace)::max_pool_forward_nchw<c10::Half>(int, c10::Half const*, long, long, long, int, int, int, int, int, int, int, int, int, int, c10::Half*, long*)",
+    "ms_per_forward": 0.015065900000000238,
+    "calls_per_forward": 2.0
+   },
+   {
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x64x64_warpgroupsize1x1x1_g1_execute_segment_k_off_kernel__5x_cudnn",
+    "ms_per_forward": 0.011820899999999619,
+    "calls_per_forward": 1.0
+   },
+   {
+    "kernel": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_f16_s16816fprop_optimized_f16_256x64_32x4_nhwc_align8>(cutlass_tensorop_f16_s16816fprop_optimized_f16_256x64_32x4_nhwc_align8::Params)",
+    "ms_per_forward": 0.011356500000000165,
+    "calls_per_forward": 1.0
+   },
+   {
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_warpgroupsize1x1x1_g1_execute_segment_k_off_kernel__5x_cudnn",
+    "ms_per_forward": 0.00961259999999968,
+    "calls_per_forward": 1.0
+   },
+   {
+    "kernel": "void cutlass::Kernel<cutlass_75_wmma_tensorop_f16_s161616gemm_f16_32x32_64x2_nn_align1>(cutlass_75_wmma_tensorop_f16_s161616gemm_f16_32x32_64x2_nn_align1::Params)",
+    "ms_per_forward": 0.009212599999999883,
+    "calls_per_forward": 1.0
+   },
+   {
+    "kernel": "Memset (Device)",
+    "ms_per_forward": 0.004998500000000876,
+    "calls_per_forward": 5.0
+   }
+  ],
+  "pytorch_fp32_b32": [
+   {
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize256x64x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn",
+    "ms_per_forward": 17.314171699999992,
+    "calls_per_forward": 7.0
+   },
+   {
+    "kernel": "void at::native::(anonymous namespace)::upsample_bilinear2d_out_frame<float, float>(int, float, float, bool, at::GenericPackedTensorAccessor<float const, 4ul, at::DefaultPtrTraits, long>, at::GenericPackedTensorAccessor<float, 4ul, at::DefaultPtrTraits, long>)",
+    "ms_per_forward": 4.800011200000003,
+    "calls_per_forward": 2.0
+   },
+   {
+    "kernel": "void precomputed_convolve_sgemm<float, 128, 6, 7, 3, 3, 5, 1, false>(int, int, int, float const*, int, float*, float const*, kernel_conv_params, unsigned long long, int, float, float, int, bool, bool, float const*, float const*, int*)",
+    "ms_per_forward": 4.069537199999994,
+    "calls_per_forward": 2.0
+   },
+   {
+    "kernel": "void implicit_convolve_sgemm<float, float, 128, 6, 7, 3, 3, 5, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool, int, int)",
+    "ms_per_forward": 3.3068014000000083,
+    "calls_per_forward": 8.0
+   },
+   {
+    "kernel": "sm80_xmma_gemm_cf32cf32_f32f32_cf32_nt_n_tilesize32x32x8_stage3_warpsize2x2x1_ffma_aligna8_alignc8_execute_kernel__51_cublas",
+    "ms_per_forward": 3.232456699999987,
+    "calls_per_forward": 49.0
+   },
+   {
+    "kernel": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1})",
+    "ms_per_forward": 1.9263827999999734,
+    "calls_per_forward": 11.0
+   },
+   {
+    "kernel": "void cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>(float, float, cudnnTensorStruct, float const*, cudnnTensorStruct, float*, cudnnTensorStruct, float const*, float const*, float const*, float const*, float)",
+    "ms_per_forward": 1.9052692000000129,
+    "calls_per_forward": 10.0
+   },
+   {
+    "kernel": "void fft2d_r2c_32x32<float, false, 0u, false>(float2*, float const*, int, int, int, int, int, int, int, int, int, cudnn::reduced_divisor, bool, int2, int, int)",
+    "ms_per_forward": 1.741931299999964,
+    "calls_per_forward": 49.0
+   },
+   {
+    "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, at::detail::Array<char*, 2> >(int, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, at::detail::Array<char*, 2>)",
+    "ms_per_forward": 1.4050390000000077,
+    "calls_per_forward": 10.0
+   },
+   {
+    "kernel": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_aligned16_contig<at::native::(anonymous namespace)::OpaqueType<4u>, unsigned int, 4, 128, 1>(at::native::(anonymous namespace)::OpaqueType<4u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<4u>, unsigned int, 128, 1>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+    "ms_per_forward": 1.0304482000000097,
+    "calls_per_forward": 2.0
+   },
+   {
+    "kernel": "void fft2d_c2r_32x32<float, false, false, 0u, false, false>(float*, float2 const*, int, int, int, int, int, int, int, int, int, float, float, cudnn::reduced_divisor, bool, float*, float*, int2, cudnnActivationStruct, int, int)",
+    "ms_per_forward": 0.9036240999999846,
+    "calls_per_forward": 49.0
+   },
+   {
+    "kernel": "void at::native::(anonymous namespace)::max_pool_forward_nchw<float>(int, float const*, long, long, long, int, int, int, int, int, int, int, int, int, int, float*, long*)",
+    "ms_per_forward": 0.38124319999999956,
+    "calls_per_forward": 2.0
+   },
+   {
+    "kernel": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x32x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4_execute_kernel__5x_cudnn",
+    "ms_per_forward": 0.2570466000000037,
+    "calls_per_forward": 1.0
+   },
+   {
+    "kernel": "void fft2d_r2c_32x32<float, false, 1u, true>(float2*, float const*, int, int, int, int, int, int, int, int, int, cudnn::reduced_divisor, bool, int2, int, int)",
+    "ms_per_forward": 0.03226499999999906,
+    "calls_per_forward": 1.0
+   },
+   {
+    "kernel": "void cudnn::cnn::kern_precompute_indices<false>(int*, int, int, int, int, int)",
+    "ms_per_forward": 0.0029153999999918597,
+    "calls_per_forward": 2.0
+   }
+  ],
+  "pytorch_amp_b32": [
+   {
+    "kernel": "void at::native::(anonymous namespace)::upsample_bilinear2d_out_frame<float, float>(int, float, float, bool, at::GenericPackedTensorAccessor<float const, 4ul, at::DefaultPtrTraits, long>, at::GenericPackedTensorAccessor<float, 4ul, at::DefaultPtrTraits, long>)",
+    "ms_per_forward": 4.8041547,
+    "calls_per_forward": 2.0
+   },
+   {
+    "kernel": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::Half> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<c10::Half> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::Half> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<c10::Half> const&)::{lambda(int)#1})",
+    "ms_per_forward": 1.6806797999999972,
+    "calls_per_forward": 11.0
+   },
+   {
+    "kernel": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)",
+    "ms_per_forward": 1.3625234000000055,
+    "calls_per_forward": 20.0
+   },
+   {
+    "kernel": "void cudnn::bn_fw_inf_1C11_kernel_NCHW<__half, float, true, 1>(float, float, cudnnTensorStruct, __half const*, cudnnTensorStruct, __half*, cudnnTensorStruct, float const*, float const*, float const*, float const*, float)",
+    "ms_per_forward": 1.2555301000000005,
+    "calls_per_forward": 10.0
+   },
+   {
+    "kernel": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c10::Half)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c10::Half)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+    "ms_per_forward": 1.2153930000000033,
+    "calls_per_forward": 25.0
+   },
+   {
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x64x32_warpgroupsize1x1x1_g1_execute_segment_k_off_kernel__5x_cudnn",
+    "ms_per_forward": 1.0434304999999935,
+    "calls_per_forward": 3.0
+   },
+   {
+    "kernel": "void cudnn::engines_precompiled::nhwcToNchwKernel<__half, __half, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, __half const*, __half*)",
+    "ms_per_forward": 1.033767099999997,
+    "calls_per_forward": 10.0
+   },
+   {
+    "kernel": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1})",
+    "ms_per_forward": 0.8078398000000047,
+    "calls_per_forward": 2.0
+   },
+   {
+    "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(c10::Half)#1}, at::detail::Array<char*, 2> >(int, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(c10::Half)#1}, at::detail::Array<char*, 2>)",
+    "ms_per_forward": 0.7469346000000008,
+    "calls_per_forward": 10.0
+   },
+   {
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x128x64_warpgroupsize1x1x1_g1_execute_segment_k_off_kernel__5x_cudnn",
+    "ms_per_forward": 0.6291827999999943,
+    "calls_per_forward": 3.0
+   },
+   {
+    "kernel": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1})",
+    "ms_per_forward": 0.4188616000000038,
+    "calls_per_forward": 2.0
+   },
+   {
+    "kernel": "void at::native::(anonymous namespace)::max_pool_forward_nchw<c10::Half>(int, c10::Half const*, long, long, long, int, int, int, int, int, int, int, int, int, int, c10::Half*, long*)",
+    "ms_per_forward": 0.3713230000000011,
+    "calls_per_forward": 2.0
+   },
+   {
+    "kernel": "void precomputed_convolve_sgemm<__half, 128, 5, 5, 3, 3, 3, 1, false>(int, int, int, __half const*, int, __half*, __half const*, kernel_conv_params, unsigned long long, int, float, float, int, bool, bool, __half const*, __half const*, int*)",
+    "ms_per_forward": 0.2499358999999993,
+    "calls_per_forward": 1.0
+   },
+   {
+    "kernel": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_f16_s16816fprop_optimized_f16_256x64_32x4_nhwc_align8>(cutlass_tensorop_f16_s16816fprop_optimized_f16_256x64_32x4_nhwc_align8::Params)",
+    "ms_per_forward": 0.19927730000000082,
+    "calls_per_forward": 1.0
+   },
+   {
+    "kernel": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+    "ms_per_forward": 0.18922029999999895,
+    "calls_per_forward": 2.0
+   },
+   {
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x256x32_warpgroupsize2x1x1_g1_execute_segment_k_off_kernel__5x_cudnn",
+    "ms_per_forward": 0.1284559999999973,
+    "calls_per_forward": 1.0
+   },
+   {
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_warpgroupsize1x1x1_g1_execute_segment_k_off_kernel__5x_cudnn",
+    "ms_per_forward": 0.07995099999999665,
+    "calls_per_forward": 1.0
+   },
+   {
+    "kernel": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x128x64_warpgroupsize1x1x1_g1_execute_segment_k_on_kernel__5x_cudnn",
+    "ms_per_forward": 0.06717989999999809,
+    "calls_per_forward": 1.0
+   },
+   {
+    "kernel": "Memset (Device)",
+    "ms_per_forward": 0.027334399999995457,
+    "calls_per_forward": 10.0
+   },
+   {
+    "kernel": "void cask_plugin__5x_cudnn::xmma__5x_cudnn::init_device_workspace_kernel<xmma__5x_cudnn::implicit_gemm::fprop::Warp_specialized_params_non_template<xmma__5x_cudnn::Grid_constant_params> >(xmma__5x_cudnn::implicit_gemm::fprop::Warp_specialized_params_non_template<xmma__5x_cudnn::Grid_constant_params>, bool)",
+    "ms_per_forward": 0.002403300000000854,
+    "calls_per_forward": 1.0
+   },
+   {
+    "kernel": "void cudnn::cnn::kern_precompute_indices<false>(int*, int, int, int, int, int)",
+    "ms_per_forward": 0.0010781999999995605,
+    "calls_per_forward": 1.0
+   }
+  ]
+ }
+}
