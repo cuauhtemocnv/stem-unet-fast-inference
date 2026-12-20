@@ -74,3 +74,13 @@ def rewrite(src, dst, share_skip=True, int8_resize=False):
     onnx.checker.check_model(G.m)
     onnx.save(G.m, dst)
     return log
+
+
+if __name__ == "__main__":       # python -m stemq.qdq_surgery : rewrite all committed int8_pct99.99 models
+    import glob, os
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for src in sorted(glob.glob(f"{root}/models/onnx_int8_qdq/int8_pct99.99/blur_*/member_*.onnx")):
+        for sub, kw in (("int8_pct99.99_share_skip", dict(int8_resize=False)), ("int8_pct99.99_int8_resize", dict(int8_resize=True))):
+            dst = src.replace("/int8_pct99.99/", f"/{sub}/"); os.makedirs(os.path.dirname(dst), exist_ok=True)
+            rewrite(src, dst, share_skip=True, **kw)
+        print(os.path.relpath(src, root), "->", "share_skip, int8_resize")

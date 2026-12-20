@@ -234,7 +234,7 @@ Batching windows, or running several ensemble members side by side on separate C
 
 | profile finding | action |
 |---|---|
-| INT8 adds 0.47 ms of conversions around skip tensors and Resize, and the 4 convs before them must write FP16/FP32 | share one INT8 scale per skip tensor; try INT8 Resize ([section 9](#9-the-profile-guided-int8-fix)) |
+| INT8 adds 0.47 ms of conversions around skip tensors and Resize, and the 4 convs before them must write FP16/FP32 | share one INT8 scale per skip tensor and quantize the Resize: **done, INT8 1.16× → 1.67× over FP16** ([section 9](#9-the-profile-guided-int8-fix)) |
 | batch 1 fills ~27 % of the SMs | serve batches; run the 3 ensemble members on concurrent streams |
 | launch overhead is small (CUDA Graph −7…10 % at batch 1) | use CUDA Graphs for batch-1 serving, but expect little |
 | PyTorch: unfused BN/ReLU and a 20× slower upsample | for PyTorch deployment fold BN, use `torch.compile`; or just use TensorRT |
@@ -244,7 +244,58 @@ Batching windows, or running several ensemble members side by side on separate C
 
 ## 9. The profile-guided INT8 fix
 
-*(results pending: see [scripts/int8_qdq_fix.py](../scripts/int8_qdq_fix.py))*
+Sections 3 and 4 point to one cause: every place where an INT8 tensor meets an FP16 consumer costs a conversion
+kernel *and* slows down the convolution in front of it. The fix is to edit the Q/DQ graph so that there are no such
+places ([stemq/qdq_surgery.py](../stemq/qdq_surgery.py)). There is no retraining and no new calibration; it only
+rewires the exported ONNX file:
+
+* **A, as exported**: the engine profiled above.
+* **B, shared skip scales**: each skip tensor is quantized **once**, and the max-pool and the concat read the same
+  INT8 copy. The scale is the one ModelOpt calibrated for the concat input, which already covers the skip tensor
+  (plus the upsampled half). Max-pool output values are a subset of its input values, so the same scale is valid
+  after the pool. This also removes the shared-max-pool quantizer.
+* **C, B + INT8 upsample**: a Q/DQ in front of each bilinear Resize, with the scale of the concat it feeds. Bilinear
+  interpolation averages neighbouring values, so its output stays inside the input range and one scale fits both sides.
+
+![int8 fix](figures/8_int8_fix.png)
+
+| batch 32, blur 00_01 / member 0 | layers | conv | conversions | end-to-end | vs FP16 |
+|---|---|---|---|---|---|
+| TensorRT FP16 | 19 | 2.32 ms | 0.57 ms | 3.22 ms | 1.00× |
+| INT8 A, as exported | 24 | 1.45 ms | 1.03 ms | 2.77 ms | 1.16× |
+| INT8 B, shared skip scales | 20 | 1.33 ms | 0.63 ms | 2.23 ms | 1.45× |
+| INT8 C, + INT8 upsample | **18** | **1.26 ms** | **0.40 ms** | **1.93 ms** | **1.67×** |
+
+(Batch 1: FP16 0.220 ms, A 0.216, B 0.180, C 0.167 ms; with CUDA Graph replay C reaches 0.149 ms. All variants were
+timed in the same job, interleaved over 3 rounds.)
+
+What happened, layer by layer:
+
+* In C **every tensor stays INT8 in the NC/32HW32 layout** from the first convolution to `conv_last`. It has one layer
+  fewer than the FP16 engine.
+* The prediction from section 4 holds: the four convolutions that had to write FP16/FP32 are now free to write INT8,
+  and they went from 1.10–1.31× to **1.66–1.86×** faster than FP16 (`dconv_down1.conv2` 0.194 → 0.118 ms,
+  `dconv_down2.conv2` 0.132 → 0.089, `dconv_down3.conv2` 0.092 → 0.070, `dconv_up2.conv2` 0.132 → 0.087).
+* What is left of the orange: the FP32 → INT8 quantize of the network input (0.09 ms, unavoidable while the input
+  arrives in FP32) and two copies that place the upsampled tensors into the concat buffers (0.10 + 0.20 ms).
+
+**Accuracy (all 15 models, 207 held-out windows each).** The edit changes some scales, e.g. the `dconv_down1` skip
+tensor goes from 0.040 (shared max-pool quantizer) to 0.064 (concat quantizer), so it has to be checked:
+
+| | Dice − FP32 Dice, mean (range) | mask IoU vs FP32, mean (worst) |
+|---|---|---|
+| INT8 A, as exported | +0.0014 (−0.0022 to +0.0041) | 0.929 (0.914) |
+| INT8 B, shared skip scales | +0.0012 (−0.0042 to +0.0052) | 0.926 (0.909) |
+| INT8 C, + INT8 upsample | +0.0037 (−0.0003 to +0.0075) | 0.923 (0.904) |
+
+Dice against the ground truth does not get worse; in C it is slightly higher. Agreement with the FP32 masks drops a
+little, by 0.003 (B) and 0.007 (C) in mean IoU; no model improves (C: every model drops, by 0.002–0.012). This project selects INT8 settings by
+agreement with FP32, not by Dice (a higher Dice on the evaluation windows is not evidence of a better model), so C is a
+trade: **1.43× faster than the INT8 engine as exported, for 0.7 points of mask IoU**. FP16 (IoU ≥ 0.996) remains the
+choice when exact agreement with the trained model matters.
+
+Possible next steps: calibrate each shared scale directly (one percentile over all tensors that share it) instead of
+reusing the concat scale, which may recover some IoU; and remove the two concat copies (≈0.3 ms).
 
 ---
 

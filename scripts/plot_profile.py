@@ -65,7 +65,7 @@ ax.text(0, -0.22, "H100 80GB, one 201×201×19 window = one forward. ×: relativ
 save(fig, "1_throughput")
 
 # ---------- 2. layer-by-layer strip (batch 32) ----------
-strips = [("TensorRT FP16", LAY["fp16_b32"]), ("TensorRT INT8", LAY["int8_b32"])]
+strips = [("TensorRT FP16", LAY["fp16_b32"]), ("TensorRT INT8, as exported", LAY["int8_b32"])]
 if FIX:
     for v, nm in (("B", "INT8, shared skip scales"), ("C", "INT8, + INT8 upsample")):
         if v in FIX["bench"]:
@@ -80,7 +80,7 @@ for i, (nm, R) in enumerate(strips):
     ax.text(x + 0.04, yi, f"{x:.2f} ms · {len(R)} layers", va="center", fontsize=9, color=INK)
 ax.set_yticks(range(len(strips)), [n for n, _ in strips][::-1]); ax.set_xlim(0, 4.1)
 ax.set_xlabel("GPU time, ms (layers in execution order; batch 32, TensorRT per-layer profiler)")
-ax.set_title("INT8 shrinks the convolutions (blue) but adds conversions (orange)", pad=24); style(ax)
+ax.set_title("INT8 shrinks the convolutions (blue) but adds conversions (orange)" + ("; the fixes remove most of them" if FIX else ""), pad=24); style(ax)
 legend(ax, ["conv", "quantize/reformat", "upsample", "maxpool"], loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=8.5)
 save(fig, "2_layer_strip")
 
@@ -200,3 +200,32 @@ ax.set_xlabel("GPU kernel time per forward, ms (batch 32)"); style(ax)
 ax.set_title("Where PyTorch spends its time: not only the convolutions", pad=24)
 legend(ax, order[:5], loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=8)
 save(fig, "7_pytorch_vs_tensorrt")
+
+# ---------- 8. the profile-guided INT8 fix: speed and agreement with FP32 ----------
+if FIX:
+    B, M = FIX["bench"], FIX["members"]
+    V = [("fp16", "TensorRT FP16", OTHER), ("A", "INT8 as exported", S[0]), ("B", "INT8, shared skip scales", S[1]), ("C", "INT8, + INT8 upsample", S[2])]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 3.6), gridspec_kw=dict(width_ratios=[1.15, 1], wspace=0.55))
+    xg = np.arange(2); h = 0.2
+    for j, (v, nm, col) in enumerate(V):
+        t = [B[v]["e2e"][f"b{b}"]["ms_median"] / b * 1000 for b in (1, 32)]          # µs per window
+        xs = xg + (j - 1.5) * h
+        ax1.bar(xs, t, width=h, color=col, edgecolor=SURF, linewidth=1, label=nm)
+        for xi, ti in zip(xs, t): ax1.text(xi, ti + 3, f"{ti:.0f}", ha="center", fontsize=8)
+    ax1.set_xticks(xg, ["batch 1", "batch 32"]); ax1.set_ylabel("µs per window (lower is better)"); ax1.set_ylim(0, 250)
+    ax1.set_title("(a) Latency per window", pad=8); style(ax1, "y")
+    ax1.legend(frameon=False, labelcolor=INK, fontsize=8, loc="upper right")
+    keys = list(M); rng = np.random.default_rng(0)
+    for j, (v, nm, col) in enumerate(V[1:]):
+        iou = np.array([M[k][v]["mask_iou_vs_fp32"] for k in keys])
+        ax2.scatter(j + rng.uniform(-0.12, 0.12, len(iou)), iou, s=30, color=col, edgecolor=SURF, linewidth=1.2, zorder=3)
+        ax2.plot([j - 0.25, j + 0.25], [iou.mean()] * 2, color=INK, lw=1.5)
+        ax2.text(j + 0.28, iou.mean(), f"{iou.mean():.3f}", va="center", fontsize=8.5)
+    ax2.set_xticks(range(3), ["as exported", "shared skip\nscales", "+ INT8\nupsample"]); ax2.set_xlim(-0.5, 2.7)
+    ax2.set_ylabel("mask IoU vs PyTorch FP32"); ax2.set_ylim(0.895, 0.95)
+    ax2.set_title("(b) Agreement with FP32, 15 models", pad=8); style(ax2, "y")
+    ax2.text(0, -0.3, "TensorRT FP16: IoU ≥ 0.996. Dots: one model each (5 blur ranges × 3 members); line: mean.",
+             transform=ax2.transAxes, fontsize=8, color=INK2)
+    r = lambda v: B["fp16"]["e2e"]["b32"]["ms_median"] / B[v]["e2e"]["b32"]["ms_median"]
+    fig.suptitle(f"Removing the precision boundaries: INT8 goes from {r('A'):.2f}× to {r('C'):.2f}× over FP16 (batch 32)", x=0.07, ha="left", fontsize=11.5, fontweight="bold", y=1.04)
+    save(fig, "8_int8_fix")

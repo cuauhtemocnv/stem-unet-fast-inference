@@ -12,3 +12,5 @@ models/trt/
 models/onnx_int8_qdq/int8_max/
 # cluster-specific paths and modules
 slurm/local_env.sh
+models/onnx_int8_qdq/int8_pct99.99_share_skip/
+models/onnx_int8_qdq/int8_pct99.99_int8_resize/

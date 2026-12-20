@@ -1,0 +1,2299 @@
+{
+ "gpu": "NVIDIA_H100_80GB_HBM3",
+ "tensorrt": "10.7.0",
+ "variants": {
+  "A": "None",
+  "B": "{'share_skip': True, 'int8_resize': False}",
+  "C": "{'share_skip': True, 'int8_resize': True}"
+ },
+ "members": {
+  "00_01/member_00": {
+   "n_eval": 207,
+   "pytorch_fp32": {
+    "seg": {
+     "dice": 0.5310563871662013,
+     "precision": 0.36959123455006915,
+     "recall": 0.9430523263814516
+    }
+   },
+   "A": {
+    "seg": {
+     "dice": 0.5310575301814258,
+     "precision": 0.36972244486672556,
+     "recall": 0.9422063259769988
+    },
+    "prob_mae": 0.001171307754702866,
+    "prob_max": 0.9775334596633911,
+    "mask_iou_vs_fp32": 0.9204132916214771,
+    "scales": {}
+   },
+   "B": {
+    "seg": {
+     "dice": 0.5320485195336516,
+     "precision": 0.3707486678374121,
+     "recall": 0.9417875138955866
+    },
+    "prob_mae": 0.0012500041630119085,
+    "prob_max": 0.9782586097717285,
+    "mask_iou_vs_fp32": 0.9152123337334578,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.03969606012105942,
+      "concat_scale": 0.06415053457021713
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.03969606012105942,
+      "concat_scale": 0.019891170784831047
+     }
+    }
+   },
+   "C": {
+    "seg": {
+     "dice": 0.5373843381417237,
+     "precision": 0.3760541588293064,
+     "recall": 0.9411413466842647
+    },
+    "prob_mae": 0.0013349114451557398,
+    "prob_max": 0.9764998555183411,
+    "mask_iou_vs_fp32": 0.9088466252345471,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.03969606012105942,
+      "concat_scale": 0.06415053457021713
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.03969606012105942,
+      "concat_scale": 0.019891170784831047
+     },
+     "/Resize": {
+      "resize_input_scale": 0.019891170784831047
+     },
+     "/Resize_1": {
+      "resize_input_scale": 0.06415053457021713
+     }
+    }
+   }
+  },
+  "00_01/member_01": {
+   "n_eval": 207,
+   "pytorch_fp32": {
+    "seg": {
+     "dice": 0.6144871686535157,
+     "precision": 0.4560871487905475,
+     "recall": 0.941457233066127
+    }
+   },
+   "A": {
+    "seg": {
+     "dice": 0.6145551405350518,
+     "precision": 0.4562722176963952,
+     "recall": 0.9409882895374284
+    },
+    "prob_mae": 0.0008420192170888186,
+    "prob_max": 0.9979906678199768,
+    "mask_iou_vs_fp32": 0.9302899844215633,
+    "scales": {}
+   },
+   "B": {
+    "seg": {
+     "dice": 0.6151009443209873,
+     "precision": 0.45691640004242035,
+     "recall": 0.9408093034577724
+    },
+    "prob_mae": 0.0009097161237150431,
+    "prob_max": 0.9958806037902832,
+    "mask_iou_vs_fp32": 0.9245121610941893,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.04183320701122284,
+      "concat_scale": 0.07086953520774841
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.04183320701122284,
+      "concat_scale": 0.020973078906536102
+     }
+    }
+   },
+   "C": {
+    "seg": {
+     "dice": 0.6181323498434269,
+     "precision": 0.4604271184261659,
+     "recall": 0.9401530211657005
+    },
+    "prob_mae": 0.00096512382151559,
+    "prob_max": 0.9911030530929565,
+    "mask_iou_vs_fp32": 0.9196643495209974,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.04183320701122284,
+      "concat_scale": 0.07086953520774841
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.04183320701122284,
+      "concat_scale": 0.020973078906536102
+     },
+     "/Resize": {
+      "resize_input_scale": 0.020973078906536102
+     },
+     "/Resize_1": {
+      "resize_input_scale": 0.07086953520774841
+     }
+    }
+   }
+  },
+  "00_01/member_02": {
+   "n_eval": 207,
+   "pytorch_fp32": {
+    "seg": {
+     "dice": 0.5383652533927965,
+     "precision": 0.3769306303983769,
+     "recall": 0.9416710629145618
+    }
+   },
+   "A": {
+    "seg": {
+     "dice": 0.5372824547065196,
+     "precision": 0.37597095858428853,
+     "recall": 0.9410374795950827
+    },
+    "prob_mae": 0.0011436032364144921,
+    "prob_max": 0.9892904162406921,
+    "mask_iou_vs_fp32": 0.9138311317810507,
+    "scales": {}
+   },
+   "B": {
+    "seg": {
+     "dice": 0.5341382976431317,
+     "precision": 0.3728839404310981,
+     "recall": 0.9411330407155826
+    },
+    "prob_mae": 0.0012273875763639808,
+    "prob_max": 0.9862803816795349,
+    "mask_iou_vs_fp32": 0.908452413760169,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.04494360834360123,
+      "concat_scale": 0.065030038356781
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.04494360834360123,
+      "concat_scale": 0.020759781822562218
+     }
+    }
+   },
+   "C": {
+    "seg": {
+     "dice": 0.5380660289220563,
+     "precision": 0.37682257029089794,
+     "recall": 0.9405151660734459
+    },
+    "prob_mae": 0.001281419419683516,
+    "prob_max": 0.9792236685752869,
+    "mask_iou_vs_fp32": 0.9040710702967085,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.04494360834360123,
+      "concat_scale": 0.065030038356781
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.04494360834360123,
+      "concat_scale": 0.020759781822562218
+     },
+     "/Resize": {
+      "resize_input_scale": 0.020759781822562218
+     },
+     "/Resize_1": {
+      "resize_input_scale": 0.065030038356781
+     }
+    }
+   }
+  },
+  "01_02/member_00": {
+   "n_eval": 207,
+   "pytorch_fp32": {
+    "seg": {
+     "dice": 0.6528362621627151,
+     "precision": 0.5087472813045995,
+     "recall": 0.9107942232651308
+    }
+   },
+   "A": {
+    "seg": {
+     "dice": 0.6555782715448355,
+     "precision": 0.512713660789026,
+     "recall": 0.9088138404230242
+    },
+    "prob_mae": 0.0006680230726487935,
+    "prob_max": 0.9300847053527832,
+    "mask_iou_vs_fp32": 0.9366093618593373,
+    "scales": {}
+   },
+   "B": {
+    "seg": {
+     "dice": 0.6533195781199181,
+     "precision": 0.510026834502655,
+     "recall": 0.9085888785050084
+    },
+    "prob_mae": 0.0006960078026168048,
+    "prob_max": 0.9469679594039917,
+    "mask_iou_vs_fp32": 0.9342690786084353,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.041097886860370636,
+      "concat_scale": 0.05008188635110855
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.041097886860370636,
+      "concat_scale": 0.02104637585580349
+     }
+    }
+   },
+   "C": {
+    "seg": {
+     "dice": 0.6562167807630955,
+     "precision": 0.5139240146050695,
+     "recall": 0.9074736417625048
+    },
+    "prob_mae": 0.0007385092321783304,
+    "prob_max": 0.9846659898757935,
+    "mask_iou_vs_fp32": 0.929925141524536,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.041097886860370636,
+      "concat_scale": 0.05008188635110855
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.041097886860370636,
+      "concat_scale": 0.02104637585580349
+     },
+     "/Resize": {
+      "resize_input_scale": 0.02104637585580349
+     },
+     "/Resize_1": {
+      "resize_input_scale": 0.05008188635110855
+     }
+    }
+   }
+  },
+  "01_02/member_01": {
+   "n_eval": 207,
+   "pytorch_fp32": {
+    "seg": {
+     "dice": 0.5782466921283805,
+     "precision": 0.41898251490587524,
+     "recall": 0.9328384567104268
+    }
+   },
+   "A": {
+    "seg": {
+     "dice": 0.5791545775185581,
+     "precision": 0.4200541087486922,
+     "recall": 0.9322585418123415
+    },
+    "prob_mae": 0.0008672660915181041,
+    "prob_max": 0.9673716425895691,
+    "mask_iou_vs_fp32": 0.931799645872706,
+    "scales": {}
+   },
+   "B": {
+    "seg": {
+     "dice": 0.5804511680417622,
+     "precision": 0.42143180424208326,
+     "recall": 0.9321988797857894
+    },
+    "prob_mae": 0.0009080309537239373,
+    "prob_max": 0.9685596823692322,
+    "mask_iou_vs_fp32": 0.9286175377322929,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.03926091641187668,
+      "concat_scale": 0.05027763545513153
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.03926091641187668,
+      "concat_scale": 0.02107873745262623
+     }
+    }
+   },
+   "C": {
+    "seg": {
+     "dice": 0.583564631096882,
+     "precision": 0.42481244729755463,
+     "recall": 0.931764540232491
+    },
+    "prob_mae": 0.0009523330954834819,
+    "prob_max": 0.9697939157485962,
+    "mask_iou_vs_fp32": 0.9247827618783342,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.03926091641187668,
+      "concat_scale": 0.05027763545513153
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.03926091641187668,
+      "concat_scale": 0.02107873745262623
+     },
+     "/Resize": {
+      "resize_input_scale": 0.02107873745262623
+     },
+     "/Resize_1": {
+      "resize_input_scale": 0.05027763545513153
+     }
+    }
+   }
+  },
+  "01_02/member_02": {
+   "n_eval": 207,
+   "pytorch_fp32": {
+    "seg": {
+     "dice": 0.6849067289758424,
+     "precision": 0.5501492994714775,
+     "recall": 0.9070975731402562
+    }
+   },
+   "A": {
+    "seg": {
+     "dice": 0.686290603984266,
+     "precision": 0.5522440087841121,
+     "recall": 0.9062702494668867
+    },
+    "prob_mae": 0.0005174154066480696,
+    "prob_max": 0.9609864354133606,
+    "mask_iou_vs_fp32": 0.9418175468364035,
+    "scales": {}
+   },
+   "B": {
+    "seg": {
+     "dice": 0.687410283130298,
+     "precision": 0.5538587879161401,
+     "recall": 0.9058330246141884
+    },
+    "prob_mae": 0.0005300629418343306,
+    "prob_max": 0.9578184485435486,
+    "mask_iou_vs_fp32": 0.9402621024807398,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.041533298790454865,
+      "concat_scale": 0.0520571693778038
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.041533298790454865,
+      "concat_scale": 0.02235332690179348
+     }
+    }
+   },
+   "C": {
+    "seg": {
+     "dice": 0.6898126606771944,
+     "precision": 0.5571693966531215,
+     "recall": 0.905344746560127
+    },
+    "prob_mae": 0.0005582488956861198,
+    "prob_max": 0.9873079061508179,
+    "mask_iou_vs_fp32": 0.9369888520466056,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.041533298790454865,
+      "concat_scale": 0.0520571693778038
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.041533298790454865,
+      "concat_scale": 0.02235332690179348
+     },
+     "/Resize": {
+      "resize_input_scale": 0.02235332690179348
+     },
+     "/Resize_1": {
+      "resize_input_scale": 0.0520571693778038
+     }
+    }
+   }
+  },
+  "02_03/member_00": {
+   "n_eval": 207,
+   "pytorch_fp32": {
+    "seg": {
+     "dice": 0.47114641063954416,
+     "precision": 0.3159617061154656,
+     "recall": 0.9259049631624859
+    }
+   },
+   "A": {
+    "seg": {
+     "dice": 0.4740292043246377,
+     "precision": 0.3188354131494167,
+     "recall": 0.9235871374433556
+    },
+    "prob_mae": 0.0014167629415169358,
+    "prob_max": 0.9573211073875427,
+    "mask_iou_vs_fp32": 0.9161496023303407,
+    "scales": {}
+   },
+   "B": {
+    "seg": {
+     "dice": 0.46965897578685206,
+     "precision": 0.31485456569520165,
+     "recall": 0.9239245803203793
+    },
+    "prob_mae": 0.001485980930738151,
+    "prob_max": 0.988823413848877,
+    "mask_iou_vs_fp32": 0.9127753685630257,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.04156510531902313,
+      "concat_scale": 0.04878722503781319
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.04156510531902313,
+      "concat_scale": 0.01930950954556465
+     }
+    }
+   },
+   "C": {
+    "seg": {
+     "dice": 0.4720815072350219,
+     "precision": 0.3171589267451371,
+     "recall": 0.9228811399346892
+    },
+    "prob_mae": 0.001558232121169567,
+    "prob_max": 0.9861117601394653,
+    "mask_iou_vs_fp32": 0.9082341037117665,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.04156510531902313,
+      "concat_scale": 0.04878722503781319
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.04156510531902313,
+      "concat_scale": 0.01930950954556465
+     },
+     "/Resize": {
+      "resize_input_scale": 0.01930950954556465
+     },
+     "/Resize_1": {
+      "resize_input_scale": 0.04878722503781319
+     }
+    }
+   }
+  },
+  "02_03/member_01": {
+   "n_eval": 207,
+   "pytorch_fp32": {
+    "seg": {
+     "dice": 0.6203481352712357,
+     "precision": 0.4679455859440674,
+     "recall": 0.9199669711021008
+    }
+   },
+   "A": {
+    "seg": {
+     "dice": 0.6236302382702679,
+     "precision": 0.4717761311431256,
+     "recall": 0.919642409677658
+    },
+    "prob_mae": 0.0006416334072127938,
+    "prob_max": 0.9106853008270264,
+    "mask_iou_vs_fp32": 0.9432613528818832,
+    "scales": {}
+   },
+   "B": {
+    "seg": {
+     "dice": 0.6242664388774333,
+     "precision": 0.47252643487165025,
+     "recall": 0.9195600760810163
+    },
+    "prob_mae": 0.000670907087624073,
+    "prob_max": 0.9391820430755615,
+    "mask_iou_vs_fp32": 0.9408294252133236,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.04132603108882904,
+      "concat_scale": 0.05708395689725876
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.04132603108882904,
+      "concat_scale": 0.019299861043691635
+     }
+    }
+   },
+   "C": {
+    "seg": {
+     "dice": 0.6278827602740508,
+     "precision": 0.4768888228262822,
+     "recall": 0.9187940156600888
+    },
+    "prob_mae": 0.0007296024123206735,
+    "prob_max": 0.9458403587341309,
+    "mask_iou_vs_fp32": 0.9352494299050118,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.04132603108882904,
+      "concat_scale": 0.05708395689725876
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.04132603108882904,
+      "concat_scale": 0.019299861043691635
+     },
+     "/Resize": {
+      "resize_input_scale": 0.019299861043691635
+     },
+     "/Resize_1": {
+      "resize_input_scale": 0.05708395689725876
+     }
+    }
+   }
+  },
+  "02_03/member_02": {
+   "n_eval": 207,
+   "pytorch_fp32": {
+    "seg": {
+     "dice": 0.5938328809508922,
+     "precision": 0.43984037585902264,
+     "recall": 0.9137436527125613
+    }
+   },
+   "A": {
+    "seg": {
+     "dice": 0.597455461581531,
+     "precision": 0.44403931677050273,
+     "recall": 0.9128443309347056
+    },
+    "prob_mae": 0.0007554386975243688,
+    "prob_max": 0.9798253178596497,
+    "mask_iou_vs_fp32": 0.9312177661646263,
+    "scales": {}
+   },
+   "B": {
+    "seg": {
+     "dice": 0.5959331308004039,
+     "precision": 0.44238390175379827,
+     "recall": 0.9127409154755344
+    },
+    "prob_mae": 0.0007688768673688173,
+    "prob_max": 0.9695409536361694,
+    "mask_iou_vs_fp32": 0.9297926651894224,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.042111560702323914,
+      "concat_scale": 0.057410843670368195
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.042111560702323914,
+      "concat_scale": 0.019940057769417763
+     }
+    }
+   },
+   "C": {
+    "seg": {
+     "dice": 0.5985933212818124,
+     "precision": 0.4453913497991349,
+     "recall": 0.9124503049446989
+    },
+    "prob_mae": 0.0008011846803128719,
+    "prob_max": 0.9721724390983582,
+    "mask_iou_vs_fp32": 0.9266512141361314,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.042111560702323914,
+      "concat_scale": 0.057410843670368195
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.042111560702323914,
+      "concat_scale": 0.019940057769417763
+     },
+     "/Resize": {
+      "resize_input_scale": 0.019940057769417763
+     },
+     "/Resize_1": {
+      "resize_input_scale": 0.057410843670368195
+     }
+    }
+   }
+  },
+  "03_04/member_00": {
+   "n_eval": 207,
+   "pytorch_fp32": {
+    "seg": {
+     "dice": 0.5222977071496835,
+     "precision": 0.36841983675483636,
+     "recall": 0.8969100044633401
+    }
+   },
+   "A": {
+    "seg": {
+     "dice": 0.5246884479252086,
+     "precision": 0.3707968716764035,
+     "recall": 0.8969482958536408
+    },
+    "prob_mae": 0.0009147454984486103,
+    "prob_max": 0.9674500226974487,
+    "mask_iou_vs_fp32": 0.9352587873571225,
+    "scales": {}
+   },
+   "B": {
+    "seg": {
+     "dice": 0.526286328328019,
+     "precision": 0.37244444797889403,
+     "recall": 0.8966611104263866
+    },
+    "prob_mae": 0.0009605917730368674,
+    "prob_max": 0.973565936088562,
+    "mask_iou_vs_fp32": 0.9319252367861444,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.03769134730100632,
+      "concat_scale": 0.05461501330137253
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.03769134730100632,
+      "concat_scale": 0.021362118422985077
+     }
+    }
+   },
+   "C": {
+    "seg": {
+     "dice": 0.5277620134139764,
+     "precision": 0.37397902329724053,
+     "recall": 0.8963464030623539
+    },
+    "prob_mae": 0.000996684073470533,
+    "prob_max": 0.9892069101333618,
+    "mask_iou_vs_fp32": 0.929277305270562,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.03769134730100632,
+      "concat_scale": 0.05461501330137253
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.03769134730100632,
+      "concat_scale": 0.021362118422985077
+     },
+     "/Resize": {
+      "resize_input_scale": 0.021362118422985077
+     },
+     "/Resize_1": {
+      "resize_input_scale": 0.05461501330137253
+     }
+    }
+   }
+  },
+  "03_04/member_01": {
+   "n_eval": 207,
+   "pytorch_fp32": {
+    "seg": {
+     "dice": 0.5335569752860433,
+     "precision": 0.3830116199454849,
+     "recall": 0.8790889369897406
+    }
+   },
+   "A": {
+    "seg": {
+     "dice": 0.5341454700276325,
+     "precision": 0.3844025948496167,
+     "recall": 0.8749985084493362
+    },
+    "prob_mae": 0.0008813379099592566,
+    "prob_max": 0.9846232533454895,
+    "mask_iou_vs_fp32": 0.9333557058833919,
+    "scales": {}
+   },
+   "B": {
+    "seg": {
+     "dice": 0.5341344888264586,
+     "precision": 0.38434219082316334,
+     "recall": 0.8752526686824477
+    },
+    "prob_mae": 0.0009390092454850674,
+    "prob_max": 0.9828233122825623,
+    "mask_iou_vs_fp32": 0.929123508282634,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.03800681233406067,
+      "concat_scale": 0.046473920345306396
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.03800681233406067,
+      "concat_scale": 0.022942449897527695
+     }
+    }
+   },
+   "C": {
+    "seg": {
+     "dice": 0.5354809684588457,
+     "precision": 0.3858108819195959,
+     "recall": 0.8748779911557012
+    },
+    "prob_mae": 0.0009654172463342547,
+    "prob_max": 0.9835084676742554,
+    "mask_iou_vs_fp32": 0.9269091321382229,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.03800681233406067,
+      "concat_scale": 0.046473920345306396
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.03800681233406067,
+      "concat_scale": 0.022942449897527695
+     },
+     "/Resize": {
+      "resize_input_scale": 0.022942449897527695
+     },
+     "/Resize_1": {
+      "resize_input_scale": 0.046473920345306396
+     }
+    }
+   }
+  },
+  "03_04/member_02": {
+   "n_eval": 207,
+   "pytorch_fp32": {
+    "seg": {
+     "dice": 0.4263528741332854,
+     "precision": 0.28632479016396095,
+     "recall": 0.8344370860927153
+    }
+   },
+   "A": {
+    "seg": {
+     "dice": 0.42940073955026115,
+     "precision": 0.28896622861950394,
+     "recall": 0.8353926972977148
+    },
+    "prob_mae": 0.0011638355208560824,
+    "prob_max": 0.9565046429634094,
+    "mask_iou_vs_fp32": 0.9240147163459036,
+    "scales": {}
+   },
+   "B": {
+    "seg": {
+     "dice": 0.4288217505202003,
+     "precision": 0.2884294267654663,
+     "recall": 0.8354987308697763
+    },
+    "prob_mae": 0.0012366191949695349,
+    "prob_max": 0.9632651209831238,
+    "mask_iou_vs_fp32": 0.919543833370233,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.04460115358233452,
+      "concat_scale": 0.04689783230423927
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.04460115358233452,
+      "concat_scale": 0.022144116461277008
+     }
+    }
+   },
+   "C": {
+    "seg": {
+     "dice": 0.42967875502455816,
+     "precision": 0.2892772909523032,
+     "recall": 0.8348991830178726
+    },
+    "prob_mae": 0.0012652016011998057,
+    "prob_max": 0.96341872215271,
+    "mask_iou_vs_fp32": 0.9176525729351364,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.04460115358233452,
+      "concat_scale": 0.04689783230423927
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.04460115358233452,
+      "concat_scale": 0.022144116461277008
+     },
+     "/Resize": {
+      "resize_input_scale": 0.022144116461277008
+     },
+     "/Resize_1": {
+      "resize_input_scale": 0.04689783230423927
+     }
+    }
+   }
+  },
+  "04_05/member_00": {
+   "n_eval": 207,
+   "pytorch_fp32": {
+    "seg": {
+     "dice": 0.543702842850463,
+     "precision": 0.39280835082316684,
+     "recall": 0.8828391151338344
+    }
+   },
+   "A": {
+    "seg": {
+     "dice": 0.5427842039109539,
+     "precision": 0.39200114439536093,
+     "recall": 0.8820732873278233
+    },
+    "prob_mae": 0.0008991333888843656,
+    "prob_max": 0.9772496223449707,
+    "mask_iou_vs_fp32": 0.9319378832120915,
+    "scales": {}
+   },
+   "B": {
+    "seg": {
+     "dice": 0.5433953890579143,
+     "precision": 0.39265017118206985,
+     "recall": 0.8820170468483194
+    },
+    "prob_mae": 0.000897013524081558,
+    "prob_max": 0.9667140245437622,
+    "mask_iou_vs_fp32": 0.9319032370076006,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.04025844484567642,
+      "concat_scale": 0.04418458789587021
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.04025844484567642,
+      "concat_scale": 0.021542023867368698
+     }
+    }
+   },
+   "C": {
+    "seg": {
+     "dice": 0.5448340074205054,
+     "precision": 0.3942439159608734,
+     "recall": 0.8815683196182348
+    },
+    "prob_mae": 0.0009245619876310229,
+    "prob_max": 0.969471275806427,
+    "mask_iou_vs_fp32": 0.9297376860565665,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.04025844484567642,
+      "concat_scale": 0.04418458789587021
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.04025844484567642,
+      "concat_scale": 0.021542023867368698
+     },
+     "/Resize": {
+      "resize_input_scale": 0.021542023867368698
+     },
+     "/Resize_1": {
+      "resize_input_scale": 0.04418458789587021
+     }
+    }
+   }
+  },
+  "04_05/member_01": {
+   "n_eval": 207,
+   "pytorch_fp32": {
+    "seg": {
+     "dice": 0.5290562415136114,
+     "precision": 0.378979007505506,
+     "recall": 0.8759268495824851
+    }
+   },
+   "A": {
+    "seg": {
+     "dice": 0.533113910515588,
+     "precision": 0.38319522981574017,
+     "recall": 0.8757275784138014
+    },
+    "prob_mae": 0.0009749665623530746,
+    "prob_max": 0.9847032427787781,
+    "mask_iou_vs_fp32": 0.9273635320682065,
+    "scales": {}
+   },
+   "B": {
+    "seg": {
+     "dice": 0.5342620738638953,
+     "precision": 0.3846738265816438,
+     "recall": 0.8742205156230983
+    },
+    "prob_mae": 0.001008901046589017,
+    "prob_max": 0.977776050567627,
+    "mask_iou_vs_fp32": 0.9246037630734639,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.03833295404911041,
+      "concat_scale": 0.047143444418907166
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.03833295404911041,
+      "concat_scale": 0.021769937127828598
+     }
+    }
+   },
+   "C": {
+    "seg": {
+     "dice": 0.5355311433002474,
+     "precision": 0.38608692534379585,
+     "recall": 0.8737289005243098
+    },
+    "prob_mae": 0.00103707832749933,
+    "prob_max": 0.9859778881072998,
+    "mask_iou_vs_fp32": 0.9224732066603847,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.03833295404911041,
+      "concat_scale": 0.047143444418907166
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.03833295404911041,
+      "concat_scale": 0.021769937127828598
+     },
+     "/Resize": {
+      "resize_input_scale": 0.021769937127828598
+     },
+     "/Resize_1": {
+      "resize_input_scale": 0.047143444418907166
+     }
+    }
+   }
+  },
+  "04_05/member_02": {
+   "n_eval": 207,
+   "pytorch_fp32": {
+    "seg": {
+     "dice": 0.5380136756076714,
+     "precision": 0.38743927719911775,
+     "recall": 0.8800275949098649
+    }
+   },
+   "A": {
+    "seg": {
+     "dice": 0.5358032133724842,
+     "precision": 0.38545472090875255,
+     "recall": 0.8784449456676122
+    },
+    "prob_mae": 0.0009268507128581405,
+    "prob_max": 0.9602375030517578,
+    "mask_iou_vs_fp32": 0.9245355829317973,
+    "scales": {}
+   },
+   "B": {
+    "seg": {
+     "dice": 0.5367847651301569,
+     "precision": 0.38654299964559546,
+     "recall": 0.8780757917500644
+    },
+    "prob_mae": 0.0009345283615402877,
+    "prob_max": 0.9576793909072876,
+    "mask_iou_vs_fp32": 0.9237579767537771,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.035641755908727646,
+      "concat_scale": 0.04633347690105438
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.035641755908727646,
+      "concat_scale": 0.02138593979179859
+     }
+    }
+   },
+   "C": {
+    "seg": {
+     "dice": 0.5382153487520831,
+     "precision": 0.3881013172586526,
+     "recall": 0.8777027106631811
+    },
+    "prob_mae": 0.0009592915885150433,
+    "prob_max": 0.9539119601249695,
+    "mask_iou_vs_fp32": 0.9216680189084467,
+    "scales": {
+     "/dconv_down1/net/net.3/Relu": {
+      "pool_scale_before": 0.035641755908727646,
+      "concat_scale": 0.04633347690105438
+     },
+     "/dconv_down2/net/net.3/Relu": {
+      "pool_scale_before": 0.035641755908727646,
+      "concat_scale": 0.02138593979179859
+     },
+     "/Resize": {
+      "resize_input_scale": 0.02138593979179859
+     },
+     "/Resize_1": {
+      "resize_input_scale": 0.04633347690105438
+     }
+    }
+   }
+  }
+ },
+ "bench": {
+  "A": {
+   "n_layers": 24,
+   "layers": [
+    {
+     "name": "/dconv_down1/net/net.0/input_quantizer/QuantizeLinear",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Row major linear FP32"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "dconv_down1.net.0.weight + /dconv_down1/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.1/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu"
+    },
+    {
+     "name": "dconv_down1.net.2.weight + /dconv_down1/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down1/net/net.2/Conv + /dconv_down1/net/net.3/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major FP16 format"
+     ],
+     "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_t1r3s3"
+    },
+    {
+     "name": "/maxpool/input_quantizer/QuantizeLinear",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major FP16 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "/maxpool/MaxPool",
+     "type": "CaskPooling",
+     "category": "maxpool",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm72_xmma_pooling_IMMA_NCxHW32_generic_kMAX"
+    },
+    {
+     "name": "dconv_down2.net.0.weight + /dconv_down2/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down2/net/net.0/Conv + /dconv_down2/net/net.1/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu"
+    },
+    {
+     "name": "dconv_down2.net.2.weight + /dconv_down2/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down2/net/net.2/Conv + /dconv_down2/net/net.3/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major FP16 format"
+     ],
+     "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3"
+    },
+    {
+     "name": "/maxpool/input_quantizer_1/QuantizeLinear",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major FP16 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "/maxpool_1/MaxPool",
+     "type": "CaskPooling",
+     "category": "maxpool",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm72_xmma_pooling_IMMA_NCxHW32_generic_kMAX"
+    },
+    {
+     "name": "dconv_down3.net.0.weight + /dconv_down3/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down3/net/net.0/Conv + /dconv_down3/net/net.1/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x128_cgasize4x2x1_warpgroupsize1x1x1_g1_no_relu_up_beta0_packed_tensor_stride"
+    },
+    {
+     "name": "dconv_down3.net.2.weight + /dconv_down3/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down3/net/net.2/Conv + /dconv_down3/net/net.3/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Row major linear FP32"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize64x256x64_cgasize4x1x1_warpgroupsize1x1x1_g1_alignc4"
+    },
+    {
+     "name": "Reformatting CopyNode for Input Tensor 0 to /Resize",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Row major linear FP32"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "/Resize",
+     "type": "Resize",
+     "category": "upsample",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "/dconv_up2/net/net.0/input_quantizer/QuantizeLinear_clone_1",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major FP16 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "/dconv_up2/net/net.0/input_quantizer/QuantizeLinear_clone_0",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "dconv_up2.net.0.weight + /dconv_up2/net/net.0/weight_quantizer/QuantizeLinear + /dconv_up2/net/net.0/Conv + /dconv_up2/net/net.1/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x64_cgasize2x1x1_warpgroupsize2x1x1_g1_no_relu_up_beta0_packed_tensor_stride"
+    },
+    {
+     "name": "dconv_up2.net.2.weight + /dconv_up2/net/net.2/weight_quantizer/QuantizeLinear + /dconv_up2/net/net.2/Conv + /dconv_up2/net/net.3/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major FP16 format"
+     ],
+     "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3"
+    },
+    {
+     "name": "Reformatting CopyNode for Input Tensor 0 to /Resize_1",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major FP16 format"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "/Resize_1",
+     "type": "Resize",
+     "category": "upsample",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "/dconv_up1/net/net.0/input_quantizer/QuantizeLinear_clone_1",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major FP16 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "/dconv_up1/net/net.0/input_quantizer/QuantizeLinear_clone_0",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "dconv_up1.net.0.weight + /dconv_up1/net/net.0/weight_quantizer/QuantizeLinear + /dconv_up1/net/net.0/Conv + /dconv_up1/net/net.1/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu"
+    },
+    {
+     "name": "dconv_up1.net.2.weight + /dconv_up1/net/net.2/weight_quantizer/QuantizeLinear + /dconv_up1/net/net.2/Conv + /dconv_up1/net/net.3/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu"
+    },
+    {
+     "name": "conv_last.weight + /conv_last/weight_quantizer/QuantizeLinear + /conv_last/Conv",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Row major linear FP32"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize128x32x64_cgasize2x1x1_warpgroupsize1x1x1_g1_alignc4"
+    }
+   ],
+   "layer_ms_b32": {
+    "/dconv_down1/net/net.0/input_quantizer/QuantizeLinear": 0.0912960022687912,
+    "dconv_down1.net.0.weight + /dconv_down1/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.1/Relu": 0.07260800153017044,
+    "dconv_down1.net.2.weight + /dconv_down1/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down1/net/net.2/Conv + /dconv_down1/net/net.3/Relu": 0.19407999515533447,
+    "/maxpool/input_quantizer/QuantizeLinear": 0.1324159950017929,
+    "/maxpool/MaxPool": 0.060896001756191254,
+    "dconv_down2.net.0.weight + /dconv_down2/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down2/net/net.0/Conv + /dconv_down2/net/net.1/Relu": 0.06966400146484375,
+    "dconv_down2.net.2.weight + /dconv_down2/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down2/net/net.2/Conv + /dconv_down2/net/net.3/Relu": 0.1319359987974167,
+    "/maxpool/input_quantizer_1/QuantizeLinear": 0.07023999840021133,
+    "/maxpool_1/MaxPool": 0.03440000116825104,
+    "dconv_down3.net.0.weight + /dconv_down3/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down3/net/net.0/Conv + /dconv_down3/net/net.1/Relu": 0.043935999274253845,
+    "dconv_down3.net.2.weight + /dconv_down3/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down3/net/net.2/Conv + /dconv_down3/net/net.3/Relu": 0.09212800115346909,
+    "Reformatting CopyNode for Input Tensor 0 to /Resize": 0.051392000168561935,
+    "/Resize": 0.08060800284147263,
+    "/dconv_up2/net/net.0/input_quantizer/QuantizeLinear_clone_1": 0.0708480030298233,
+    "/dconv_up2/net/net.0/input_quantizer/QuantizeLinear_clone_0": 0.1372160017490387,
+    "dconv_up2.net.0.weight + /dconv_up2/net/net.0/weight_quantizer/QuantizeLinear + /dconv_up2/net/net.0/Conv + /dconv_up2/net/net.1/Relu": 0.21247999370098114,
+    "dconv_up2.net.2.weight + /dconv_up2/net/net.2/weight_quantizer/QuantizeLinear + /dconv_up2/net/net.2/Conv + /dconv_up2/net/net.3/Relu": 0.13180799782276154,
+    "Reformatting CopyNode for Input Tensor 0 to /Resize_1": 0.07900799810886383,
+    "/Resize_1": 0.15670399367809296,
+    "/dconv_up1/net/net.0/input_quantizer/QuantizeLinear_clone_1": 0.13327999413013458,
+    "/dconv_up1/net/net.0/input_quantizer/QuantizeLinear_clone_0": 0.26707199215888977,
+    "dconv_up1.net.0.weight + /dconv_up1/net/net.0/weight_quantizer/QuantizeLinear + /dconv_up1/net/net.0/Conv + /dconv_up1/net/net.1/Relu": 0.2943679988384247,
+    "dconv_up1.net.2.weight + /dconv_up1/net/net.2/weight_quantizer/QuantizeLinear + /dconv_up1/net/net.2/Conv + /dconv_up1/net/net.3/Relu": 0.11747200042009354,
+    "conv_last.weight + /conv_last/weight_quantizer/QuantizeLinear + /conv_last/Conv": 0.09139200299978256
+   },
+   "by_class_ms_b32": {
+    "quantize/reformat": 1.0327679850161076,
+    "conv": 1.4518719911575317,
+    "maxpool": 0.09529600292444229,
+    "upsample": 0.23731199651956558
+   },
+   "e2e": {
+    "b1": {
+     "ms": [
+      0.21621631622314452,
+      0.2157593536376953,
+      0.21587648391723632
+     ],
+     "ms_cuda_graph": [
+      0.19331520080566406,
+      0.1963430404663086,
+      0.19339391708374024
+     ],
+     "ms_median": 0.21587648391723632,
+     "ms_cuda_graph_median": 0.19339391708374024
+    },
+    "b8": {
+     "ms": [
+      0.8097625732421875,
+      0.8067756652832031,
+      0.8125542449951172
+     ],
+     "ms_cuda_graph": [
+      0.7750739288330079,
+      0.7752652740478516,
+      0.7759871673583985
+     ],
+     "ms_median": 0.8097625732421875,
+     "ms_cuda_graph_median": 0.7752652740478516
+    },
+    "b32": {
+     "ms": [
+      2.7627789306640627,
+      2.768128662109375,
+      2.766446228027344
+     ],
+     "ms_cuda_graph": [
+      2.6973995971679687,
+      2.702207336425781,
+      2.7000436401367187
+     ],
+     "ms_median": 2.766446228027344,
+     "ms_cuda_graph_median": 2.7000436401367187
+    }
+   }
+  },
+  "B": {
+   "n_layers": 20,
+   "layers": [
+    {
+     "name": "/dconv_down1/net/net.0/input_quantizer/QuantizeLinear",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Row major linear FP32"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "dconv_down1.net.0.weight + /dconv_down1/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.1/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu"
+    },
+    {
+     "name": "dconv_down1.net.2.weight + /dconv_down1/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down1/net/net.2/Conv + /dconv_down1/net/net.3/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu"
+    },
+    {
+     "name": "/maxpool/MaxPool",
+     "type": "CaskPooling",
+     "category": "maxpool",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm72_xmma_pooling_IMMA_NCxHW32_generic_kMAX"
+    },
+    {
+     "name": "dconv_down2.net.0.weight + /dconv_down2/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down2/net/net.0/Conv + /dconv_down2/net/net.1/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_cgasize1x1x1_warpgroupsize1x1x1_g1_no_relu_up_beta0_packed_tensor_stride"
+    },
+    {
+     "name": "dconv_down2.net.2.weight + /dconv_down2/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down2/net/net.2/Conv + /dconv_down2/net/net.3/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x128_cgasize1x1x1_warpgroupsize1x1x1_g1_beta0"
+    },
+    {
+     "name": "/maxpool_1/MaxPool",
+     "type": "CaskPooling",
+     "category": "maxpool",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm72_xmma_pooling_IMMA_NCxHW32_generic_kMAX"
+    },
+    {
+     "name": "dconv_down3.net.0.weight + /dconv_down3/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down3/net/net.0/Conv + /dconv_down3/net/net.1/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x128_cgasize4x2x1_warpgroupsize1x1x1_g1_no_relu_up_beta0_packed_tensor_stride"
+    },
+    {
+     "name": "dconv_down3.net.2.weight + /dconv_down3/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down3/net/net.2/Conv + /dconv_down3/net/net.3/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Row major linear FP32"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize64x256x64_cgasize4x1x1_warpgroupsize1x1x1_g1_alignc4"
+    },
+    {
+     "name": "Reformatting CopyNode for Input Tensor 0 to /Resize",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Row major linear FP32"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "/Resize",
+     "type": "Resize",
+     "category": "upsample",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "/dconv_up2/net/net.0/input_quantizer/QuantizeLinear_clone_0",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "dconv_up2.net.0.weight + /dconv_up2/net/net.0/weight_quantizer/QuantizeLinear + /dconv_up2/net/net.0/Conv + /dconv_up2/net/net.1/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x128_cgasize1x1x1_warpgroupsize2x1x1_g1_no_relu_up_beta0_packed_tensor_stride"
+    },
+    {
+     "name": "dconv_up2.net.2.weight + /dconv_up2/net/net.2/weight_quantizer/QuantizeLinear + /dconv_up2/net/net.2/Conv + /dconv_up2/net/net.3/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major FP16 format"
+     ],
+     "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3"
+    },
+    {
+     "name": "Reformatting CopyNode for Input Tensor 0 to /Resize_1",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major FP16 format"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "/Resize_1",
+     "type": "Resize",
+     "category": "upsample",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "/dconv_up1/net/net.0/input_quantizer/QuantizeLinear_clone_0",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "dconv_up1.net.0.weight + /dconv_up1/net/net.0/weight_quantizer/QuantizeLinear + /dconv_up1/net/net.0/Conv + /dconv_up1/net/net.1/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu"
+    },
+    {
+     "name": "dconv_up1.net.2.weight + /dconv_up1/net/net.2/weight_quantizer/QuantizeLinear + /dconv_up1/net/net.2/Conv + /dconv_up1/net/net.3/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu"
+    },
+    {
+     "name": "conv_last.weight + /conv_last/weight_quantizer/QuantizeLinear + /conv_last/Conv",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Row major linear FP32"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize128x32x64_cgasize1x1x1_warpgroupsize1x1x1_g1_alignc4"
+    }
+   ],
+   "layer_ms_b32": {
+    "/dconv_down1/net/net.0/input_quantizer/QuantizeLinear": 0.0910400003194809,
+    "dconv_down1.net.0.weight + /dconv_down1/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.1/Relu": 0.07238399982452393,
+    "dconv_down1.net.2.weight + /dconv_down1/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down1/net/net.2/Conv + /dconv_down1/net/net.3/Relu": 0.11791999638080597,
+    "/maxpool/MaxPool": 0.06172800064086914,
+    "dconv_down2.net.0.weight + /dconv_down2/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down2/net/net.0/Conv + /dconv_down2/net/net.1/Relu": 0.05183999985456467,
+    "dconv_down2.net.2.weight + /dconv_down2/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down2/net/net.2/Conv + /dconv_down2/net/net.3/Relu": 0.08873599767684937,
+    "/maxpool_1/MaxPool": 0.03558399900794029,
+    "dconv_down3.net.0.weight + /dconv_down3/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down3/net/net.0/Conv + /dconv_down3/net/net.1/Relu": 0.04374400153756142,
+    "dconv_down3.net.2.weight + /dconv_down3/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down3/net/net.2/Conv + /dconv_down3/net/net.3/Relu": 0.0920960009098053,
+    "Reformatting CopyNode for Input Tensor 0 to /Resize": 0.052191998809576035,
+    "/Resize": 0.08079999685287476,
+    "/dconv_up2/net/net.0/input_quantizer/QuantizeLinear_clone_0": 0.13996799290180206,
+    "dconv_up2.net.0.weight + /dconv_up2/net/net.0/weight_quantizer/QuantizeLinear + /dconv_up2/net/net.0/Conv + /dconv_up2/net/net.1/Relu": 0.22460800409317017,
+    "dconv_up2.net.2.weight + /dconv_up2/net/net.2/weight_quantizer/QuantizeLinear + /dconv_up2/net/net.2/Conv + /dconv_up2/net/net.3/Relu": 0.13222399353981018,
+    "Reformatting CopyNode for Input Tensor 0 to /Resize_1": 0.07900799810886383,
+    "/Resize_1": 0.1563519984483719,
+    "/dconv_up1/net/net.0/input_quantizer/QuantizeLinear_clone_0": 0.27081599831581116,
+    "dconv_up1.net.0.weight + /dconv_up1/net/net.0/weight_quantizer/QuantizeLinear + /dconv_up1/net/net.0/Conv + /dconv_up1/net/net.1/Relu": 0.29446399211883545,
+    "dconv_up1.net.2.weight + /dconv_up1/net/net.2/weight_quantizer/QuantizeLinear + /dconv_up1/net/net.2/Conv + /dconv_up1/net/net.3/Relu": 0.11750400066375732,
+    "conv_last.weight + /conv_last/weight_quantizer/QuantizeLinear + /conv_last/Conv": 0.0904960036277771
+   },
+   "by_class_ms_b32": {
+    "quantize/reformat": 0.633023988455534,
+    "conv": 1.3260159902274609,
+    "maxpool": 0.09731199964880943,
+    "upsample": 0.23715199530124664
+   },
+   "e2e": {
+    "b1": {
+     "ms": [
+      0.17963199615478515,
+      0.1822559928894043,
+      0.18016895294189453
+     ],
+     "ms_cuda_graph": [
+      0.16317888259887695,
+      0.1617145538330078,
+      0.16574655532836913
+     ],
+     "ms_median": 0.18016895294189453,
+     "ms_cuda_graph_median": 0.16317888259887695
+    },
+    "b8": {
+     "ms": [
+      0.6565721893310547,
+      0.6524896240234375,
+      0.6557279968261719
+     ],
+     "ms_cuda_graph": [
+      0.6397760009765625,
+      0.6390335845947266,
+      0.6385945510864258
+     ],
+     "ms_median": 0.6557279968261719,
+     "ms_cuda_graph_median": 0.6390335845947266
+    },
+    "b32": {
+     "ms": [
+      2.2282835388183595,
+      2.217859191894531,
+      2.242473602294922
+     ],
+     "ms_cuda_graph": [
+      2.2158163452148436,
+      2.2137210083007814,
+      2.217767639160156
+     ],
+     "ms_median": 2.2282835388183595,
+     "ms_cuda_graph_median": 2.2158163452148436
+    }
+   }
+  },
+  "C": {
+   "n_layers": 18,
+   "layers": [
+    {
+     "name": "/dconv_down1/net/net.0/input_quantizer/QuantizeLinear",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Row major linear FP32"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "dconv_down1.net.0.weight + /dconv_down1/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.1/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu"
+    },
+    {
+     "name": "dconv_down1.net.2.weight + /dconv_down1/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down1/net/net.2/Conv + /dconv_down1/net/net.3/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu"
+    },
+    {
+     "name": "/maxpool/MaxPool",
+     "type": "CaskPooling",
+     "category": "maxpool",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm72_xmma_pooling_IMMA_NCxHW32_generic_kMAX"
+    },
+    {
+     "name": "dconv_down2.net.0.weight + /dconv_down2/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down2/net/net.0/Conv + /dconv_down2/net/net.1/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_cgasize1x1x1_warpgroupsize1x1x1_g1_no_relu_up_beta0_packed_tensor_stride"
+    },
+    {
+     "name": "dconv_down2.net.2.weight + /dconv_down2/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down2/net/net.2/Conv + /dconv_down2/net/net.3/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x128_cgasize1x1x1_warpgroupsize1x1x1_g1_beta0"
+    },
+    {
+     "name": "/maxpool_1/MaxPool",
+     "type": "CaskPooling",
+     "category": "maxpool",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm72_xmma_pooling_IMMA_NCxHW32_generic_kMAX"
+    },
+    {
+     "name": "dconv_down3.net.0.weight + /dconv_down3/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down3/net/net.0/Conv + /dconv_down3/net/net.1/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x128_cgasize4x2x1_warpgroupsize1x1x1_g1_no_relu_up_beta0_packed_tensor_stride"
+    },
+    {
+     "name": "dconv_down3.net.2.weight + /dconv_down3/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down3/net/net.2/Conv + /dconv_down3/net/net.3/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x128_cgasize4x2x1_warpgroupsize1x1x1_g1_no_relu_up_beta0_packed_tensor_stride"
+    },
+    {
+     "name": "/Resize",
+     "type": "Resize",
+     "category": "upsample",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "/Concat_2_/Resize_output_0_clone_0 copy",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "dconv_up2.net.0.weight + /dconv_up2/net/net.0/weight_quantizer/QuantizeLinear + /dconv_up2/net/net.0/Conv + /dconv_up2/net/net.1/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x64_cgasize1x1x1_warpgroupsize2x1x1_g1_beta0"
+    },
+    {
+     "name": "dconv_up2.net.2.weight + /dconv_up2/net/net.2/weight_quantizer/QuantizeLinear + /dconv_up2/net/net.2/Conv + /dconv_up2/net/net.3/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x128_cgasize1x1x1_warpgroupsize1x1x1_g1_beta0"
+    },
+    {
+     "name": "/Resize_1",
+     "type": "Resize",
+     "category": "upsample",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "/Concat_5_/Resize_1_output_0_clone_0 copy",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "dconv_up1.net.0.weight + /dconv_up1/net/net.0/weight_quantizer/QuantizeLinear + /dconv_up1/net/net.0/Conv + /dconv_up1/net/net.1/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu"
+    },
+    {
+     "name": "dconv_up1.net.2.weight + /dconv_up1/net/net.2/weight_quantizer/QuantizeLinear + /dconv_up1/net/net.2/Conv + /dconv_up1/net/net.3/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu"
+    },
+    {
+     "name": "conv_last.weight + /conv_last/weight_quantizer/QuantizeLinear + /conv_last/Conv",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Thirty-two wide channel vectorized row major Int8 format"
+     ],
+     "outputs": [
+      "Row major linear FP32"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize128x32x64_cgasize2x1x1_warpgroupsize1x1x1_g1_alignc4"
+    }
+   ],
+   "layer_ms_b32": {
+    "/dconv_down1/net/net.0/input_quantizer/QuantizeLinear": 0.09113600105047226,
+    "dconv_down1.net.0.weight + /dconv_down1/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.1/Relu": 0.0724480003118515,
+    "dconv_down1.net.2.weight + /dconv_down1/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down1/net/net.2/Conv + /dconv_down1/net/net.3/Relu": 0.11823999881744385,
+    "/maxpool/MaxPool": 0.061535999178886414,
+    "dconv_down2.net.0.weight + /dconv_down2/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down2/net/net.0/Conv + /dconv_down2/net/net.1/Relu": 0.051072001457214355,
+    "dconv_down2.net.2.weight + /dconv_down2/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down2/net/net.2/Conv + /dconv_down2/net/net.3/Relu": 0.08867199718952179,
+    "/maxpool_1/MaxPool": 0.03542400151491165,
+    "dconv_down3.net.0.weight + /dconv_down3/net/net.0/weight_quantizer/QuantizeLinear + /dconv_down3/net/net.0/Conv + /dconv_down3/net/net.1/Relu": 0.04419200122356415,
+    "dconv_down3.net.2.weight + /dconv_down3/net/net.2/weight_quantizer/QuantizeLinear + /dconv_down3/net/net.2/Conv + /dconv_down3/net/net.3/Relu": 0.07017599791288376,
+    "/Resize": 0.07718399912118912,
+    "/Concat_2_/Resize_output_0_clone_0 copy": 0.10249599814414978,
+    "dconv_up2.net.0.weight + /dconv_up2/net/net.0/weight_quantizer/QuantizeLinear + /dconv_up2/net/net.0/Conv + /dconv_up2/net/net.1/Relu": 0.22457599639892578,
+    "dconv_up2.net.2.weight + /dconv_up2/net/net.2/weight_quantizer/QuantizeLinear + /dconv_up2/net/net.2/Conv + /dconv_up2/net/net.3/Relu": 0.08720000088214874,
+    "/Resize_1": 0.1504639983177185,
+    "/Concat_5_/Resize_1_output_0_clone_0 copy": 0.20099200308322906,
+    "dconv_up1.net.0.weight + /dconv_up1/net/net.0/weight_quantizer/QuantizeLinear + /dconv_up1/net/net.0/Conv + /dconv_up1/net/net.1/Relu": 0.2945599853992462,
+    "dconv_up1.net.2.weight + /dconv_up1/net/net.2/weight_quantizer/QuantizeLinear + /dconv_up1/net/net.2/Conv + /dconv_up1/net/net.3/Relu": 0.11715199798345566,
+    "conv_last.weight + /conv_last/weight_quantizer/QuantizeLinear + /conv_last/Conv": 0.09177599847316742
+   },
+   "by_class_ms_b32": {
+    "quantize/reformat": 0.3946240022778511,
+    "conv": 1.2600639760494232,
+    "maxpool": 0.09696000069379807,
+    "upsample": 0.22764799743890762
+   },
+   "e2e": {
+    "b1": {
+     "ms": [
+      0.1668012809753418,
+      0.1670355224609375,
+      0.16720703125
+     ],
+     "ms_cuda_graph": [
+      0.14863360404968262,
+      0.1478604793548584,
+      0.15050304412841797
+     ],
+     "ms_median": 0.1670355224609375,
+     "ms_cuda_graph_median": 0.14863360404968262
+    },
+    "b8": {
+     "ms": [
+      0.5689977645874024,
+      0.5669504165649414,
+      0.5678271865844726
+     ],
+     "ms_cuda_graph": [
+      0.5593715286254883,
+      0.5582944107055664,
+      0.5600403213500976
+     ],
+     "ms_median": 0.5678271865844726,
+     "ms_cuda_graph_median": 0.5593715286254883
+    },
+    "b32": {
+     "ms": [
+      1.9351878356933594,
+      1.9343667602539063,
+      1.931880340576172
+     ],
+     "ms_cuda_graph": [
+      1.9258880615234375,
+      1.9251174926757812,
+      1.9272370910644532
+     ],
+     "ms_median": 1.9343667602539063,
+     "ms_cuda_graph_median": 1.9258880615234375
+    }
+   }
+  },
+  "fp16": {
+   "n_layers": 19,
+   "layers": [
+    {
+     "name": "Reformatting CopyNode for Input Tensor 0 to /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Row major linear FP32"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "/dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16_t1r3s3_aACCESS"
+    },
+    {
+     "name": "/dconv_down1/net/net.3/Conv + /dconv_down1/net/net.5/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0"
+    },
+    {
+     "name": "/maxpool/MaxPool",
+     "type": "CaskPooling",
+     "category": "maxpool",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": "sm50_xmma_pooling_coalescedC_NHWC_kMAX_2_False"
+    },
+    {
+     "name": "/dconv_down2/net/net.0/Conv + /dconv_down2/net/net.2/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x1x1_warpgroupsize1x1x1_g1_beta0"
+    },
+    {
+     "name": "/dconv_down2/net/net.3/Conv + /dconv_down2/net/net.5/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x1x1_warpgroupsize1x1x1_g1_beta0"
+    },
+    {
+     "name": "/maxpool_1/MaxPool",
+     "type": "CaskPooling",
+     "category": "maxpool",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": "sm50_xmma_pooling_coalescedC_NHWC_kMAX_2_False"
+    },
+    {
+     "name": "/dconv_down3/net/net.0/Conv + /dconv_down3/net/net.2/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x2x1_warpgroupsize1x1x1_g1_beta0"
+    },
+    {
+     "name": "/dconv_down3/net/net.3/Conv + /dconv_down3/net/net.5/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_cgasize1x2x1_warpgroupsize1x1x1_g1_beta0"
+    },
+    {
+     "name": "/Resize",
+     "type": "Resize",
+     "category": "upsample",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "/Resize_output_0 copy",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "/dconv_up2/net/net.0/Conv + /dconv_up2/net/net.2/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x64_cgasize1x2x1_warpgroupsize1x1x1_g1"
+    },
+    {
+     "name": "/dconv_up2/net/net.3/Conv + /dconv_up2/net/net.5/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x64_cgasize1x2x1_warpgroupsize1x1x1_g1"
+    },
+    {
+     "name": "/Resize_1",
+     "type": "Resize",
+     "category": "upsample",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "/Resize_1_output_0 copy",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": ""
+    },
+    {
+     "name": "/dconv_up1/net/net.0/Conv + /dconv_up1/net/net.2/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0"
+    },
+    {
+     "name": "/dconv_up1/net/net.3/Conv + /dconv_up1/net/net.5/Relu",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_cgasize4x1x1_warpgroupsize1x1x1_g1_beta0"
+    },
+    {
+     "name": "/conv_last/Conv",
+     "type": "CaskConvolution",
+     "category": "conv",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_simple_t1r1s1"
+    },
+    {
+     "name": "Reformatting CopyNode for Output Tensor 0 to /conv_last/Conv",
+     "type": "Reformat",
+     "category": "quantize/reformat",
+     "inputs": [
+      "Channel major FP16 format where channel % 8 == 0"
+     ],
+     "outputs": [
+      "Row major linear FP32"
+     ],
+     "tactic": ""
+    }
+   ],
+   "layer_ms_b32": {
+    "Reformatting CopyNode for Input Tensor 0 to /dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu": 0.07964800298213959,
+    "/dconv_down1/net/net.0/Conv + /dconv_down1/net/net.2/Relu": 0.20051200687885284,
+    "/dconv_down1/net/net.3/Conv + /dconv_down1/net/net.5/Relu": 0.2199999988079071,
+    "/maxpool/MaxPool": 0.07612799853086472,
+    "/dconv_down2/net/net.0/Conv + /dconv_down2/net/net.2/Relu": 0.08179199695587158,
+    "/dconv_down2/net/net.3/Conv + /dconv_down2/net/net.5/Relu": 0.15436799824237823,
+    "/maxpool_1/MaxPool": 0.043007999658584595,
+    "/dconv_down3/net/net.0/Conv + /dconv_down3/net/net.2/Relu": 0.06643199920654297,
+    "/dconv_down3/net/net.3/Conv + /dconv_down3/net/net.5/Relu": 0.12041600048542023,
+    "/Resize": 0.08124800026416779,
+    "/Resize_output_0 copy": 0.1417279988527298,
+    "/dconv_up2/net/net.0/Conv + /dconv_up2/net/net.2/Relu": 0.4144960045814514,
+    "/dconv_up2/net/net.3/Conv + /dconv_up2/net/net.5/Relu": 0.14496000111103058,
+    "/Resize_1": 0.15760000050067902,
+    "/Resize_1_output_0 copy": 0.27881601452827454,
+    "/dconv_up1/net/net.0/Conv + /dconv_up1/net/net.2/Relu": 0.6017919778823853,
+    "/dconv_up1/net/net.3/Conv + /dconv_up1/net/net.5/Relu": 0.21955199539661407,
+    "/conv_last/Conv": 0.09052799642086029,
+    "Reformatting CopyNode for Output Tensor 0 to /conv_last/Conv": 0.06937599927186966
+   },
+   "by_class_ms_b32": {
+    "quantize/reformat": 0.5695680156350136,
+    "conv": 2.3148479759693146,
+    "maxpool": 0.11913599818944931,
+    "upsample": 0.2388480007648468
+   },
+   "e2e": {
+    "b1": {
+     "ms": [
+      0.22070783615112305,
+      0.22015039443969728,
+      0.22004159927368164
+     ],
+     "ms_cuda_graph": [
+      0.20192960739135743,
+      0.20200191497802733,
+      0.2032793617248535
+     ],
+     "ms_median": 0.22015039443969728,
+     "ms_cuda_graph_median": 0.20200191497802733
+    },
+    "b8": {
+     "ms": [
+      0.9038982391357422,
+      0.9033523559570312,
+      0.9032742309570313
+     ],
+     "ms_cuda_graph": [
+      0.8986707305908204,
+      0.8975129699707032,
+      0.9003884887695313
+     ],
+     "ms_median": 0.9033523559570312,
+     "ms_cuda_graph_median": 0.8986707305908204
+    },
+    "b32": {
+     "ms": [
+      3.2196481323242185,
+      3.22188232421875,
+      3.2263333129882814
+     ],
+     "ms_cuda_graph": [
+      3.2043316650390623,
+      3.205089416503906,
+      3.205777893066406
+     ],
+     "ms_median": 3.22188232421875,
+     "ms_cuda_graph_median": 3.205089416503906
+    }
+   }
+  }
+ }
+}

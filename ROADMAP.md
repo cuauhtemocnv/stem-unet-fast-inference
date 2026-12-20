@@ -96,7 +96,8 @@ Hardware matters for INT8 speed:
    - Batch 1 is latency-bound (≈10 µs kernels, 26–28 % SM), not launch-bound (GPU 83–88 % busy; CUDA Graphs save 7–10 % at batch 1).
    - PyTorch: no BN/ReLU fusion (48–205 kernels vs 19), and a bilinear upsample kernel at 2–8 % SM (≈4.8 ms of 37 ms).
    Explained step by step with figures in `docs/PROFILING.md`. Further finding: INT8 convs that write INT8 are 1.5–2.8× faster than FP16, the four forced to write FP16/FP32 (before the skip concat and the upsample) only 1.1–1.2×.
-7. In progress (`scripts/int8_qdq_fix.py`, `stemq/qdq_surgery.py`): one shared INT8 scale per skip tensor (max-pool and concat consumers), so the conv epilogue writes INT8 and the extra quantize layers disappear (≤ 0.47 ms, INT8 ≈ 1.4× FP16), with an accuracy re-check. Possibly an INT8 Resize. Concurrent streams for the 3 ensemble members at batch 1. A100 numbers.
+7. Done: profile-guided Q/DQ edit (`stemq/qdq_surgery.py`, `scripts/int8_qdq_fix.py` → `results/int8_qdq_fix_<GPU>.json`). One shared INT8 scale per skip tensor (max-pool + concat) and Q/DQ before each Resize, using the concat's calibrated scale, with no recalibration. 24 → 18 layers, all INT8 NC/32HW32. Batch 32: 2.77 → 1.93 ms (1.16× → 1.67× over FP16); batch 1: 0.216 → 0.167 ms. Accuracy over 15 models: ΔDice vs FP32 +0.0037 (−0.0003 to +0.0075), mask IoU vs FP32 0.929 → 0.923 (worst 0.904). The shared-skip-only variant: 2.23 ms, IoU 0.926.
+8. Next: calibrate the shared scales directly (percentile over all tensors sharing a scale) to win back IoU; remove the two concat copies (≈0.3 ms); concurrent streams for the 3 ensemble members at batch 1; A100 numbers.
 
 **4. Quantization-aware training**
 - Only if post-training INT8 misses the target, for example to get `int8_all` working.

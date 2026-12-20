@@ -8,7 +8,7 @@ This repository takes those models from FP32 PyTorch to:
 |---|---|---|
 | **CPU** | PyTorch FX post-training static INT8 (x86/fbgemm), TorchScript | **3.3–5.6× faster, 3.9× smaller**, ΔDice −0.003 to 0.000 |
 | **GPU** | ONNX → TensorRT FP16 | **11.5× throughput, 10.9× lower latency**, ΔDice ±0.0003 |
-| **GPU** | NVIDIA ModelOpt INT8 → Q/DQ ONNX → TensorRT INT8 | 14.5× throughput, ΔDice −0.002 to +0.004 (only 1.18× over FP16) |
+| **GPU** | NVIDIA ModelOpt INT8 → Q/DQ ONNX → TensorRT INT8 | as exported: 1.18× over FP16; **after a profile-guided Q/DQ edit: 1.67× over FP16**, ΔDice −0.0003 to +0.0075, mask IoU vs FP32 0.923 |
 
 Accuracy is always measured twice: against the ground-truth masks (Dice) and against the FP32 model (mask IoU, probability error).
 
@@ -59,8 +59,10 @@ Size 7.62 → 1.97 MB. 3-member ensemble: Dice within ±0.002 of the FP32 ensemb
 | TensorRT TF32 | – | – | 0.36 ms | 4,526 windows/s | 5.3× |
 | **TensorRT FP16** | **±0.0003** | **≥ 0.996** | **0.22 ms** | **9,944 windows/s** | **11.5×** |
 | TensorRT INT8 (pct 99.99)¹ | −0.002 to +0.004 | 0.929 (worst 0.914) | 0.21 ms | 11,606 windows/s | 14.5× (1.18× over FP16) |
+| TensorRT INT8, Q/DQ edit² | −0.0003 to +0.0075 | 0.923 (worst 0.904) | 0.17 ms | 16,546 windows/s | ≈19× (1.67× over FP16) |
 
 ¹ Separate benchmark run (FP32 799 windows/s, FP16 9,837 windows/s in that run); speed-ups are relative to that run.
+² Shared skip-tensor scales + INT8 upsample (see Profiling below). Separate run, timed against FP16 in the same job (FP16 3.22 ms, edited INT8 1.93 ms per batch of 32); ≈19× = 11.5× × 1.67×.
 
 CUDA-event timing, input already on the GPU, 5 warm-up + 20 timed runs.
 
@@ -94,11 +96,20 @@ TensorRT engines, batch 32 (layer times from `IProfiler`):
   - With AMP at batch 1 the GPU is idle 42 % of the time (105 small kernels, CPU-bound).
   - With AMP at batch 32, casts, BatchNorm and ReLU (31 %) and the upsample (29 %) dominate.
 
-**Next step the profile points to (in progress, [`scripts/int8_qdq_fix.py`](scripts/int8_qdq_fix.py)):** give each skip tensor one shared INT8 scale for both consumers, so TensorRT can write INT8 directly from the conv epilogue and drop the extra quantize layers; optionally Q/DQ before the upsample too. At best this recovers the 0.47 ms, i.e. INT8 at about 2.3 ms (≈1.4× FP16 instead of 1.16×). It needs an accuracy re-check.
+**Profile-guided fix ([`scripts/int8_qdq_fix.py`](scripts/int8_qdq_fix.py), [`stemq/qdq_surgery.py`](stemq/qdq_surgery.py)):** edit the exported Q/DQ graph so that no INT8 tensor meets an FP16 consumer. Each skip tensor is quantized once and shared by the max-pool and the concat, and each bilinear upsample gets a Q/DQ, both with the concat's calibrated scale. There is no retraining or recalibration. The engine then stays INT8 from the first conv to the last (18 layers, fewer than FP16's 19). The four convs that had to write FP16/FP32 become 1.7–1.9× faster than FP16:
+
+| batch 32 (same job) | layers | end-to-end | vs FP16 | batch 1 | mask IoU vs FP32 (15 models), mean (worst) |
+|---|---|---|---|---|---|
+| TensorRT FP16 | 19 | 3.22 ms | 1.00× | 0.220 ms | ≥ 0.996 |
+| INT8 as exported | 24 | 2.77 ms | 1.16× | 0.216 ms | 0.929 (0.914) |
+| INT8, shared skip scales | 20 | 2.23 ms | 1.45× | 0.180 ms | 0.926 (0.909) |
+| **INT8, shared skip scales + INT8 upsample** | **18** | **1.93 ms** | **1.67×** | **0.167 ms** | 0.923 (0.904) |
+
+Dice against the ground truth does not drop (+0.004 mean vs FP32 for the last variant), but agreement with the FP32 masks drops by 0.007 IoU, so the speed has a small accuracy cost. See [docs/PROFILING.md, section 9](docs/PROFILING.md#9-the-profile-guided-int8-fix).
 
 ### Takeaways
 - **CPU: INT8 is a large win.** 3–5× faster and 4× smaller with no measurable accuracy loss, provided the output conv stays in floating point.
-- **GPU: FP16 is the deployment choice for now.** INT8 adds only 1.18× at batch 32 and nothing at batch 1, and agrees less with FP32 (mask IoU 0.93 vs 0.996). The profile shows why: INT8 makes the convolutions 1.6× faster, but the layout conversions it forces around the FP16 upsample and the skip connections take back more than half of that.
+- **GPU: the INT8 gain depended on the graph, not the math.** As exported, INT8 was only 1.16–1.18× faster than FP16, because the layout conversions it forced around the FP16 upsample and the skip connections took back more than half of the conv speed-up. After the profile-guided Q/DQ edit it is 1.67× faster than FP16 at batch 32 and 1.32× at batch 1, at mask IoU 0.923 vs FP32 (FP16: 0.996). FP16 stays the choice when exact agreement with the trained model matters; the edited INT8 engine is the choice when throughput matters.
 - On GPU, **how** activations are calibrated matters more than **which** layers are quantized.
 
 ## Repository layout
@@ -128,6 +139,8 @@ models/     fp32/blur_<b>/member_0k.pth                      FP32 state_dict + c
             int8_mixed/, int8_all/  blur_<b>/member_0k.pt     CPU INT8 TorchScript (x86)
             onnx/blur_<b>/member_0k.onnx                     FP32 ONNX (opset 17, dynamic batch)
             onnx_int8_qdq/int8_pct99.99/blur_<b>/member_0k.onnx   INT8 Q/DQ ONNX for TensorRT
+            onnx_int8_qdq/int8_pct99.99_int8_resize/...           same after the profile-guided Q/DQ edit (fastest INT8;
+                                                             not committed: python -m stemq.qdq_surgery)
 results/    JSON per experiment + summary.md, profile_gpu.md
 profiles/   Nsight Systems trace (open in the Nsight Systems GUI)
 docs/       PROFILING.md (profiling explained) + figures/
@@ -152,7 +165,7 @@ or `python scripts/predict.py models/int8_mixed/blur_00_01/member_00.pt series.n
 ```python
 from stemq.trt_utils import build_engine, TRTModel
 eng, _ = build_engine("models/onnx/blur_00_01/member_00.onnx", "fp16.engine", flags=("fp16",))
-# INT8: build_engine("models/onnx_int8_qdq/int8_pct99.99/blur_00_01/member_00.onnx", "int8.engine", flags=("fp16", "int8"))
+# INT8: build_engine("models/onnx_int8_qdq/int8_pct99.99_int8_resize/blur_00_01/member_00.onnx", "int8.engine", flags=("fp16", "int8"))
 f = TRTModel(eng)
 logits = f(x.cuda().contiguous())              # batch 1-32
 ```
