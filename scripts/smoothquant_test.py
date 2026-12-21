@@ -114,7 +114,7 @@ def export_both(q, x1, sub, b, k):
 
 
 out = f"{ROOT}/results/smoothquant_{GPU}.json"
-res = dict(gpu=GPU, tensorrt=trt.__version__, alphas=ALPHAS, members={}, bench={})
+res = json.load(open(out)) if os.path.exists(out) else dict(gpu=GPU, tensorrt=trt.__version__, alphas=ALPHAS, members={}, bench={})
 for b in a.blurs.split(","):
     for k in [int(x) for x in a.members.split(",")]:
         key = f"{b}/member_{k:02d}"; ck = torch.load(f"{ROOT}/models/fp32/blur_{b}/member_{k:02d}.pth", weights_only=False)

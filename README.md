@@ -32,10 +32,10 @@ Accuracy is always measured twice: against the ground-truth masks (Dice) and aga
 - **Activation calibration was the critical choice** ([`scripts/calib_sweep.py`](scripts/calib_sweep.py)). ModelOpt's default `max` range is stretched by rare outliers (ΔDice down to −0.011); a histogram clipped at the **99.99th percentile** fixes it. The method was chosen by agreement with FP32, not by Dice on the evaluation windows: the 99.9th percentile "gains" +0.02 Dice while agreeing less with FP32 (IoU 0.83), and MSE calibration collapses (Dice 0).
 - The PyTorch fake-quant model and the TensorRT engine agree to ≤ 3.4e-4 Dice.
 
-**GPU INT8 + SmoothQuant** ([`scripts/smoothquant_test.py`](scripts/smoothquant_test.py); blur 00_01 and 01_02 so far)
+**GPU INT8 + SmoothQuant** ([`scripts/smoothquant_test.py`](scripts/smoothquant_test.py))
 - Per-tensor activation scales give channels with a small range few integer levels. SmoothQuant divides each input channel of a conv by s_c = amax_x(c)^α / amax_W(c)^(1−α) and multiplies the matching weight input channel by s_c: the same function, with the activation channels evened out and part of the range moved into the weights (which are quantized per channel).
-- ModelOpt's `smoothquant` handles only Linear layers, so it is done by hand. Every conv input is ReLU(conv(…)), possibly through MaxPool, bilinear Resize or Concat, and all of these commute with a positive per-channel scale. So 1/s is folded **exactly** into the producing conv (weights and bias); a skip tensor that feeds two convs gets one scale from both. The FP32 fold changes the logits by ≤ 9e-4. The ONNX graph and the engine have the same structure as plain INT8, so the speed is unchanged.
-- α ∈ {0.25, 0.5, 0.75, 0.9} × calibrator {max, pct 99.99}, selected per member by mask IoU vs FP32 on the 64 calibration windows (no ground truth, no evaluation windows). All six members selected α = 0.75 or 0.9.
+- ModelOpt's `smoothquant` handles only Linear layers, so it is done by hand. Every conv input is ReLU(conv(…)), possibly through MaxPool, bilinear Resize or Concat, and all of these commute with a positive per-channel scale. So 1/s is folded **exactly** into the producing conv (weights and bias); a skip tensor that feeds two convs gets one scale from both. The FP32 fold changes the logits by ≤ 9e-4 (all 15 models). The ONNX graph and the engine have the same structure as plain INT8, so the speed is unchanged.
+- α ∈ {0.25, 0.5, 0.75, 0.9} × calibrator {max, pct 99.99}, selected per member by mask IoU vs FP32 on the 64 calibration windows (no ground truth, no evaluation windows). All 15 members selected α = 0.75 or 0.9.
 
 ## Results
 
@@ -71,19 +71,21 @@ Size 7.62 → 1.97 MB. 3-member ensemble: Dice within ±0.002 of the FP32 ensemb
 
 CUDA-event timing, input already on the GPU, 5 warm-up + 20 timed runs.
 
-### GPU INT8 with SmoothQuant (H100, blur 00_01 and 01_02, 3 members each)
+### GPU INT8 with SmoothQuant (H100, all 15 models)
 
-Same job for all engines; timing median of 3 interleaved rounds (50 runs each), member 0.
+Same job per blur range for all engines; timing median of 3 interleaved rounds (50 runs each), member 0 of each range (spread across ranges ≤ 0.04 ms at batch 32).
 
-| engine | ΔDice vs FP32 (00_01 / 01_02) | mask IoU vs FP32, mean (worst) (00_01 / 01_02) | prob MAE | batch 1 | batch 32 |
-|---|---|---|---|---|---|
-| TensorRT FP16 | 0.000 / 0.000 | 0.997 (0.997) / 0.997 (0.997) | 3e-5 | 0.23 ms | 3.22 ms |
-| INT8 pct 99.99 | −0.000 / +0.002 | 0.922 (0.914) / 0.937 (0.932) | 9e-4 | 0.22 ms | 2.81 ms |
-| INT8, Q/DQ edit | +0.003 / +0.005 | 0.911 (0.904) / 0.931 (0.925) | 1.0e-3 | 0.15 ms | 1.98 ms |
-| **SmoothQuant INT8** | −0.002 / −0.000 | **0.942 (0.938) / 0.949 (0.944)** | 7e-4 | 0.21 ms | 2.80 ms |
-| **SmoothQuant INT8, Q/DQ edit** | −0.001 / +0.002 | **0.937 (0.931) / 0.945 (0.937)** | 7e-4 | 0.16 ms | **1.92 ms** |
+Mask IoU vs FP32, mean over 3 members (worst member):
 
-SmoothQuant raises the agreement with FP32 by 0.02–0.03 mask IoU and lowers the probability error by about 30 %, at no cost in speed; Dice against the ground truth stays within ±0.005 of FP32 for every engine. α = 0.75 and 0.9 give the same result (fake-quant IoU on the evaluation windows 0.940–0.942 for 00_01, 0.949–0.951 for 01_02); α = 0.25 gives almost no gain. Output: [`results/smoothquant_NVIDIA_H100_80GB_HBM3.json`](results/smoothquant_NVIDIA_H100_80GB_HBM3.json).
+| engine | 00_01 | 01_02 | 02_03 | 03_04 | 04_05 | ΔDice vs FP32 (range over 15) | batch 1 | batch 32 |
+|---|---|---|---|---|---|---|---|---|
+| TensorRT FP16 | 0.997 (0.997) | 0.997 (0.997) | 0.997 (0.996) | 0.996 (0.996) | 0.996 (0.996) | −0.0002 to +0.0003 | 0.22 ms | 3.23 ms |
+| INT8 pct 99.99 | 0.922 (0.914) | 0.937 (0.932) | 0.930 (0.916) | 0.931 (0.924) | 0.928 (0.925) | −0.002 to +0.004 | 0.21 ms | 2.80 ms |
+| INT8, Q/DQ edit | 0.911 (0.904) | 0.931 (0.925) | 0.923 (0.908) | 0.925 (0.918) | 0.925 (0.922) | −0.000 to +0.008 | 0.16 ms | 1.94 ms |
+| **SmoothQuant INT8** | **0.942 (0.938)** | **0.949 (0.944)** | **0.947 (0.934)** | **0.940 (0.935)** | **0.935 (0.930)** | −0.004 to +0.004 | 0.21 ms | 2.78 ms |
+| **SmoothQuant INT8, Q/DQ edit** | **0.937 (0.931)** | **0.945 (0.937)** | **0.943 (0.924)** | **0.935 (0.929)** | **0.931 (0.928)** | −0.003 to +0.005 | 0.16 ms | **1.94 ms** |
+
+SmoothQuant raises the agreement with FP32 in every blur range: by 0.02 mask IoU for the three sharper ranges (up to 0.026 for the edited engine at 00_01) and by 0.007–0.010 for 0.30–0.50 Å. The probability error falls by 10–30 %. Speed is unchanged, and Dice against the ground truth stays within ±0.008 of FP32 for every engine and model. Selected settings: α = 0.75 for 11 members and 0.9 for 4 (both give the same IoU within 0.002); calibrator max for 5, pct 99.99 for 10. Output: [`results/smoothquant_NVIDIA_H100_80GB_HBM3.json`](results/smoothquant_NVIDIA_H100_80GB_HBM3.json).
 
 ### Profiling: where the time goes and why
 **Step-by-step explanation with figures, for readers new to GPU profiling: [docs/PROFILING.md](docs/PROFILING.md).**
@@ -130,7 +132,7 @@ Dice against the ground truth does not drop (+0.004 mean vs FP32 for the last va
 - **CPU: INT8 is a large win.** 3–5× faster and 4× smaller with no measurable accuracy loss, provided the output conv stays in floating point.
 - **GPU: the INT8 gain depended on the graph, not the math.** As exported, INT8 was only 1.16–1.18× faster than FP16, because the layout conversions it forced around the FP16 upsample and the skip connections took back more than half of the conv speed-up. After the profile-guided Q/DQ edit it is 1.67× faster than FP16 at batch 32 and 1.32× at batch 1, at mask IoU 0.923 vs FP32 (FP16: 0.996). FP16 stays the choice when exact agreement with the trained model matters; the edited INT8 engine is the choice when throughput matters.
 - On GPU, **how** activations are calibrated matters more than **which** layers are quantized.
-- **SmoothQuant is free accuracy for INT8 on this U-Net.** Folded exactly into the convs, it changes neither the graph nor the speed and brings the fastest engine (edited INT8, 1.7× over FP16) from mask IoU 0.91–0.93 to 0.94–0.95 vs FP32. It does not close the gap to FP16 (0.997).
+- **SmoothQuant is free accuracy for INT8 on this U-Net.** Folded exactly into the convs, it changes neither the graph nor the speed and brings the fastest engine (edited INT8, 1.7× over FP16) from mask IoU 0.91–0.93 to 0.93–0.95 vs FP32, most for the sharper blur ranges (+0.02 up to σ = 0.3 Å, +0.01 above). It does not close the gap to FP16 (0.997).
 
 ## Repository layout
 
@@ -162,7 +164,7 @@ models/     fp32/blur_<b>/member_0k.pth                      FP32 state_dict + c
             onnx_int8_qdq/int8_pct99.99/blur_<b>/member_0k.onnx   INT8 Q/DQ ONNX for TensorRT
             onnx_int8_qdq/int8_pct99.99_int8_resize/...           same after the profile-guided Q/DQ edit (fastest INT8;
                                                              not committed: python -m stemq.qdq_surgery)
-            onnx_int8_qdq/sq_int8/blur_<b>/member_0k.onnx        SmoothQuant INT8 Q/DQ ONNX (00_01, 01_02; the edited
+            onnx_int8_qdq/sq_int8/blur_<b>/member_0k.onnx        SmoothQuant INT8 Q/DQ ONNX (all 15; the edited
                                                              variant is not committed: scripts/smoothquant_test.py)
 results/    JSON per experiment + summary.md, profile_gpu.md
 profiles/   Nsight Systems trace (open in the Nsight Systems GUI)
@@ -214,7 +216,7 @@ sbatch slurm/trt_int8.sh                      # TensorRT INT8, all 15 models
 sbatch slurm/profile_gpu.sh                   # profiling: TensorRT layers, Nsight Systems, Nsight Compute
 python scripts/plot_profile.py                # figures for docs/PROFILING.md
 sbatch slurm/int8_qdq_fix.sh                  # profile-guided INT8 Q/DQ fix, all 15 models
-sbatch slurm/smoothquant.sh                   # SmoothQuant INT8 vs FP16 / INT8, blur 00_01 + 01_02
+sbatch slurm/smoothquant.sh --blurs 00_01,01_02,02_03,03_04,04_05   # SmoothQuant INT8 vs FP16 / INT8 (results merge into one JSON)
 python scripts/summarize.py                   # results/summary.md
 ```
 

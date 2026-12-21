@@ -7,7 +7,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=48G
 #SBATCH --output=logs/smoothquant_%j.out
-# SmoothQuant (exact conv fold) vs FP16 and plain INT8, TensorRT, blur 00_01 + 01_02
+# SmoothQuant (exact conv fold) vs FP16 and plain INT8, TensorRT (default blur 00_01,01_02; pass --blurs ...)
 cd "$SLURM_SUBMIT_DIR"                                    # submit from the repository root
 [ -f slurm/local_env.sh ] && source slurm/local_env.sh
 type stemq_setup_gpu &>/dev/null && stemq_setup_gpu
