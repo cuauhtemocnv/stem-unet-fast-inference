@@ -14,3 +14,8 @@ models/onnx_int8_qdq/int8_max/
 slurm/local_env.sh
 models/onnx_int8_qdq/int8_pct99.99_share_skip/
 models/onnx_int8_qdq/int8_pct99.99_int8_resize/
+# SmoothQuant test: baseline copy (= int8_pct99.99) and edited variants are rebuilt by scripts/smoothquant_test.py
+models/onnx_int8_qdq/int8_pct99.99_sqtest/
+models/onnx_int8_qdq/sq_int8/*/member_*_edit.onnx
+# first SmoothQuant run: its fold check raced with an unsynchronised CUDA stream (engines unaffected); superseded
+results/smoothquant_*_run1_nosync.json
